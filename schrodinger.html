@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>משוואת שרדינגר</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Secular+One&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFBFE; --ink:#1B1E4B; --muted:#5A5F86; --accent:#4F5BD5; --accent-soft:#ECEEFE;
+  --rule:#DADDF0; --card:#FFFFFF;
+  --c0:#C2543A; --c1:#0E7C6E; --th:#4F5BD5; --ph:#8A3FB8; --al:#A0620C; --pt:#3A3F8F;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#12142E; --ink:#E8E9F7; --muted:#A3A7CF; --accent:#8E97FF; --accent-soft:#1E2250;
+    --rule:#2A2E5A; --card:#181B3C;
+    --c0:#F08E74; --c1:#5FD0BE; --th:#8E97FF; --ph:#D19BF2; --al:#F2B05A; --pt:#C9CCFF; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#12142E; --ink:#E8E9F7; --muted:#A3A7CF; --accent:#8E97FF; --accent-soft:#1E2250;
+  --rule:#2A2E5A; --card:#181B3C;
+  --c0:#F08E74; --c1:#5FD0BE; --th:#8E97FF; --ph:#D19BF2; --al:#F2B05A; --pt:#C9CCFF; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Frank Ruhl Libre","David Libre",Georgia,serif;font-size:1.08rem;line-height:1.75}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.15rem 4rem}
+h3{font-family:"Secular One",sans-serif;font-weight:400;font-size:1.2rem;color:var(--accent);margin:1.8rem 0 .3rem}
+h1,h2{font-family:"Secular One","Frank Ruhl Libre",sans-serif;font-weight:400;line-height:1.25}
+h1{font-size:2rem;margin:.4rem 0 .3rem}
+h2{font-size:1.5rem;margin:2.6rem 0 .6rem;padding-bottom:.35rem;border-bottom:2px solid var(--accent)}
+p{margin:.55rem 0}
+.sub{color:var(--muted);margin:0 0 1.2rem}
+.m{font-family:"STIX Two Text","Cambria Math",serif;white-space:nowrap;unicode-bidi:isolate}
+.en{font-family:"STIX Two Text",Georgia,serif;font-size:.88em;color:var(--muted);unicode-bidi:isolate}
+.formula{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:clamp(1.15rem,4.6vw,1.6rem);
+  margin:1rem 0 .4rem;padding:.8rem .4rem;background:var(--card);border:1px solid var(--rule);border-radius:12px;overflow-x:auto;white-space:nowrap}
+.formula .a{color:var(--al)} .formula .p{color:var(--ph)} .formula .t{color:var(--th)}
+.formula sup{font-size:.62em}
+.key{display:grid;grid-template-columns:auto 1fr;gap:.25rem .8rem;margin:.6rem 0 1rem;font-size:1rem}
+.key .sym{direction:ltr;font-family:"STIX Two Text",serif;font-size:1.1rem;text-align:center}
+.stage{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:1rem .9rem 1.1rem;margin:1.2rem 0}
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;align-items:center;direction:ltr}
+.views svg{width:100%;height:auto;display:block}
+.cap{direction:rtl;text-align:center;color:var(--muted);font-size:.95rem;margin-top:-.2rem}
+.ctrl{display:grid;grid-template-columns:auto 1fr 3.4rem;gap:.55rem .8rem;align-items:center;margin:1rem 0 .4rem;font-size:1rem}
+.ctrl label{white-space:nowrap}
+.ctrl output{direction:ltr;font-family:"STIX Two Text",serif;text-align:left}
+.ctrl input[type=range]{width:100%}
+#lt{color:var(--th)} #lp{color:var(--ph)} #la{color:var(--al)}
+.live{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:clamp(1rem,4vw,1.25rem);margin:.6rem 0;overflow-x:auto;white-space:nowrap}
+.live .a{color:var(--al)} .live .p{color:var(--ph)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.6rem 0}
+.cards div{background:var(--accent-soft);border-radius:8px;padding:.4rem .8rem}
+.cards small{display:block;color:var(--muted);font-size:.9rem}
+.cards b{font-family:"STIX Two Text",serif;font-size:1.4rem;font-weight:500}
+.presets{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem;align-items:center}
+.presets span{color:var(--muted);font-size:.95rem}
+.presets button{font-family:"STIX Two Text",serif;font-size:1rem;padding:.25rem .7rem;border-radius:8px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;direction:ltr}
+.presets button[dir="rtl"]{direction:rtl;font-family:"Frank Ruhl Libre",serif}
+.presets button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bdesc{text-align:center;min-height:1.9em;margin:.5rem 0 .2rem;font-size:1.05rem}
+.note{background:var(--accent-soft);border-radius:8px;padding:.75rem .95rem;margin:1rem 0}
+.wrap{overflow-x:auto;margin:.8rem 0}
+table{border-collapse:collapse;width:100%;font-size:1rem}
+th{font-family:"Secular One",sans-serif;font-weight:400;color:var(--muted);text-align:right;padding:.45rem;border-bottom:2px solid var(--accent)}
+td{padding:.45rem;border-bottom:1px solid var(--rule)}
+ol{padding-inline-start:1.4rem} li{margin:.35rem 0}
+footer{margin-top:3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--rule);padding-top:1rem}
+a.x{color:var(--accent);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+a.x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mat{display:inline-flex;align-items:stretch;vertical-align:middle;direction:ltr}
+.mat::before,.mat::after{content:"";width:.32em;border:1.6px solid currentColor}
+.mat::before{border-right:0;border-radius:.7em 0 0 .7em}
+.mat::after{border-left:0;border-radius:0 .7em .7em 0}
+.g2{display:grid;grid-template-columns:repeat(2,auto);gap:.15em .9em;padding:.2em .45em;text-align:center;font-size:.85em}
+.cases{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:1rem}
+.cases td,.cases th{padding:.45rem;border-bottom:1px solid var(--rule);text-align:right;vertical-align:top}
+.cases th{font-family:"Secular One",sans-serif;font-weight:400;color:var(--muted);border-bottom:2px solid var(--accent)}
+.nread{display:grid;grid-template-columns:1fr;gap:.5rem;margin:.7rem 0}
+.nread>div{background:var(--accent-soft);border-radius:8px;padding:.45rem .7rem}
+.nread small{display:block;color:var(--muted);font-size:.9rem}
+.nv{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:1.05rem;margin-top:.2rem;white-space:nowrap;overflow-x:auto}
+.nv .mat .g2{font-size:.95em}
+.btns{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin:.8rem 0 .2rem}
+.btns button{font-family:"Frank Ruhl Libre",serif;font-size:1.02rem;padding:.3rem .85rem;border-radius:8px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.btns button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+.btns button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.7rem 0}
+.cards3 div{background:var(--accent-soft);border-radius:8px;padding:.4rem .6rem;text-align:center}
+.cards3 small{display:block;color:var(--muted);font-size:.85rem;line-height:1.3}
+.cards3 b{font-family:"STIX Two Text",serif;font-size:1.3rem;font-weight:500;direction:ltr;display:block}
+@media (max-width:420px){.cards3{grid-template-columns:1fr}}
+
+.cmp td:first-child{color:var(--muted);white-space:nowrap}
+.grp{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;justify-content:center;margin:.55rem 0}
+.grp>span{color:var(--muted);font-size:.95rem;margin-inline-end:.2rem}
+.grp button{font-family:"Frank Ruhl Libre",serif;font-size:1rem;padding:.25rem .75rem;border-radius:8px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.grp button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+.grp button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#plot{width:100%;height:auto;display:block;max-width:30rem;margin:.3rem auto 0}
+
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main id="doc">
+<p style="margin:0 0 .4rem;font-size:.95rem"><a href="index.html" style="color:var(--accent)">← כל העמודים</a></p>
+
+<h1>משוואת שרדינגר</h1>
+<p class="sub">מה היא מחשבת, ואיך היא עובדת</p>
+
+<h2>במשפט אחד</h2>
+<p>משוואת שרדינגר אומרת <b>איך המצב משתנה ברגע הבא</b>, בהינתן המצב עכשיו. היא לא נותנת את המצב ישירות. היא נותנת רק את "המהירות" שבה הוא משתנה, וכדי לקבל את המצב בכל זמן צריך לצבור את כל השינויים הקטנים. זה בדיוק התפקיד של החוק השני של ניוטון בפיזיקה קלאסית:</p>
+<div class="wrap"><table class="cmp">
+<tr><th></th><th>פיזיקה קלאסית</th><th>קוונטים</th></tr>
+<tr><td>מה מתאר את המערכת</td><td>מקום ומהירות</td><td>המצב $|ψ⟩$</td></tr>
+<tr><td>מה קובע את השינוי</td><td>הכוח</td><td>ההמילטוניאן $H$</td></tr>
+<tr><td>החוק</td><td>הכוח קובע את התאוצה</td><td>$H$ קובע את קצב השינוי של המצב</td></tr>
+<tr><td>מה מקבלים כשפותרים</td><td>מסלול של כדור</td><td>"מסלול" של המצב, $|ψ(t)⟩$</td></tr>
+</table></div>
+
+<h2>מה נכנס ומה יוצא</h2>
+<p><b>נכנסים שני דברים:</b></p>
+<ul>
+<li><b>ההמילטוניאן $H$:</b> תיאור של המערכת. מה האנרגיות, אילו שדות פועלים, אילו כוחות.</li>
+<li><b>מצב ההתחלה $|ψ(0)⟩$:</b> איפה המערכת נמצאת ברגע אפס.</li>
+</ul>
+<p><b>יוצא:</b> המצב $|ψ(t)⟩$ בכל זמן $t$. ממנו אפשר לחשב כל דבר מדיד בכל רגע: <a class="x" href="postulates.html#p3">הסתברויות של תוצאות מדידה</a>, ערכי תצפית, ומתי לעצור פולס כדי לקבל שער רצוי.</p>
+
+<h2>המשוואה</h2>
+<div class="formula">iħ · d|ψ⟩/dt = H|ψ⟩</div>
+<div class="key">
+  <span class="sym">d|ψ⟩/dt</span><span><b>קצב השינוי של המצב:</b> לאן ובאיזו מהירות הוא זז ברגע הזה.</span>
+  <span class="sym">H</span><span><b>ההמילטוניאן,</b> אופרטור האנרגיה. הוא מה שקובע את השינוי. (כאן $H$ אינו שער הדמרד.)</span>
+  <span class="sym">i</span><span><b>הופך את השינוי לסיבוב,</b> כמו שמוסבר בפרק הבא.</span>
+  <span class="sym">ħ</span><span><b>ממיר בין אנרגיה לתדר:</b> אנרגיה $E$ מתאימה לסיבוב בקצב $E/ħ$.</span>
+</div>
+
+<h2>למה i הופך שינוי לסיבוב</h2>
+<p>חשוב על אבן קשורה בחוט שמסתובבת במעגל. המהירות שלה תמיד ניצבת לחוט, ולכן היא לא מתקרבת למרכז ולא מתרחקת ממנו. היא רק מסתובבת.</p>
+<p>עם האמפליטודות קורה אותו דבר. כפל ב-$i$ מסובב חץ ב-90°. המשוואה אומרת שהשינוי של כל אמפליטודה ניצב לאמפליטודה עצמה, ולכן החץ לא מתארך ולא מתקצר. הוא רק מסתובב.</p>
+<p>בלי ה-$i$ השינוי היה באותו כיוון כמו החץ, והחץ היה גדל או דועך, כמו ריבית או כמו דעיכה רדיואקטיבית. אז ההסתברויות לא היו מסתכמות ל-100%. זו גם הסיבה ש-$H$ חייב להיות <a class="x" href="pauli-bloch.html#ops">הרמיטי</a>: האנרגיות שלו ממשיות, וזה מה שמבטיח סיבוב נקי, בלי גדילה ובלי דעיכה.</p>
+
+<h2>מצבי אנרגיה: שעון שמתקתק</h2>
+<p>יש מצבים מיוחדים, <b>מצבי האנרגיה</b>, שבהם $H$ רק מכפיל את המצב במספר, האנרגיה $E$. במצב כזה המשוואה פשוטה מאוד: האמפליטודה מסתובבת כמו מחוג של שעון, עם כיוון השעון, בקצב $E/ħ$. האורך שלה לא משתנה.</p>
+<ul>
+<li><b>מצב אנרגיה אחד:</b> רק פאזה גלובלית מסתובבת. שום דבר שאפשר למדוד לא משתנה, ולכן הוא נקרא <b>מצב סטציונרי</b>.</li>
+<li><b>סופרפוזיציה של כמה אנרגיות:</b> כל רכיב הוא מחוג שמסתובב במהירות אחרת. <a class="x" href="hilbert.html#two-clocks">הפאזה היחסית</a> ביניהם משתנה, ו<b>זו</b> התנועה שאפשר למדוד.</li>
+<li><b>רק הפרשי אנרגיה חשובים:</b> אם מוסיפים אותו קבוע לכל האנרגיות, כל המחוגים מאיצים יחד. זו <a class="x" href="hilbert.html#global">פאזה גלובלית</a>, ושום דבר לא משתנה.</li>
+</ul>
+
+<h2>לראות את זה</h2>
+<p>קיוביט בשדה מגנטי. בוחרים את כיוון השדה, כלומר את $H$, ואת מצב ההתחלה. משמאל: שני השעונים של האמפליטודות. מימין: אותו מצב על ספירת בלוך. הציר הכתום הוא כיוון השדה.</p>
+<section class="stage" aria-label="הדמיה של משוואת שרדינגר לקיוביט">
+  <div class="views">
+    <div><svg id="clk" viewBox="0 0 360 200" role="img" aria-label="שני שעונים של האמפליטודות"></svg><p class="cap">האמפליטודות: שני שעונים</p></div>
+    <div><svg id="sph" viewBox="0 0 340 320" role="img" aria-label="ספירת בלוך"></svg><p class="cap">ספירת בלוך</p></div>
+  </div>
+  <div class="grp" id="gh"><span>השדה:</span>
+    <button type="button" data-h="z" aria-pressed="true">לאורך <bdi>z</bdi></button>
+    <button type="button" data-h="x" aria-pressed="false">לאורך <bdi>x</bdi></button>
+    <button type="button" data-h="d" aria-pressed="false">באלכסון</button>
+  </div>
+  <div class="grp" id="gs"><span>מצב התחלה:</span>
+    <button type="button" data-s="0" aria-pressed="false"><bdi dir="ltr">|0⟩</bdi></button>
+    <button type="button" data-s="p" aria-pressed="true"><bdi dir="ltr">|+⟩</bdi></button>
+  </div>
+  <div class="grp"><button type="button" id="play" aria-pressed="false">עצור</button></div>
+  <div class="cards">
+    <div><small>הסתברות למדוד <bdi dir="ltr" class="m">|0⟩</bdi></small><b id="q0"></b></div>
+    <div><small>הסתברות למדוד <bdi dir="ltr" class="m">|1⟩</bdi></small><b id="q1"></b></div>
+  </div>
+  <svg id="plot" viewBox="0 0 320 96" role="img" aria-label="ההסתברות למדוד 1 לאורך הזמן"></svg>
+  <p class="cap">ההסתברות למדוד <bdi dir="ltr" class="m">|1⟩</bdi> לאורך הזמן</p>
+  <p class="bdesc" id="sdesc"></p>
+</section>
+<p>שלושה דברים שכדאי לנסות:</p>
+<ol>
+<li><b>שדה לאורך z, התחלה ב-$|+⟩$:</b> לשני השעונים יש אנרגיות שונות, אז הם מסתובבים במהירויות שונות. האורכים לא משתנים, ולכן גם ההסתברויות. אבל הפאזה היחסית גדלה, והחץ מסתובב סביב z. זו פרצסיית לרמור.</li>
+<li><b>שדה לאורך x, התחלה ב-$|0⟩$:</b> עכשיו $|0⟩$ אינו מצב אנרגיה. האורכים של שני החצים מתחלפים, וההסתברות עוברת הלוך וחזור בין $|0⟩$ ל-$|1⟩$. אלה תנודות רבי.</li>
+<li><b>מצב אנרגיה:</b> שדה לאורך z עם $|0⟩$, או שדה לאורך x עם $|+⟩$. השעונים מסתובבים יחד, אבל החץ על הכדור לא זז בכלל.</li>
+</ol>
+<p>הכלל שעולה מכל הדוגמאות: <b>ההמילטוניאן קובע ציר ומהירות, והמצב מסתובב סביב הציר הזה על ספירת בלוך.</b></p>
+
+<h2>איך פותרים</h2>
+<p>כשההמילטוניאן לא משתנה בזמן, יש מתכון:</p>
+<ol>
+<li>מוצאים את מצבי האנרגיה ואת האנרגיות של $H$.</li>
+<li>כותבים את מצב ההתחלה כצירוף של מצבי האנרגיה.</li>
+<li>כל רכיב צובר פאזה בקצב שקובעת האנרגיה שלו.</li>
+<li>מחברים את הרכיבים בחזרה. זה הפתרון.</li>
+</ol>
+<p>את כל המתכון אפשר לכתוב כאופרטור אחד:</p>
+<div class="formula">|ψ(t)⟩ = e<sup>−iHt/ħ</sup> |ψ(0)⟩</div>
+<p><b>מאיפה האקספוננט?</b> בכל צעד זמן קטן $H$ נותן למצב "דחיפה" קטנה. כשחוזרים על הדחיפה הזו המון פעמים ברצף, מקבלים אקספוננט, בדיוק כמו בריבית דריבית, שבה הרבה תוספות קטנות מצטברות. ה-$i$ הופך את הצמיחה לסיבוב, ולכן האופרטור הזה <a class="x" href="postulates.html#p4">אוניטרי</a>: הוא משמר את ההסתברויות ואפשר להריץ אותו אחורה.</p>
+
+<h2>כשההמילטוניאן משתנה בזמן</h2>
+<p>למשל כשמפעילים שדה רדיו שמסתובב. המתכון לא עובד ישירות, כי מצבי האנרגיה עצמם משתנים. משתמשים בטריקים כמו <a class="x" href="rotating.html">המערכת המסתובבת</a>, שהופכת את הבעיה לבעיה עם המילטוניאן קבוע, או פותרים את המשוואה במחשב, צעד אחר צעד.</p>
+
+<h2>ומה עם חלקיק במרחב?</h2>
+<p>זו אותה משוואה בדיוק. ההבדל הוא שהמצב הוא כבר לא שתי אמפליטודות, אלא אמפליטודה לכל נקודה במרחב: פונקציית הגל. וההמילטוניאן כולל שני חלקים:</p>
+<ul>
+<li><b>אנרגיה קינטית:</b> ככל שפונקציית הגל "מתפתלת" יותר, כלומר אורך הגל קצר יותר, האנרגיה גבוהה יותר.</li>
+<li><b>אנרגיה פוטנציאלית:</b> כמה "יקר" לחלקיק להימצא בכל מקום.</li>
+</ul>
+<p>מצבי האנרגיה הם <b>גלים עומדים</b>, כמו התנודות של מיתר בגיטרה. בקופסה נכנסים רק אורכי גל מסוימים, ולכן האנרגיות בדידות. סופרפוזיציה של שני גלים עומדים מתנהגת כמו הקיוביט: שני מחוגים במהירויות שונות, וההסתברות "משתכשכת" הלוך וחזור בתוך הקופסה בקצב של הפרש האנרגיות.</p>
+
+<footer><a href="index.html">← חזרה לכל העמודים</a></footer>
+</main>
+<script>
+(function(){
+  var doc=document.getElementById('doc');
+  doc.innerHTML=doc.innerHTML.replace(/\$([^$]+)\$/g,'<bdi dir="ltr" class="m">$1</bdi>');
+})();
+(function(){
+  var NS='http://www.w3.org/2000/svg',F='"STIX Two Text",Georgia,serif';
+  function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+  function txt(p,x,y,s,col,size){var t=el('text',{x:x,y:y,fill:col,'font-family':F,'font-size':size||16,'text-anchor':'middle','dominant-baseline':'central'},p);t.textContent=s;return t;}
+  // clocks
+  var CS=document.getElementById('clk');
+  function clock(cx,cy,r,lab,col){
+    txt(CS,cx,20,lab,col,20);
+    el('circle',{cx:cx,cy:cy,r:r,fill:'none',stroke:'var(--rule)','stroke-width':1.5},CS);
+    el('line',{x1:cx-r,y1:cy,x2:cx+r,y2:cy,stroke:'var(--rule)','stroke-width':1},CS);
+    el('line',{x1:cx,y1:cy-r,x2:cx,y2:cy+r,stroke:'var(--rule)','stroke-width':1},CS);
+    var ln=el('line',{x1:cx,y1:cy,x2:cx,y2:cy,stroke:col,'stroke-width':4,'stroke-linecap':'round'},CS);
+    var hd=el('circle',{r:6,fill:col},CS);return {ln:ln,hd:hd,cx:cx,cy:cy,r:r};}
+  var CA=clock(90,112,72,'|0⟩','var(--c0)'),CB=clock(270,112,72,'|1⟩','var(--c1)');
+  function setc(K,re,im){var x=K.cx+K.r*re,y=K.cy-K.r*im,m=Math.hypot(re,im);
+    K.ln.setAttribute('x2',x);K.ln.setAttribute('y2',y);K.hd.setAttribute('cx',x);K.hd.setAttribute('cy',y);K.hd.setAttribute('opacity',m<0.02?0:1);}
+  // sphere
+  var SV=document.getElementById('sph'),C=[170,165],R=118,EX=[-0.43*R,0.26*R],EY=[R,0],EZ=[0,-R];
+  var VV=(function(){var v=[1,0.43,0.26],n=Math.hypot(v[0],v[1],v[2]);return v.map(function(x){return x/n;});})();
+  function pr(v){return [C[0]+v[0]*EX[0]+v[1]*EY[0]+v[2]*EZ[0],C[1]+v[0]*EX[1]+v[1]*EY[1]+v[2]*EZ[1]];}
+  function dotv(p){return p[0]*VV[0]+p[1]*VV[1]+p[2]*VV[2];}
+  function split(pts,old,col,w){var fr='',bk='',pf=false,pb=false;
+    for(var i=0;i<pts.length;i++){var q=pr(pts[i]),vis=dotv(pts[i])>=0,s=q[0].toFixed(1)+' '+q[1].toFixed(1);
+      if(vis){fr+=(pf?'L':'M')+s;pf=true;if(pb)bk+='L'+s;pb=false;}else{bk+=(pb?'L':'M')+s;pb=true;if(pf)fr+='L'+s;pf=false;}}
+    if(old){old[0].setAttribute('d',fr);old[1].setAttribute('d',bk);return old;}
+    var b=el('path',{d:bk,fill:'none',stroke:col,'stroke-width':w,'stroke-dasharray':'4 4',opacity:.55},SV);
+    var f=el('path',{d:fr,fill:'none',stroke:col,'stroke-width':w},SV);return [f,b];}
+  el('circle',{cx:C[0],cy:C[1],r:R,fill:'none',stroke:'var(--muted)','stroke-width':1.2},SV);
+  var eq=[];for(var i=0;i<=96;i++){var a=i/96*2*Math.PI;eq.push([Math.cos(a),Math.sin(a),0]);}split(eq,null,'var(--muted)',.9);
+  function axis(u,fa,g){var p=pr(u.map(function(x){return x*fa;})),q=pr(u.map(function(x){return -x*g;}));
+    el('line',{x1:q[0],y1:q[1],x2:p[0],y2:p[1],stroke:'var(--muted)','stroke-width':.8,'stroke-dasharray':'2 4'},SV);return p;}
+  var az=axis([0,0,1],1.16,1.1),ax=axis([1,0,0],1.75,1.4),ay=axis([0,1,0],1.18,1.12);
+  txt(SV,az[0]-12,az[1]+2,'z','var(--muted)',15);txt(SV,ax[0]-10,ax[1]+8,'x','var(--muted)',15);txt(SV,ay[0]+4,ay[1]-12,'y','var(--muted)',15);
+  var n0=pr([0,0,1]),s0=pr([0,0,-1]);txt(SV,n0[0]+24,n0[1]-10,'|0⟩','var(--c0)',16);txt(SV,s0[0]+24,s0[1]+10,'|1⟩','var(--c1)',16);
+  var hax=el('line',{stroke:'var(--al)','stroke-width':2.4,'stroke-linecap':'round'},SV);
+  var trail=split([[0,0,1]],null,'var(--ph)',2);
+  function mkProj(sv,pr){var L={x:'⟨X⟩',y:'⟨Y⟩',z:'⟨Z⟩'},o={},OFF={x:[-22,8],y:[0,-13],z:[-24,0]};
+    ['x','y','z'].forEach(function(k){o[k]={ln:el('line',{stroke:'var(--c1)','stroke-width':1,'stroke-dasharray':'2 3',opacity:.85},sv),d:el('circle',{r:4.5,fill:'var(--c1)'},sv),
+      t:el('text',{fill:'var(--c1)','font-family':'"STIX Two Text",serif','font-size':13,'text-anchor':'middle','dominant-baseline':'central'},sv)};o[k].t.textContent=L[k];});
+    return function(v,tip){var U={x:[v[0],0,0],y:[0,v[1],0],z:[0,0,v[2]]};
+      ['x','y','z'].forEach(function(k,j){var q=pr(U[k]),show=Math.abs(v[j])>0.08;
+        o[k].d.setAttribute('cx',q[0]);o[k].d.setAttribute('cy',q[1]);o[k].d.setAttribute('opacity',show?1:0.35);
+        o[k].ln.setAttribute('x1',tip[0]);o[k].ln.setAttribute('y1',tip[1]);o[k].ln.setAttribute('x2',q[0]);o[k].ln.setAttribute('y2',q[1]);
+        o[k].t.setAttribute('x',q[0]+OFF[k][0]);o[k].t.setAttribute('y',q[1]+OFF[k][1]);o[k].t.setAttribute('opacity',show?1:0);});};}
+  var PJ=mkProj(SV,pr);
+  var arr=el('line',{x1:C[0],y1:C[1],stroke:'var(--pt)','stroke-width':3.5,'stroke-linecap':'round'},SV);
+  var dot=el('circle',{r:6.5,fill:'var(--pt)'},SV);
+  // plot
+  var PL=document.getElementById('plot'),PW=300,PX=12,PY=8,PH=74;
+  el('line',{x1:PX,y1:PY+PH,x2:PX+PW,y2:PY+PH,stroke:'var(--rule)'},PL);el('line',{x1:PX,y1:PY,x2:PX+PW,y2:PY,stroke:'var(--rule)','stroke-dasharray':'3 3'},PL);
+  txt(PL,PX+PW+2,PY,'1','var(--muted)',11);txt(PL,PX+PW+2,PY+PH,'0','var(--muted)',11);
+  var curve=el('path',{fill:'none',stroke:'var(--c1)','stroke-width':2},PL);
+  // physics: H = hbar*(wbar*I + (W/2) n.sigma), W=1, wbar=1
+  var W=1,WB=1,TMAX=4*Math.PI,NAX={z:[0,0,1],x:[1,0,0],d:[Math.SQRT1_2,0,Math.SQRT1_2]};
+  var hk='z',sk='p',t=0,run=true,last=null,hist=[];
+  function psi(tt){var n=NAX[hk],a0,b0;if(sk==='0'){a0=[1,0];b0=[0,0];}else{a0=[Math.SQRT1_2,0];b0=[Math.SQRT1_2,0];}
+    var c=Math.cos(W*tt/2),s=Math.sin(W*tt/2);
+    // M = c I - i s (n.sigma); n.sigma=[[nz, nx],[nx, -nz]] (ny=0)
+    function mul(z,w){return [z[0]*w[0]-z[1]*w[1],z[0]*w[1]+z[1]*w[0]];}
+    function add(z,w){return [z[0]+w[0],z[1]+w[1]];}
+    var m00=[c,-s*n[2]],m01=[0,-s*n[0]],m11=[c,s*n[2]];
+    var a=add(mul(m00,a0),mul(m01,b0)),b=add(mul(m01,a0),mul(m11,b0));
+    var g=[Math.cos(-WB*tt),Math.sin(-WB*tt)];return [mul(g,a),mul(g,b)];}
+  function bloch(a,b){var re=a[0]*b[0]+a[1]*b[1],im=a[0]*b[1]-a[1]*b[0];return [2*re,2*im,a[0]*a[0]+a[1]*a[1]-b[0]*b[0]-b[1]*b[1]];}
+  var DESC={'z0':'<bdi dir="ltr" class="m">|0⟩</bdi> הוא מצב אנרגיה: רק פאזה גלובלית, והחץ לא זז.',
+    'zp':'שני מחוגים במהירויות שונות: הפאזה היחסית גדלה, והחץ מסתובב סביב z. ההסתברויות קבועות.',
+    'x0':'<bdi dir="ltr" class="m">|0⟩</bdi> אינו מצב אנרגיה: האורכים מתחלפים, וההסתברות עוברת הלוך וחזור.',
+    'xp':'<bdi dir="ltr" class="m">|+⟩</bdi> הוא מצב אנרגיה: השעונים מסתובבים יחד, והחץ לא זז.',
+    'd0':'החץ מסתובב סביב האלכסון, ובחצי סיבוב מגיע ל-<bdi dir="ltr" class="m">|+⟩</bdi>, כמו שער הדמרד.',
+    'dp':'החץ מסתובב סביב האלכסון, ובחצי סיבוב מגיע ל-<bdi dir="ltr" class="m">|0⟩</bdi>, כמו שער הדמרד.'};
+  function draw(){
+    var s=psi(t),a=s[0],b=s[1];setc(CA,a[0],a[1]);setc(CB,b[0],b[1]);
+    var v=bloch(a,b),q=pr(v);arr.setAttribute('x2',q[0]);arr.setAttribute('y2',q[1]);dot.setAttribute('cx',q[0]);dot.setAttribute('cy',q[1]);PJ(v,q);
+    var pts=[],N=160,t1=Math.min(t,2*Math.PI);for(var i=0;i<=N;i++){var ss=psi(t1*i/N);pts.push(bloch(ss[0],ss[1]));}split(pts,trail);
+    var p1=b[0]*b[0]+b[1]*b[1];
+    document.getElementById('q0').textContent=Math.round((1-p1)*100)+'%';document.getElementById('q1').textContent=Math.round(p1*100)+'%';
+    var d='';for(i=0;i<=200;i++){var tt=TMAX*i/200;if(tt>t)break;var sb=psi(tt)[1],pp=sb[0]*sb[0]+sb[1]*sb[1];
+      d+=(i?'L':'M')+(PX+PW*tt/TMAX).toFixed(1)+' '+(PY+PH*(1-pp)).toFixed(1);}curve.setAttribute('d',d);
+  }
+  function setup(){var n=NAX[hk],p=pr(n.map(function(x){return x*1.2;})),q=pr(n.map(function(x){return -x*1.2;}));
+    hax.setAttribute('x1',q[0]);hax.setAttribute('y1',q[1]);hax.setAttribute('x2',p[0]);hax.setAttribute('y2',p[1]);
+    document.getElementById('sdesc').innerHTML=DESC[hk+sk];t=0;draw();}
+  function frame(ts){if(last===null)last=ts;var dt=(ts-last)/1000;last=ts;
+    if(run){t+=dt*1.1;if(t>TMAX)t=0;draw();}requestAnimationFrame(frame);}
+  function pick(g,attr,cb){document.querySelectorAll('#'+g+' button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('#'+g+' button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});cb(b.dataset[attr]);setup();});});}
+  pick('gh','h',function(v){hk=v;});pick('gs','s',function(v){sk=v;});
+  var pb=document.getElementById('play');
+  function setRun(r){run=r;pb.textContent=r?'עצור':'הפעל';}
+  pb.addEventListener('click',function(){setRun(!run);});
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){setRun(false);}
+  setup();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

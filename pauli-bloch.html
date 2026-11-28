@@ -99,6 +99,16 @@ p{margin:.55rem 0}
 footer{margin-top:3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--rule);padding-top:1rem}
 a.x{color:var(--accent);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
 a.x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.uctrl{display:grid;grid-template-columns:auto 1fr 3.2rem;gap:.5rem .8rem;align-items:center;margin:.8rem 0 .3rem;font-size:1rem}
+.uctrl input[type=range]{width:100%}
+.uctrl output{direction:ltr;font-family:"STIX Two Text",serif;text-align:left}
+.upre{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin:.6rem 0}
+.upre button{font-family:"Frank Ruhl Libre",serif;font-size:1rem;padding:.25rem .75rem;border-radius:8px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.upre button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.uread{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:1.08rem;margin:.4rem 0;white-space:nowrap;overflow-x:auto}
+.ut{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:1rem}
+.ut th{font-family:"Secular One",sans-serif;font-weight:400;color:var(--muted);text-align:right;padding:.4rem;border-bottom:2px solid var(--accent)}
+.ut td{padding:.4rem;border-bottom:1px solid var(--rule)}
 .toc{background:var(--card);border-radius:12px;padding:.7rem 1rem;margin:0 0 1.2rem}
 .toc ol{margin:.3rem 0 0;padding-inline-start:1.4rem;columns:2;column-gap:1.5rem}
 .toc a{color:var(--accent);text-decoration:none}
@@ -118,10 +128,11 @@ footer a{color:var(--accent)}
 <li><a href="#bases">ששת מצבי הבסיס</a></li>
 <li><a href="#pauli">מטריצות פאולי</a></li>
 <li><a href="#hadamard">הדמרד</a></li>
-<li><a href="#sr">S ו-R(θ)</a></li>
+<li><a href="#sr">S, T ו-R(θ)</a></li>
 <li><a href="#ops">סוגי אופרטורים</a></li>
 <li><a href="#diag">לכסון</a></li>
 <li><a href="#expect">ערך תצפית</a></li>
+<li><a href="#uncert">סטיית תקן ואי-ודאות</a></li>
 </ol></nav>
 
 
@@ -137,7 +148,7 @@ footer a{color:var(--accent)}
   </div>
   <svg id="sphere" viewBox="0 0 560 480" role="img" aria-labelledby="sph-t sph-d">
     <title id="sph-t">ספירת בלוך עם ששת מצבי הבסיס</title>
-    <desc id="sph-d">ציר z אנכי, ציר x אופקי וציר y לעומק הדף. |0⟩ ו-|1⟩ בקטבים, |+⟩ ו-|−⟩ על ציר x, |+i⟩ ו-|−i⟩ על ציר y. לחיצה על שער מסובבת את כל המצבים חצי סיבוב סביב ציר השער.</desc>
+    <desc id="sph-d">ציר z אנכי, ציר x יוצא מהדף אל הקורא, וציר y אופקי ימינה. |0⟩ ו-|1⟩ בקטבים, |+⟩ ו-|−⟩ על ציר x, |+i⟩ ו-|−i⟩ על ציר y. לחיצה על שער מסובבת את כל המצבים חצי סיבוב סביב ציר השער.</desc>
     <g id="static"></g>
     <g id="trails"></g>
     <g id="axisHi"></g>
@@ -234,7 +245,7 @@ footer a{color:var(--accent)}
 
 <div class="note"><b>למה זה שימושי:</b> H הוא "מתרגם" בין שפת Z לשפת X. רוב המחשבים הקוונטיים יודעים למדוד רק לאורך z. כדי למדוד לאורך x, מפעילים קודם H ואז מודדים z: מה שהיה $|+⟩$ יוצא $0$, ומה שהיה $|−⟩$ יוצא $1$.</div>
 
-<h2 id="sr">סיבובים בזוויות אחרות: S ו-R(θ)</h2>
+<h2 id="sr">סיבובים בזוויות אחרות: S, T ו-R(θ)</h2>
 <p>X, Y, Z ו-H הם כולם חצאי סיבוב, 180°. שערים אחרים מסובבים את הכדור בזוויות אחרות.</p>
 
 <article class="gate z">
@@ -244,6 +255,16 @@ footer a{color:var(--accent)}
   <ul>
   <li>$|0⟩ → |0⟩,&nbsp; |1⟩ → i·|1⟩$ (הקטבים לא זזים)</li>
   <li>$|+⟩ → |+i⟩ → |−⟩ → |−i⟩ → |+⟩$</li>
+  </ul>
+</article>
+
+<article class="gate z">
+  <h3>T: שער π/8 <span class="en">(T gate)</span></h3>
+  <div class="eq"><span>T =</span> <span class="mat"><span class="g2"><span>1</span><span>0</span><span>0</span><span>e<sup>iπ/4</sup></span></span></span></div>
+  <p><b>שמינית סיבוב, 45°, סביב ציר z.</b> חצי מ-S.</p>
+  <ul>
+  <li>$T·T = S$, וארבע פעמים T הן $Z$</li>
+  <li>יחד עם H אפשר לבנות ממנו כמעט כל סיבוב של קיוביט, ולכן הוא שער מרכזי במחשבים קוונטיים</li>
   </ul>
 </article>
 
@@ -260,7 +281,14 @@ footer a{color:var(--accent)}
 <p>כל לחיצה ממשיכה מהמקום הנוכחי.</p>
 <section class="stage" aria-label="ספירת בלוך: S ו-R">
   <div class="gates" role="group" aria-label="בחירת פעולה" id="gates2">
+    <button type="button" data-g="X" aria-pressed="false">X</button>
+    <button type="button" data-g="Y" aria-pressed="false">Y</button>
+    <button type="button" data-g="Z" aria-pressed="false">Z</button>
+    <button type="button" data-g="H" aria-pressed="false">H</button>
     <button type="button" data-g="S" aria-pressed="false">S</button>
+    <button type="button" data-g="Sd" aria-pressed="false"><bdi dir="ltr">S<sup>†</sup></bdi></button>
+    <button type="button" data-g="T" aria-pressed="false">T</button>
+    <button type="button" data-g="Td" aria-pressed="false"><bdi dir="ltr">T<sup>†</sup></bdi></button>
     <button type="button" data-g="R22" aria-pressed="false">R(22.5°)</button>
     <button type="button" data-g="R45" aria-pressed="false">R(45°)</button>
     <button type="button" data-g="R90" aria-pressed="false">R(90°)</button>
@@ -268,11 +296,17 @@ footer a{color:var(--accent)}
     <button type="button" class="reset" data-g="RESET">איפוס</button>
   </div>
   <svg id="sphere2" viewBox="0 0 560 480" role="img" aria-labelledby="sph2-t sph2-d">
-    <title id="sph2-t">ספירת בלוך: הפעלת S ו-R(θ)</title>
-    <desc id="sph2-d">ששת מצבי הבסיס על הכדור. S מסובב אותם רבע סיבוב סביב ציר z; R(θ) מסובבת אותם בזווית 2θ סביב ציר y.</desc>
+    <title id="sph2-t">ספירת בלוך: הפעלת X, Y, Z, H, S, T ו-R(θ)</title>
+    <desc id="sph2-d">ששת מצבי הבסיס על הכדור. X, Y, Z ו-H הם חצאי סיבוב סביב הציר שלהם. S מסובב אותם רבע סיבוב סביב ציר z; R(θ) מסובבת אותם בזווית 2θ סביב ציר y.</desc>
     <g id="static2"></g><g id="trails2"></g><g id="axisHi2"></g><g id="pts2"></g>
   </svg>
-  <div class="panel" id="panel2" aria-live="polite">לחץ על S כמה פעמים ברצף, או נסה את R בזוויות שונות.</div>
+  <div class="panel" id="panel2" aria-live="polite">כל לחיצה ממשיכה מהמצב הנוכחי. נסה לשלב: למשל S פעמיים ואז Z, או H ואחריו R.</div>
+  <div class="legend">
+    <span><span class="dot" style="background:var(--zc)"></span>בסיס Z: הקטבים</span>
+    <span><span class="dot" style="background:var(--xc)"></span>בסיס X: לאורך ציר x</span>
+    <span><span class="dot" style="background:var(--yc)"></span>בסיס Y: לאורך ציר y</span>
+  </div>
+  <div class="panel" id="cum2" aria-live="polite"></div>
 </section>
 
 <h2 id="ops">סוגי אופרטורים</h2>
@@ -285,6 +319,7 @@ footer a{color:var(--accent)}
 <td>על מעגל היחידה: מספרים מרוכבים בגודל 1</td>
 <td>
 <b>S</b>: ערכים עצמיים $1$ ו-$i$<br>
+<b>T</b>: ערכים עצמיים $1$ ו-$e<sup>iπ/4</sup>$<br>
 <b>R(θ)</b>: ערכים עצמיים $e<sup>iθ</sup>$ ו-$e<sup>−iθ</sup>$<br>
 <span style="color:var(--muted);font-size:.95rem">וגם X, Y, Z ו-H</span>
 </td>
@@ -338,6 +373,76 @@ footer a{color:var(--accent)}
 <p>אלה בדיוק הקואורדינטות x, y, z של נקודה על כדור ברדיוס 1, בזווית $θ$ מהקוטב הצפוני ובזווית $φ$ סביב ציר z. לכן החץ של ספירת בלוך הוא וקטור של שלושה ערכי תצפית:</p>
 <div class="eq"><span>n = (⟨X⟩, ⟨Y⟩, ⟨Z⟩)</span></div>
 
+<h2 id="uncert">סטיית תקן ועקרון אי-הוודאות</h2>
+<p>ערך התצפית הוא הממוצע של הרבה מדידות. <b>סטיית התקן</b> אומרת כמה התוצאות מפוזרות סביב הממוצע:</p>
+<div class="eq"><span>(ΔA)<sup>2</sup> = ⟨A<sup>2</sup>⟩ − ⟨A⟩<sup>2</sup></span></div>
+<p>במילים: הממוצע של הריבוע, פחות ריבוע הממוצע. סטיית תקן 0 פירושה שכל מדידה נותנת אותה תוצאה, והגודל "חד" במצב הזה. זה קורה רק במצבים העצמיים של $A$.</p>
+
+<h3>בספין: המרחק מהציר</h3>
+<p>מדידת $Z$ שואלת את החץ "אתה למעלה או למטה?", והוא חייב לענות $+1$ או $−1$. מפרקים את החץ לשני חלקים:</p>
+<ul>
+<li><b>הגובה,</b> הצל על ציר z: החלק ש-$Z$ "רואה". הוא קובע את הממוצע.</li>
+<li><b>המרחק מציר z:</b> החלק ש-$Z$ לא רואה. במדידה הוא הופך לרעש אקראי, וזו סטיית התקן.</li>
+</ul>
+<p>בקוטב אין מרחק מהציר, ולכן אין רעש. על קו המשווה המרחק מקסימלי, והמדידה היא הטלת מטבע.</p>
+
+<h3>עקרון אי-הוודאות בספין</h3>
+<p>החץ לא יכול להיות חד בשלושת הכיוונים בבת אחת. ב-$|0⟩$ המדידה לאורך z חדה לגמרי, ולכן לאורך x ולאורך y היא הטלת מטבע. נסה בהדמיה:</p>
+
+<section class="stage" aria-label="סטיות התקן של X, Y, Z">
+  <svg id="usph" viewBox="0 0 340 300" role="img" aria-label="ספירת בלוך עם הצללים של החץ על שלושת הצירים" style="max-width:380px"></svg>
+  <svg id="ubars" viewBox="0 0 340 150" role="img" aria-label="ממוצע ופיזור לכל ציר" style="max-width:420px"></svg>
+  <div class="uctrl">
+    <label for="uth">זווית <bdi>θ</bdi></label><input id="uth" dir="ltr" type="range" min="0" max="180" step="1" value="0"><output id="uthv"></output>
+    <label for="uph">זווית <bdi>φ</bdi></label><input id="uph" dir="ltr" type="range" min="0" max="360" step="1" value="0"><output id="uphv"></output>
+  </div>
+  <div class="upre">
+    <button type="button" data-u="0,0"><bdi dir="ltr">|0⟩</bdi></button>
+    <button type="button" data-u="90,0"><bdi dir="ltr">|+⟩</bdi></button>
+    <button type="button" data-u="90,90"><bdi dir="ltr">|+i⟩</bdi></button>
+    <button type="button" data-u="45,0">בין <bdi>x</bdi> ל-<bdi>z</bdi></button>
+    <button type="button" data-u="90,45">בין <bdi>x</bdi> ל-<bdi>y</bdi></button>
+  </div>
+  <div id="utab"></div>
+  <div class="uread" id="ur1"></div>
+  <div class="uread" id="ur2"></div>
+</section>
+<p>בכל שורה בפס התחתון, הנקודה היא הממוצע והפס הצבוע הוא הפיזור סביבו. כשהחץ בקוטב, הפס של z מתכווץ לנקודה, והפסים של x ושל y מתפרסים על כל הטווח.</p>
+<p>שתי השורות האחרונות בהדמיה הן שתי דרכים לנסח את עקרון אי-הוודאות בספין:</p>
+<div class="eq"><span>ΔX · ΔY ≥ |⟨Z⟩|</span></div>
+<p>ככל שהחץ קרוב יותר לציר z, הוא פחות יכול להיות חד בכיוונים הניצבים.</p>
+<div class="eq"><span>(ΔX)<sup>2</sup> + (ΔY)<sup>2</sup> + (ΔZ)<sup>2</sup> = 2</span></div>
+<p>הסכום קבוע בכל מצב, ולכן החץ יכול להיות חד לאורך ציר אחד בלבד.</p>
+
+<h3>הצורה הכללית</h3>
+<div class="eq"><span>ΔA · ΔB ≥ ½ |⟨[A, B]⟩|</span></div>
+<p>$[A, B] = AB − BA$ הוא <b>הקומוטטור</b>: כמה משנה הסדר שבו מפעילים את שני האופרטורים. אם הסדר לא משנה, הקומוטטור הוא אפס, אין שום חסם, ואפשר שגם $A$ וגם $B$ יהיו חדים יחד.</p>
+<div class="eq" style="overflow-x:auto;justify-content:flex-start;font-size:clamp(.7rem,2.9vw,1.15rem)"><span style="white-space:nowrap;margin:0 auto">ΔX · ΔY ≥ ½ |⟨[X, Y]⟩| = ½ |⟨XY − YX⟩| = ½ |⟨iZ − (−iZ)⟩| = ½ |⟨2iZ⟩| = |⟨Z⟩|</span></div>
+
+<h3>מקום ותנע</h3>
+<div class="eq"><span>Δx · Δp ≥ ħ/2</span></div>
+<p><b>מה זה Δx ו-Δp:</b> מכינים הרבה חלקיקים באותו מצב, ומודדים לכל אחד מהם איפה הוא. $Δx$ היא סטיית התקן של התוצאות: כמה המקום מפוזר. $Δp$ היא אותו דבר עבור מדידת תנע (מסה כפול מהירות). זה בדיוק כמו $ΔX$ ו-$ΔY$ של הספין, רק עם גדלים שיכולים לקבל כל ערך ולא רק $±1$. $ħ$ הוא קבוע פלאנק, מספר זעיר (בערך $10<sup>−34</sup>$ ג'אול כפול שנייה), ולכן בחיי היומיום לא מרגישים את החסם.</p>
+<p>לחלקיק יש פונקציית גל, והתנע שלו קשור לאורך הגל: אורך גל קצר פירושו תנע גדול.</p>
+<ul>
+<li><b>תנע מדויק</b> פירושו אורך גל אחד בלבד. גל כזה חוזר על עצמו לאינסוף, שווה בכל מקום, ולכן אין לחלקיק מקום מוגדר.</li>
+<li><b>כדי שהחלקיק יהיה במקום מסוים</b> צריך <b>חבילת גל</b>: גל שקיים רק באזור קטן. בונים אותה מחיבור של הרבה גלים עם אורכי גל שונים. באזור החבילה הם מתחזקים, ומחוץ לה הם מבטלים זה את זה.</li>
+<li><b>ככל שהחבילה צרה יותר,</b> צריך לחבר טווח רחב יותר של אורכי גל, כלומר התנע מפוזר יותר.</li>
+</ul>
+<section class="stage" aria-label="חבילת גל: פיזור במקום מול פיזור בתנע">
+  <p class="cap" style="margin:.1rem 0 .2rem"><b>איפה החלקיק.</b> הציר האופקי הוא המקום. הקו הכחול הוא הגל עצמו, והקו המקווקו הוא המעטפת שלו: איפה סביר למצוא את החלקיק.</p>
+  <svg id="wpx" viewBox="0 0 340 134" role="img" aria-label="חבילת הגל במרחב" style="max-width:520px;direction:ltr"></svg>
+  <p class="cap" style="margin:.8rem 0 .2rem"><b>מאילו תנעים החבילה בנויה.</b> הציר האופקי הוא התנע, כלומר אורך הגל. הגובה הוא כמה יש מכל תנע: כמה סביר לקבל אותו במדידת תנע.</p>
+  <svg id="wpk" viewBox="0 0 340 110" role="img" aria-label="אורכי הגל שמהם בנויה החבילה" style="max-width:520px;direction:ltr"></svg>
+  <div class="uctrl">
+    <label for="wsk">פיזור בתנע</label><input id="wsk" dir="ltr" type="range" min="0.15" max="2" step="0.01" value="0.5"><output id="wskv"></output>
+  </div>
+  <div class="uread" id="wr"></div>
+</section>
+<p>הזז את המחוון: כשהתנע כמעט מדויק, הגל משתרע על כל הציר. כשמרחיבים את טווח התנעים, החבילה מתכווצת. המכפלה של שני הפיזורים לא יורדת מתחת ל-$½$ (ביחידות שבהן $ħ = 1$).</p>
+<p>אותו דבר קורה בצליל: כדי לשמוע גובה צליל מדויק צריך לשמוע הרבה תנודות, כלומר צליל שנמשך זמן. נקישה קצרה נגמרת אחרי תנודות ספורות, ולכן אין לה גובה צליל מוגדר.</p>
+<p><b>דוגמה:</b> חלקיק במצב היסוד של קופסה ברוחב $L$. הפיזור במקום הוא בערך $0.18L$, והפיזור בתנע הוא $πħ/L$. המכפלה יוצאת בערך $0.57ħ$, קצת מעל החסם $0.5ħ$.</p>
+
+
 <footer><a href="index.html">← חזרה לכל העמודים</a></footer>
 </main>
 
@@ -348,7 +453,7 @@ footer a{color:var(--accent)}
 
   var NS='http://www.w3.org/2000/svg';
   var C=[280,245], R=165;
-  var EX=[R,0], EY=[0.43*R,-0.26*R], EZ=[0,-R];
+  var EX=[-0.43*R,0.26*R], EY=[R,0], EZ=[0,-R];
   function proj(v){return [C[0]+v[0]*EX[0]+v[1]*EY[0]+v[2]*EZ[0], C[1]+v[0]*EX[1]+v[1]*EY[1]+v[2]*EZ[1]];}
   function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||null)&&p.appendChild(e);return e;}
 
@@ -361,7 +466,7 @@ footer a{color:var(--accent)}
     var t=el('text',{x:a[0],y:a[1],fill:'var(--muted)','font-size':16,'font-family':'STIX Two Text, serif','font-style':'italic','text-anchor':'middle','dominant-baseline':'central'},st);
     t.textContent=lab;
   }
-  axis([0,0,1],1.24,'z'); axis([1,0,0],1.22,'x'); axis([0,1,0],2.15,'y');
+  axis([0,0,1],1.24,'z'); axis([1,0,0],2.15,'x'); axis([0,1,0],1.22,'y');
 
   var defs=[
     {id:'k0', v:[0,0,1],  lab:'|0⟩',  col:'var(--zc)'},
@@ -385,7 +490,7 @@ footer a{color:var(--accent)}
     var ox=dx/L, oy=dy/L, a=-0.7, rx=ox*Math.cos(a)-oy*Math.sin(a), ryy=ox*Math.sin(a)+oy*Math.cos(a);
     d.c.setAttribute('cx',p[0]); d.c.setAttribute('cy',p[1]);
     d.t.setAttribute('x',p[0]+rx*28); d.t.setAttribute('y',p[1]+ryy*28);
-    d.g.setAttribute('opacity', d.cur[1]>0.2?0.5:1);
+    d.g.setAttribute('opacity', d.cur[0]<-0.2?0.5:1);
   }
   defs.forEach(place);
 
@@ -465,7 +570,7 @@ footer a{color:var(--accent)}
 <script>
 (function(){
   var NS='http://www.w3.org/2000/svg', C=[280,245], R=165;
-  var EX=[R,0], EY=[0.43*R,-0.26*R], EZ=[0,-R];
+  var EX=[-0.43*R,0.26*R], EY=[R,0], EZ=[0,-R];
   function proj(v){return [C[0]+v[0]*EX[0]+v[1]*EY[0]+v[2]*EZ[0], C[1]+v[0]*EX[1]+v[1]*EY[1]+v[2]*EZ[1]];}
   function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
   function rot(v,u,t){var c=Math.cos(t),s=Math.sin(t),d=u[0]*v[0]+u[1]*v[1]+u[2]*v[2];
@@ -477,7 +582,7 @@ footer a{color:var(--accent)}
   function axis(u,f,lab){var a=proj(u.map(function(x){return x*f;})),b=proj(u.map(function(x){return -x*f;}));
     el('line',{x1:b[0],y1:b[1],x2:a[0],y2:a[1],stroke:'var(--muted)','stroke-width':.7,'stroke-dasharray':'2 4'},st);
     var t=el('text',{x:a[0],y:a[1],fill:'var(--muted)','font-size':16,'font-family':'STIX Two Text, serif','font-style':'italic','text-anchor':'middle','dominant-baseline':'central'},st);t.textContent=lab;}
-  axis([0,0,1],1.24,'z'); axis([1,0,0],1.22,'x'); axis([0,1,0],2.15,'y');
+  axis([0,0,1],1.24,'z'); axis([1,0,0],2.15,'x'); axis([0,1,0],1.22,'y');
   var defs=[{v:[0,0,1],lab:'|0⟩',col:'var(--zc)'},{v:[0,0,-1],lab:'|1⟩',col:'var(--zc)'},
     {v:[1,0,0],lab:'|+⟩',col:'var(--xc)'},{v:[-1,0,0],lab:'|−⟩',col:'var(--xc)'},
     {v:[0,1,0],lab:'|+i⟩',col:'var(--yc)'},{v:[0,-1,0],lab:'|−i⟩',col:'var(--yc)'}];
@@ -492,18 +597,37 @@ footer a{color:var(--accent)}
     var rx=ox*Math.cos(a)-oy*Math.sin(a),ry=ox*Math.sin(a)+oy*Math.cos(a);
     d.c.setAttribute('cx',p[0]);d.c.setAttribute('cy',p[1]);
     d.t.setAttribute('x',p[0]+rx*28);d.t.setAttribute('y',p[1]+ry*28);
-    d.g.setAttribute('opacity',d.cur[1]>0.2?0.5:1);}
+    d.g.setAttribute('opacity',d.cur[0]<-0.2?0.5:1);}
   defs.forEach(place);
   function k(t){return '<bdi dir="ltr" class="m">'+t+'</bdi>';}
   var D=Math.PI/180;
+  var r2=Math.SQRT1_2;
   var G={
+    X:{u:[1,0,0],ang:180*D,text:'<b>X: חצי סיבוב סביב ציר x.</b> '+k('|0⟩ ↔ |1⟩')+' ו-'+k('|+i⟩ ↔ |−i⟩')+'. '+k('|+⟩')+' ו-'+k('|−⟩')+' על הציר, ולכן לא זזים.'},
+    Y:{u:[0,1,0],ang:180*D,text:'<b>Y: חצי סיבוב סביב ציר y.</b> '+k('|0⟩ ↔ |1⟩')+' ו-'+k('|+⟩ ↔ |−⟩')+'. '+k('|+i⟩')+' ו-'+k('|−i⟩')+' לא זזים.'},
+    Z:{u:[0,0,1],ang:180*D,text:'<b>Z: חצי סיבוב סביב ציר z.</b> הקטבים נשארים; '+k('|+⟩ ↔ |−⟩')+' ו-'+k('|+i⟩ ↔ |−i⟩')+'. זה בדיוק S פעמיים.'},
+    H:{u:[r2,0,r2],ang:180*D,text:'<b>H: חצי סיבוב סביב האלכסון בין x ל-z.</b> '+k('|0⟩ ↔ |+⟩')+', '+k('|1⟩ ↔ |−⟩')+', וציר y מתהפך: '+k('|+i⟩ ↔ |−i⟩')+'.'},
+    Sd:{u:[0,0,1],ang:-90*D,lab:'S†',text:'<b>S'+'<sup>†</sup>'+': רבע סיבוב סביב ציר z, בכיוון ההפוך.</b> '+k('|+⟩ → |−i⟩ → |−⟩ → |+i⟩ → |+⟩')+'. S אוניטרי, ולכן '+k('S<sup>†</sup> = S<sup>−1</sup>')+': S'+'<sup>†</sup>'+' מבטל את S. אבל S לא הרמיטי, ולכן '+k('S<sup>†</sup> ≠ S')+': הם מסובבים לכיוונים שונים ומגיעים למקומות שונים.'},
+    T:{u:[0,0,1],ang:45*D,lab:'T',text:'<b>T: שמינית סיבוב, 45°, סביב ציר z.</b> הקטבים לא זזים, וכל נקודה על קו המשווה מתקדמת חצי צעד: '+k('|+⟩')+' מגיע לנקודה באמצע הדרך ל-'+k('|+i⟩')+'. פעמיים T הן S, וארבע פעמים T הן Z.'},
+    Td:{u:[0,0,1],ang:-45*D,lab:'T†',text:'<b>T'+'<sup>†</sup>'+': שמינית סיבוב סביב ציר z, בכיוון ההפוך.</b> מבטל את T, כי T אוניטרי. T לא הרמיטי, ולכן '+k('T<sup>†</sup> ≠ T')+'.'},
     S:{u:[0,0,1],ang:90*D,text:'<b>S: רבע סיבוב סביב ציר z.</b> הקטבים לא זזים, וכל נקודה על קו המשווה מתקדמת צעד אחד: '+k('|+⟩ → |+i⟩ → |−⟩ → |−i⟩ → |+⟩')+'. אחרי ארבע לחיצות הכול חוזר למקום.'},
     R22:{u:[0,1,0],ang:45*D,text:'<b>'+k('R(22.5°)')+':</b> במרחב הילברט הווקטור הסתובב ב-'+k('22.5°')+'. על הכדור זה סיבוב של '+k('45°')+' סביב ציר y.'},
     R45:{u:[0,1,0],ang:90*D,text:'<b>'+k('R(45°)')+':</b> במרחב הילברט '+k('45°')+', על הכדור '+k('90°')+'. מנקודת ההתחלה, '+k('|0⟩')+' מגיע ל-'+k('|+⟩')+': מהקוטב לקו המשווה.'},
     R90:{u:[0,1,0],ang:180*D,text:'<b>'+k('R(90°)')+':</b> במרחב הילברט '+k('90°')+', כלומר מצב ניצב. על הכדור '+k('180°')+': מנקודת ההתחלה, '+k('|0⟩')+' מגיע ל-'+k('|1⟩')+', הקוטב הנגדי. זה בעצם Y: '+k('R(90°) = −i·Y')+', וה-'+k('−i')+' הוא פאזה גלובלית.'},
     R180:{u:[0,1,0],ang:360*D,text:'<b>'+k('R(180°)')+':</b> במרחב הילברט '+k('180°')+', והווקטור הפך ל-'+k('−|0⟩')+'. על הכדור זה סיבוב מלא של '+k('360°')+': כל נקודה חוזרת למקומה, כי המינוס הוא רק פאזה גלובלית.'}
   };
-  var panel=document.getElementById('panel2'),anim=null,busy=false;
+  var panel=document.getElementById('panel2'),anim=null,busy=false,seq=[],cum=document.getElementById('cum2');
+  var BAS=[[[0,0,1],'|0⟩'],[[0,0,-1],'|1⟩'],[[1,0,0],'|+⟩'],[[-1,0,0],'|−⟩'],[[0,1,0],'|+i⟩'],[[0,-1,0],'|−i⟩']];
+  function f2(x){var v=Math.round(x*100)/100;if(Object.is(v,-0))v=0;return (v<0?'−':'')+Math.abs(v).toFixed(2);}
+  function name(v){for(var i=0;i<BAS.length;i++){var b=BAS[i][0];if(b[0]*v[0]+b[1]*v[1]+b[2]*v[2]>0.995)return [BAS[i][1],''];}
+    return ['('+f2(v[0])+', '+f2(v[1])+', '+f2(v[2])+')','נקודה בין הבסיסים'];}
+  function updCum(){var h='<b>האפקט המצטבר</b>';
+    function sup(t){return t.replace(/†/g,'<sup>†</sup>');}
+    h+=seq.length?' של '+k(sup(seq.join(' → '))):': עוד לא הופעל שום שער.';
+    if(seq.length)h+='<br>בכתיב של אופרטורים: '+k(sup(seq.slice().reverse().join(' '))+' |ψ⟩');
+    h+='<table class="map" style="margin:.4rem 0 0">';
+    for(var i=0;i<6;i++){var nm=name(defs[i].cur);h+='<tr><td class="k" style="text-align:center">'+k(defs[i].lab+'  →  '+nm[0])+'</td><td class="n">'+nm[1]+'</td></tr>';}
+    cum.innerHTML=h+'</table>';}
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function clearHi(){while(hi.firstChild)hi.removeChild(hi.firstChild);}
   function drawAxis(u){var f=1.3,a=proj(u.map(function(x){return x*f;})),b=proj(u.map(function(x){return -x*f;}));
@@ -513,9 +637,9 @@ footer a{color:var(--accent)}
   function run(key){
     if(anim)cancelAnimationFrame(anim);
     clearHi();
-    if(key==='RESET'){press('');defs.forEach(function(d){d.cur=d.v.slice();d.tr.setAttribute('points','');place(d);});
-      panel.innerHTML='לחץ על S כמה פעמים ברצף, או נסה את R בזוויות שונות.';return;}
-    var g=G[key];press(key);drawAxis(g.u);panel.innerHTML=g.text;
+    if(key==='RESET'){seq=[];press('');defs.forEach(function(d){d.cur=d.v.slice();d.tr.setAttribute('points','');place(d);});
+      panel.innerHTML='כל לחיצה ממשיכה מהמצב הנוכחי. נסה לשלב: למשל S פעמיים ואז Z, או H ואחריו R.';updCum();return;}
+    var g=G[key];press(key);drawAxis(g.u);panel.innerHTML=g.text;seq.push(g.lab||({R22:'R(22.5°)',R45:'R(45°)',R90:'R(90°)',R180:'R(180°)'}[key]||key));
     var start=defs.map(function(d){return d.cur.slice();});
     defs.forEach(function(d){d.path=[];});
     var t0=null,dur=Math.max(900,1500*g.ang/Math.PI);
@@ -523,10 +647,83 @@ footer a{color:var(--accent)}
       var q=reduce?1:Math.min(1,(ts-t0)/dur),e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;
       defs.forEach(function(d,i){d.cur=rot(start[i],g.u,g.ang*e);var p=proj(d.cur);
         d.path.push(p[0].toFixed(1)+','+p[1].toFixed(1));d.tr.setAttribute('points',d.path.join(' '));place(d);});
-      if(q<1)anim=requestAnimationFrame(step);}
+      if(q<1)anim=requestAnimationFrame(step);else updCum();}
     anim=requestAnimationFrame(step);
   }
   btns.forEach(function(b){b.addEventListener('click',function(){run(b.dataset.g);});});
+  updCum();
+})();
+</script>
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg',F='"STIX Two Text",Georgia,serif';
+  function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+  function txt(p,x,y,s,col,size){var t=el('text',{x:x,y:y,fill:col,'font-family':F,'font-size':size||15,'text-anchor':'middle','dominant-baseline':'central'},p);t.textContent=s;return t;}
+  var SV=document.getElementById('usph'),C=[165,150],R=110,EX=[-0.43*R,0.26*R],EY=[R,0],EZ=[0,-R];
+  function pr(v){return [C[0]+v[0]*EX[0]+v[1]*EY[0]+v[2]*EZ[0],C[1]+v[0]*EX[1]+v[1]*EY[1]+v[2]*EZ[1]];}
+  el('circle',{cx:C[0],cy:C[1],r:R,fill:'none',stroke:'var(--muted)','stroke-width':1.2},SV);
+  var eq=[];for(var i=0;i<=96;i++){var a=i/96*2*Math.PI;var q=pr([Math.cos(a),Math.sin(a),0]);eq.push((i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1));}
+  el('path',{d:eq.join(''),fill:'none',stroke:'var(--muted)','stroke-width':.8,'stroke-dasharray':'4 4',opacity:.8},SV);
+  function axis(u,fa,g,col,lab,dx,dy){var p=pr(u.map(function(x){return x*fa;})),q=pr(u.map(function(x){return -x*g;}));
+    el('line',{x1:q[0],y1:q[1],x2:p[0],y2:p[1],stroke:col,'stroke-width':1,'stroke-dasharray':'2 4'},SV);txt(SV,p[0]+dx,p[1]+dy,lab,col,15);}
+  axis([0,0,1],1.16,1.1,'var(--zc)','z',-12,2);axis([1,0,0],1.75,1.4,'var(--xc)','x',-10,8);axis([0,1,0],1.18,1.12,'var(--yc)','y',4,-12);
+  var drop={},sh={};
+  ['x','y','z'].forEach(function(k){drop[k]=el('line',{stroke:'var(--'+k+'c)','stroke-width':1,'stroke-dasharray':'3 3'},SV);sh[k]=el('circle',{r:5,fill:'var(--'+k+'c)'},SV);});
+  var arr=el('line',{x1:C[0],y1:C[1],stroke:'var(--ink)','stroke-width':3.4,'stroke-linecap':'round'},SV);
+  var dot=el('circle',{r:6.5,fill:'var(--ink)'},SV);
+  var BV=document.getElementById('ubars'),L=70,Rr=300,rows={};
+  function bx(v){return L+(v+1)/2*(Rr-L);}
+  ['x','y','z'].forEach(function(k,j){var y=28+j*44,col='var(--'+k+'c)';
+    txt(BV,30,y,k.toUpperCase(),col,17);
+    el('line',{x1:L,y1:y,x2:Rr,y2:y,stroke:'var(--rule)','stroke-width':2},BV);
+    [-1,0,1].forEach(function(v){el('line',{x1:bx(v),y1:y-6,x2:bx(v),y2:y+6,stroke:'var(--rule)','stroke-width':1.5},BV);if(j===2)txt(BV,bx(v),y+20,(v<0?'−':v>0?'+':'')+Math.abs(v),'var(--muted)',12);});
+    rows[k]={band:el('rect',{y:y-7,height:14,rx:4,fill:col,opacity:.28},BV),m:el('circle',{cy:y,r:6,fill:col},BV)};});
+  function f2(x){var v=Math.round(x*100)/100;return (Object.is(v,-0)?0:v).toFixed(2).replace('-','−');}
+  var th=document.getElementById('uth'),ph=document.getElementById('uph');
+  function upd(){var t=th.value*Math.PI/180,p=ph.value*Math.PI/180;
+    var n=[Math.sin(t)*Math.cos(p),Math.sin(t)*Math.sin(p),Math.cos(t)],tip=pr(n);
+    arr.setAttribute('x2',tip[0]);arr.setAttribute('y2',tip[1]);dot.setAttribute('cx',tip[0]);dot.setAttribute('cy',tip[1]);
+    var U={x:[1,0,0],y:[0,1,0],z:[0,0,1]},d={};
+    ['x','y','z'].forEach(function(k,j){var m=n[j],q=pr(U[k].map(function(u){return u*m;}));
+      sh[k].setAttribute('cx',q[0]);sh[k].setAttribute('cy',q[1]);
+      drop[k].setAttribute('x1',tip[0]);drop[k].setAttribute('y1',tip[1]);drop[k].setAttribute('x2',q[0]);drop[k].setAttribute('y2',q[1]);
+      var sd=Math.sqrt(Math.max(0,1-m*m));d[k]=sd;
+      var a=Math.max(-1,m-sd),b=Math.min(1,m+sd);rows[k].band.setAttribute('x',bx(a));rows[k].band.setAttribute('width',Math.max(2,bx(b)-bx(a)));
+      rows[k].m.setAttribute('cx',bx(m));});
+    document.getElementById('uthv').textContent=th.value+'°';document.getElementById('uphv').textContent=ph.value+'°';
+    var tb='<table class="ut"><tr><th>ציר</th><th>ממוצע (<bdi dir="ltr">⟨A⟩</bdi>)</th><th>סטיית תקן (<bdi dir="ltr">ΔA</bdi>)</th></tr>';
+    ['x','y','z'].forEach(function(k,j){var m=n[j],sd=d[k];
+      tb+='<tr><td><bdi dir="ltr">'+k.toUpperCase()+'</bdi></td><td><bdi dir="ltr">'+f2(m)+'</bdi></td><td><bdi dir="ltr">'+f2(sd)+'</bdi></td></tr>';});
+    document.getElementById('utab').innerHTML=tb+'</table>';
+    document.getElementById('ur1').textContent='ΔX · ΔY = '+f2(d.x*d.y)+'  ≥  |⟨Z⟩| = '+f2(Math.abs(n[2]));
+    document.getElementById('ur2').textContent='ΔX² + ΔY² + ΔZ² = '+f2(d.x*d.x+d.y*d.y+d.z*d.z);}
+  th.addEventListener('input',upd);ph.addEventListener('input',upd);
+  document.querySelectorAll('.upre button').forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.u.split(',');th.value=v[0];ph.value=v[1];upd();});});
+  upd();
+})();
+</script>
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+  var X=document.getElementById('wpx'),K=document.getElementById('wpk'),PX=10,PW=320,K0=4;
+  el('line',{x1:PX,y1:65,x2:PX+PW,y2:65,stroke:'var(--rule)'},X);
+  var env1=el('path',{fill:'none',stroke:'var(--muted)','stroke-dasharray':'4 3','stroke-width':1},X);
+  var env2=el('path',{fill:'none',stroke:'var(--muted)','stroke-dasharray':'4 3','stroke-width':1},X);
+  var wave=el('path',{fill:'none',stroke:'var(--accent)','stroke-width':1.8},X);
+  el('line',{x1:PX,y1:95,x2:PX+PW,y2:95,stroke:'var(--rule)'},K);
+  var kc=el('path',{fill:'var(--accent-soft)',stroke:'var(--accent)','stroke-width':1.8},K);
+  var t=el('text',{x:PX+PW/2,y:108,fill:'var(--muted)','font-size':11,'text-anchor':'middle'},K);t.textContent='תנע';var t2=el('text',{x:PX+PW/2,y:128,fill:'var(--muted)','font-size':11,'text-anchor':'middle'},X);t2.textContent='מקום';
+  function upd(){var sk=+document.getElementById('wsk').value,dx=1/(2*sk),a='',b='',c='',d='';
+    for(var i=0;i<=600;i++){var x=-12+24*i/600,e=Math.exp(-x*x/(4*dx*dx)),sx=PX+PW*i/600;
+      a+=(i?'L':'M')+sx.toFixed(1)+' '+(65-50*e*Math.cos(K0*x)).toFixed(1);
+      b+=(i?'L':'M')+sx.toFixed(1)+' '+(65-50*e).toFixed(1);c+=(i?'L':'M')+sx.toFixed(1)+' '+(65+50*e).toFixed(1);}
+    wave.setAttribute('d',a);env1.setAttribute('d',b);env2.setAttribute('d',c);
+    for(i=0;i<=300;i++){var k=K0-6+12*i/300,g=Math.exp(-(k-K0)*(k-K0)/(2*sk*sk)),sx2=PX+PW*i/300;d+=(i?'L':'M')+sx2.toFixed(1)+' '+(95-80*g).toFixed(1);}
+    kc.setAttribute('d',d+'L'+(PX+PW)+' 95L'+PX+' 95Z');
+    document.getElementById('wskv').textContent=sk.toFixed(2);
+    document.getElementById('wr').textContent='Δx = '+dx.toFixed(2)+',   Δp = '+sk.toFixed(2)+',   Δx · Δp = '+(dx*sk).toFixed(2)+'  ≥  0.5';}
+  document.getElementById('wsk').addEventListener('input',upd);upd();
 })();
 </script>
 </body>

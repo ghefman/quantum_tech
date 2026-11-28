@@ -232,11 +232,12 @@ footer a{color:var(--accent)}
 <li><b>הזווית על ספירת בלוך:</b> הזווית בין החץ על הכדור לבין הקוטב הצפוני, שבו נמצא $|0⟩$. בנוסחה זו $θ$ עצמה.</li>
 </ul>
 <p>הזווית על הכדור תמיד כפולה מהזווית במרחב הילברט. הזז את הסליידר כדי לראות את שתיהן יחד:</p>
+<p class="note"><b>שים לב:</b> בספירה הזו הצירים מסובבים לעומת שאר הספירות באתר: ציר x אופקי ימינה, וציר y נכנס לעומק הדף. ככה מעגל x-z נמצא בדיוק במישור המסך, וקל לראות עליו את הזווית. בשאר הספירות ציר x יוצא מהדף אל הקורא, וציר y אופקי.</p>
 
 <section class="stage" aria-label="הזווית במרחב הילברט מול הזווית על הכדור">
   <div class="views">
     <div><svg id="hp" viewBox="0 0 300 270" role="img" aria-label="מישור האמפליטודות הממשיות"></svg><div class="cap">מרחב הילברט: מישור האמפליטודות</div></div>
-    <div><svg id="xz" viewBox="0 0 300 270" role="img" aria-label="ספירת בלוך: הנקודה נעה על מעגל x-z"></svg><div class="cap">ספירת בלוך</div></div>
+    <div><svg id="xz" viewBox="0 0 300 270" role="img" aria-label="ספירת בלוך: הנקודה נעה על מעגל x-z"></svg><div class="cap">ספירת בלוך (בכיוון צירים אחר)</div></div>
   </div>
   <div class="ctrl" style="grid-template-columns:auto 1fr 3.8rem">
     <label for="beta">זווית במרחב הילברט</label><input type="range" id="beta" min="0" max="180" step="0.5" value="30"><output id="bv"></output>
@@ -284,7 +285,7 @@ footer a{color:var(--accent)}
   }
   var A=clock(90,112,72,'|0⟩','var(--c0)'), B=clock(270,112,72,'|1⟩','var(--c1)');
 
-  var sv=document.getElementById('sphere'), C=[175,165], R=118, EX=[R,0], EY=[0.43*R,-0.26*R], EZ=[0,-R];
+  var sv=document.getElementById('sphere'), C=[175,165], R=118, EX=[-0.43*R,0.26*R], EY=[R,0], EZ=[0,-R];
   function pr(v){return [C[0]+v[0]*EX[0]+v[1]*EY[0]+v[2]*EZ[0], C[1]+v[0]*EX[1]+v[1]*EY[1]+v[2]*EZ[1]];}
   el('circle',{cx:C[0],cy:C[1],r:R,fill:'none',stroke:'var(--muted)','stroke-width':1.2},sv);
   var d='';for(var i=0;i<=96;i++){var a=i/96*2*Math.PI,q=pr([Math.cos(a),Math.sin(a),0]);d+=(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1);}
@@ -292,15 +293,24 @@ footer a{color:var(--accent)}
   function axis(u,f,g,lab){var a=pr(u.map(function(x){return x*f;})),b=pr(u.map(function(x){return -x*g;}));
     el('line',{x1:b[0],y1:b[1],x2:a[0],y2:a[1],stroke:'var(--muted)','stroke-width':.8,'stroke-dasharray':'2 4'},sv);
     var t=el('text',{x:a[0]+8,y:a[1]+4,fill:'var(--muted)','font-family':F,'font-style':'italic','font-size':16},sv);t.textContent=lab;}
-  axis([0,0,1],1.15,1.08,'z'); axis([1,0,0],1.18,1.12,'x'); axis([0,1,0],1.85,1.45,'y');
+  axis([0,0,1],1.15,1.08,'z'); axis([1,0,0],1.85,1.45,'x'); axis([0,1,0],1.18,1.12,'y');
   var l0=el('text',{x:C[0]-34,y:C[1]-R-6,fill:'var(--c0)','font-family':F,'font-size':18},sv);l0.textContent='|0⟩';
   var l1=el('text',{x:C[0]-34,y:C[1]+R+20,fill:'var(--c1)','font-family':F,'font-size':18},sv);l1.textContent='|1⟩';
-  [[[1,0,0],'|+⟩',-6,22],[[-1,0,0],'|−⟩',-30,22],[[0,1,0],'|+i⟩',8,-8],[[0,-1,0],'|−i⟩',-38,18]].forEach(function(b){
+  [[[1,0,0],'|+⟩',-34,18],[[-1,0,0],'|−⟩',6,-8],[[0,1,0],'|+i⟩',6,20],[[0,-1,0],'|−i⟩',-36,20]].forEach(function(b){
     var q=pr(b[0]); el('circle',{cx:q[0],cy:q[1],r:4.5,fill:'var(--muted)'},sv);
     var t=el('text',{x:q[0]+b[2],y:q[1]+b[3],fill:'var(--muted)','font-family':F,'font-size':16},sv);t.textContent=b[1];
   });
   var rad=el('line',{x1:C[0],y1:C[1],x2:C[0],y2:C[1],stroke:'var(--pt)','stroke-width':3,'stroke-linecap':'round'},sv);
   var dot=el('circle',{r:8,fill:'var(--pt)'},sv);
+  function mkProj(sv,pr){var L={x:'⟨X⟩',y:'⟨Y⟩',z:'⟨Z⟩'},o={},OFF={x:[-22,8],y:[0,-13],z:[-24,0]};
+    ['x','y','z'].forEach(function(k){o[k]={ln:el('line',{stroke:'var(--c1)','stroke-width':1,'stroke-dasharray':'2 3',opacity:.85},sv),d:el('circle',{r:4.5,fill:'var(--c1)'},sv),
+      t:el('text',{fill:'var(--c1)','font-family':'"STIX Two Text",serif','font-size':13,'text-anchor':'middle','dominant-baseline':'central'},sv)};o[k].t.textContent=L[k];});
+    return function(v,tip){var U={x:[v[0],0,0],y:[0,v[1],0],z:[0,0,v[2]]};
+      ['x','y','z'].forEach(function(k,j){var q=pr(U[k]),show=Math.abs(v[j])>0.08;
+        o[k].d.setAttribute('cx',q[0]);o[k].d.setAttribute('cy',q[1]);o[k].d.setAttribute('opacity',show?1:0.35);
+        o[k].ln.setAttribute('x1',tip[0]);o[k].ln.setAttribute('y1',tip[1]);o[k].ln.setAttribute('x2',q[0]);o[k].ln.setAttribute('y2',q[1]);
+        o[k].t.setAttribute('x',q[0]+OFF[k][0]);o[k].t.setAttribute('y',q[1]+OFF[k][1]);o[k].t.setAttribute('opacity',show?1:0);});};}
+  var PJ=mkProj(sv,pr);
 
   var $=function(id){return document.getElementById(id);};
   function f2(x){var v=Math.round(x*100)/100;return (v===0?0:v).toFixed(2);}
@@ -312,7 +322,7 @@ footer a{color:var(--accent)}
       K.ln.setAttribute('x2',x);K.ln.setAttribute('y2',y);K.hd.setAttribute('cx',x);K.hd.setAttribute('cy',y);K.hd.setAttribute('opacity',m<0.02?0:1);}
     set(A,ma,al); set(B,mb,al+ph);
     var p=pr([Math.sin(th)*Math.cos(ph),Math.sin(th)*Math.sin(ph),Math.cos(th)]);
-    rad.setAttribute('x2',p[0]);rad.setAttribute('y2',p[1]);dot.setAttribute('cx',p[0]);dot.setAttribute('cy',p[1]);
+    rad.setAttribute('x2',p[0]);rad.setAttribute('y2',p[1]);dot.setAttribute('cx',p[0]);dot.setAttribute('cy',p[1]);PJ([Math.sin(th)*Math.cos(ph),Math.sin(th)*Math.sin(ph),Math.cos(th)],p);
     $('lt').textContent=thd+'°'; $('lp').textContent=phd+'°'; $('la').textContent=ald+'°';
     $('live').innerHTML='|ψ⟩ = <span class="a">e<sup>i·'+ald+'°</sup></span> ( '+f2(ma)+' |0⟩ + <span class="p">e<sup>i·'+phd+'°</sup></span> '+f2(mb)+' |1⟩ )';
     $('p0').textContent=Math.round(ma*ma*100)+'%'; $('p1').textContent=Math.round(mb*mb*100)+'%';
@@ -400,7 +410,7 @@ footer a{color:var(--accent)}
   function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
   function txt(p,x,y,s,col,size){var t=el('text',{x:x,y:y,fill:col,'font-family':F,'font-size':size||16,'text-anchor':'middle','dominant-baseline':'central'},p);t.textContent=s;return t;}
   function k(t){return '<bdi dir="ltr" class="m">'+t+'</bdi>';}
-  var sv=document.getElementById('nsph'),C=[170,170],R=120,EX=[R,0],EY=[0.43*R,-0.26*R],EZ=[0,-R];
+  var sv=document.getElementById('nsph'),C=[170,170],R=120,EX=[-0.43*R,0.26*R],EY=[R,0],EZ=[0,-R];
   function pr(v){return [C[0]+v[0]*EX[0]+v[1]*EY[0]+v[2]*EZ[0],C[1]+v[0]*EX[1]+v[1]*EY[1]+v[2]*EZ[1]];}
   function path(pts){return pts.map(function(q,i){return (i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1);}).join('');}
   el('circle',{cx:C[0],cy:C[1],r:R,fill:'none',stroke:'var(--muted)','stroke-width':1.2},sv);
@@ -408,8 +418,8 @@ footer a{color:var(--accent)}
   el('path',{d:path(eq),fill:'none',stroke:'var(--muted)','stroke-width':.8,'stroke-dasharray':'4 4',opacity:.8},sv);
   function axis(u,f,g){var a=pr(u.map(function(x){return x*f;})),b=pr(u.map(function(x){return -x*g;}));
     el('line',{x1:b[0],y1:b[1],x2:a[0],y2:a[1],stroke:'var(--muted)','stroke-width':.8,'stroke-dasharray':'2 4'},sv);return a;}
-  var az=axis([0,0,1],1.16,1.1),ax=axis([1,0,0],1.18,1.12),ay=axis([0,1,0],1.75,1.4);
-  txt(sv,az[0]-12,az[1]+2,'z','var(--muted)',15);txt(sv,ax[0]+4,ax[1]-12,'x','var(--muted)',15);txt(sv,ay[0]+8,ay[1]-4,'y','var(--muted)',15);
+  var az=axis([0,0,1],1.16,1.1),ax=axis([1,0,0],1.75,1.4),ay=axis([0,1,0],1.18,1.12);
+  txt(sv,az[0]-12,az[1]+2,'z','var(--muted)',15);txt(sv,ax[0]-10,ax[1]+8,'x','var(--muted)',15);txt(sv,ay[0]+4,ay[1]-12,'y','var(--muted)',15);
   var n0=pr([0,0,1]),s0=pr([0,0,-1]);
   txt(sv,n0[0]+22,n0[1]-10,'|0⟩','var(--c0)',16);txt(sv,s0[0]+22,s0[1]+10,'|1⟩','var(--c1)',16);
   var shadow=el('line',{stroke:'var(--muted)','stroke-width':1.2,'stroke-dasharray':'3 3'},sv);

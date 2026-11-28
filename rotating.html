@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>המערכת המסתובבת</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Secular+One&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFBFE; --ink:#1B1E4B; --muted:#5A5F86; --accent:#4F5BD5; --accent-soft:#ECEEFE;
+  --rule:#DADDF0; --card:#FFFFFF;
+  --c0:#C2543A; --c1:#0E7C6E; --th:#4F5BD5; --ph:#8A3FB8; --al:#A0620C; --pt:#3A3F8F;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#12142E; --ink:#E8E9F7; --muted:#A3A7CF; --accent:#8E97FF; --accent-soft:#1E2250;
+    --rule:#2A2E5A; --card:#181B3C;
+    --c0:#F08E74; --c1:#5FD0BE; --th:#8E97FF; --ph:#D19BF2; --al:#F2B05A; --pt:#C9CCFF; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#12142E; --ink:#E8E9F7; --muted:#A3A7CF; --accent:#8E97FF; --accent-soft:#1E2250;
+  --rule:#2A2E5A; --card:#181B3C;
+  --c0:#F08E74; --c1:#5FD0BE; --th:#8E97FF; --ph:#D19BF2; --al:#F2B05A; --pt:#C9CCFF; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Frank Ruhl Libre","David Libre",Georgia,serif;font-size:1.08rem;line-height:1.75}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.15rem 4rem}
+h3{font-family:"Secular One",sans-serif;font-weight:400;font-size:1.2rem;color:var(--accent);margin:1.8rem 0 .3rem}
+h1,h2{font-family:"Secular One","Frank Ruhl Libre",sans-serif;font-weight:400;line-height:1.25}
+h1{font-size:2rem;margin:.4rem 0 .3rem}
+h2{font-size:1.5rem;margin:2.6rem 0 .6rem;padding-bottom:.35rem;border-bottom:2px solid var(--accent)}
+p{margin:.55rem 0}
+.sub{color:var(--muted);margin:0 0 1.2rem}
+.m{font-family:"STIX Two Text","Cambria Math",serif;white-space:nowrap;unicode-bidi:isolate}
+.en{font-family:"STIX Two Text",Georgia,serif;font-size:.88em;color:var(--muted);unicode-bidi:isolate}
+.formula{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:clamp(1.15rem,4.6vw,1.6rem);
+  margin:1rem 0 .4rem;padding:.8rem .4rem;background:var(--card);border:1px solid var(--rule);border-radius:12px;overflow-x:auto;white-space:nowrap}
+.formula .a{color:var(--al)} .formula .p{color:var(--ph)} .formula .t{color:var(--th)}
+.formula sup{font-size:.62em}
+.key{display:grid;grid-template-columns:auto 1fr;gap:.25rem .8rem;margin:.6rem 0 1rem;font-size:1rem}
+.key .sym{direction:ltr;font-family:"STIX Two Text",serif;font-size:1.1rem;text-align:center}
+.stage{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:1rem .9rem 1.1rem;margin:1.2rem 0}
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;align-items:center;direction:ltr}
+.views svg{width:100%;height:auto;display:block}
+.cap{direction:rtl;text-align:center;color:var(--muted);font-size:.95rem;margin-top:-.2rem}
+.ctrl{display:grid;grid-template-columns:auto 1fr 3.4rem;gap:.55rem .8rem;align-items:center;margin:1rem 0 .4rem;font-size:1rem}
+.ctrl label{white-space:nowrap}
+.ctrl output{direction:ltr;font-family:"STIX Two Text",serif;text-align:left}
+.ctrl input[type=range]{width:100%}
+#lt{color:var(--th)} #lp{color:var(--ph)} #la{color:var(--al)}
+.live{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:clamp(1rem,4vw,1.25rem);margin:.6rem 0;overflow-x:auto;white-space:nowrap}
+.live .a{color:var(--al)} .live .p{color:var(--ph)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.6rem 0}
+.cards div{background:var(--accent-soft);border-radius:8px;padding:.4rem .8rem}
+.cards small{display:block;color:var(--muted);font-size:.9rem}
+.cards b{font-family:"STIX Two Text",serif;font-size:1.4rem;font-weight:500}
+.presets{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem;align-items:center}
+.presets span{color:var(--muted);font-size:.95rem}
+.presets button{font-family:"STIX Two Text",serif;font-size:1rem;padding:.25rem .7rem;border-radius:8px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;direction:ltr}
+.presets button[dir="rtl"]{direction:rtl;font-family:"Frank Ruhl Libre",serif}
+.presets button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bdesc{text-align:center;min-height:1.9em;margin:.5rem 0 .2rem;font-size:1.05rem}
+.note{background:var(--accent-soft);border-radius:8px;padding:.75rem .95rem;margin:1rem 0}
+.wrap{overflow-x:auto;margin:.8rem 0}
+table{border-collapse:collapse;width:100%;font-size:1rem}
+th{font-family:"Secular One",sans-serif;font-weight:400;color:var(--muted);text-align:right;padding:.45rem;border-bottom:2px solid var(--accent)}
+td{padding:.45rem;border-bottom:1px solid var(--rule)}
+ol{padding-inline-start:1.4rem} li{margin:.35rem 0}
+footer{margin-top:3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--rule);padding-top:1rem}
+a.x{color:var(--accent);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+a.x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mat{display:inline-flex;align-items:stretch;vertical-align:middle;direction:ltr}
+.mat::before,.mat::after{content:"";width:.32em;border:1.6px solid currentColor}
+.mat::before{border-right:0;border-radius:.7em 0 0 .7em}
+.mat::after{border-left:0;border-radius:0 .7em .7em 0}
+.g2{display:grid;grid-template-columns:repeat(2,auto);gap:.15em .9em;padding:.2em .45em;text-align:center;font-size:.85em}
+.cases{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:1rem}
+.cases td,.cases th{padding:.45rem;border-bottom:1px solid var(--rule);text-align:right;vertical-align:top}
+.cases th{font-family:"Secular One",sans-serif;font-weight:400;color:var(--muted);border-bottom:2px solid var(--accent)}
+.nread{display:grid;grid-template-columns:1fr;gap:.5rem;margin:.7rem 0}
+.nread>div{background:var(--accent-soft);border-radius:8px;padding:.45rem .7rem}
+.nread small{display:block;color:var(--muted);font-size:.9rem}
+.nv{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:1.05rem;margin-top:.2rem;white-space:nowrap;overflow-x:auto}
+.nv .mat .g2{font-size:.95em}
+.btns{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin:.8rem 0 .2rem}
+.btns button{font-family:"Frank Ruhl Libre",serif;font-size:1.02rem;padding:.3rem .85rem;border-radius:8px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.btns button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+.btns button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.7rem 0}
+.cards3 div{background:var(--accent-soft);border-radius:8px;padding:.4rem .6rem;text-align:center}
+.cards3 small{display:block;color:var(--muted);font-size:.85rem;line-height:1.3}
+.cards3 b{font-family:"STIX Two Text",serif;font-size:1.3rem;font-weight:500;direction:ltr;display:block}
+@media (max-width:420px){.cards3{grid-template-columns:1fr}}
+
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main id="doc">
+<p style="margin:0 0 .4rem;font-size:.95rem"><a href="index.html" style="color:var(--accent)">← כל העמודים</a></p>
+
+<h1>המערכת המסתובבת</h1>
+<p class="sub">איך שדה חלש מצליח להפוך ספין, ולמה כדאי להסתכל עליו מתוך קרוסלה</p>
+
+<h2>הסטאפ: ספין בשדה מגנטי</h2>
+
+<h3>מה זה ספין</h3>
+<p>חלקיקים כמו פרוטון או אלקטרון מתנהגים כמו <b>מגנט זעיר שמסתובב סביב עצמו</b>: יש להם מומנט מגנטי, כלומר הם מגנט עם קוטב צפוני ודרומי, ויש להם תנע זוויתי. מדידה של הספין לאורך כיוון כלשהו נותנת תמיד אחת משתי תוצאות בלבד, "למעלה" או "למטה". לכן ספין הוא קיוביט: $|0⟩$ הוא ספין למעלה לאורך z, ו-$|1⟩$ הוא ספין למטה. החץ על ספירת בלוך מראה את הכיוון הממוצע של המגנט הזעיר.</p>
+
+<h3>השדה הקבוע</h3>
+<p>מניחים את הספין בשדה מגנטי חזק ואחיד, למשל המגנט של מכשיר MRI, שעוצמתו 1.5 עד 3 טסלה. את כיוון השדה מסמנים כציר z. לשני המצבים, מגנט בכיוון השדה ומגנט נגדו, יש אנרגיות שונות.</p>
+
+<h3>למה הוא מסתובב סביב השדה ולא מתיישר</h3>
+<p>מחט של מצפן פשוט מסתובבת ומתיישרת עם השדה. לספין יש גם תנע זוויתי, ואז הכוח שהשדה מפעיל עליו לא מיישר אותו אלא דוחף אותו הצידה, בניצב לכיוון שלו. זה בדיוק מה שקורה לסביבון מוטה: הכבידה מנסה להפיל אותו, אבל במקום ליפול, הציר שלו מסתובב לאט סביב הקו האנכי.</p>
+<p>כך גם הספין: הזווית בינו לבין השדה נשמרת, והוא מסתובב סביב השדה במעגל, כמו חרוט. זו <b>פרצסיית לרמור</b>. הקצב שלה, <b>תדר לרמור</b>, פרופורציוני לעוצמת השדה. לפרוטון זה בערך 42.6 מגה-הרץ לכל טסלה, כלומר כ-64 מיליון סיבובים בשנייה במכשיר של 1.5 טסלה.</p>
+<p>בשפה של קוונטים: $|0⟩$ ו-$|1⟩$ הם מצבי האנרגיה, ולכן ספין שנמצא באחד מהם לא זז. ספין בסופרפוזיציה צובר <a class="x" href="hilbert.html#two-clocks">פאזה יחסית</a> בקצב קבוע, ועל ספירת בלוך החץ מסתובב סביב ציר z. זה בדיוק מה שרואים ב<a class="x" href="schrodinger.html">הדמיה של משוואת שרדינגר</a> עם שדה לאורך z.</p>
+
+<h3>שדה ה-RF</h3>
+<p>כדי לשנות את הזווית של הספין, סליל ליד הדגימה משדר שדה מגנטי נוסף בתדר רדיו (RF). השדה הזה ניצב לשדה הקבוע, כלומר נמצא במישור x-y, ומסתובב סביב ציר z. הוא חלש מאוד, בסדר גודל של מיקרו-טסלה, בערך פי מיליון חלש מהשדה הקבוע. את התדר שלו בוחרים קרוב לתדר לרמור.</p>
+
+<h2>הבעיה</h2>
+<p>הספין מסתובב מהר מאוד סביב z, וה-RF משנה את הזווית שלו לאט. כשמסתכלים מבחוץ, התנועה האיטית טובעת בתוך הסיבוב המהיר, וקשה לראות מה ה-RF עושה.</p>
+
+<h2>לעלות על הקרוסלה</h2>
+<p>הפתרון הוא להסתכל על הספין מתוך מערכת צירים שמסתובבת סביב z יחד איתו, באותו קצב. בדיוק כמו לעמוד על קרוסלה ליד מישהו שמסתובב איתך: מבחינתך הוא עומד במקום. את הצירים של הקרוסלה מסמנים בפסיק: $x′, y′, z′$.</p>
+
+<h3>אינטואיציה 1: נדנדה</h3>
+<p>כדי להעיף ילד גבוה בנדנדה לא צריך דחיפה חזקה. צריך הרבה דחיפות קטנות, כל אחת ברגע הנכון. אם הדוחף מסונכרן עם הנדנדה, כל דחיפה מוסיפה. אם הוא דוחף בקצב אחר, פעם הוא עוזר ופעם מפריע, ובסך הכול כמעט כלום לא קורה.</p>
+<p>שדה ה-RF מסתובב בדיוק בקצב של הספין, ולכן הוא "דוחף" אותו שוב ושוב מאותו כיוון. הדחיפות הקטנות מצטברות, והספין מתהפך.</p>
+
+<h3>אינטואיציה 2: גלגל בסרט</h3>
+<p>בסרטים, גלגל של כרכרה נראה לפעמים עומד או מסתובב לאט. זה קורה כשהמצלמה מצלמת בקצב קרוב לקצב הסיבוב של הגלגל. המערכת המסתובבת היא "מצלמה" כזו: בתדר זהה הספין נראה קפוא, ובתדר קצת שונה הוא נראה מסתובב לאט.</p>
+
+<h3>אינטואיציה 3: הורדה לפס בסיס</h3>
+<p>ברדיו מכפילים אות בתדר גבוה במתנד מקומי באותו תדר, ונשארת רק המעטפת האיטית שנושאת את המידע. המערכת המסתובבת עושה את אותו דבר: מורידה את הספין מתדר לרמור לתדר אפס, ומשאירה רק את השינויים האיטיים.</p>
+
+<h2>מה רואים מהקרוסלה</h2>
+<ol>
+<li><b>השדה הקבוע "נעלם".</b> הסיבוב המהיר בוטל, כי אנחנו מסתובבים איתו, והספין נראה עומד.</li>
+<li><b>שדה ה-RF נראה קבוע.</b> הוא מסתובב באותו קצב, ולכן מהקרוסלה הוא נראה כשדה חלש שתקוע בכיוון אחד, למשל לאורך $x′$.</li>
+<li><b>הספין מסתובב לאט סביב השדה הקבוע הזה.</b> מהקוטב הצפוני אל קו המשווה, ומשם הלאה. משך הפולס קובע את זווית הסיבוב: רבע סיבוב הוא <b>פולס π/2</b>, וחצי סיבוב הוא <b>פולס π</b>.</li>
+</ol>
+
+<h2>פולס π/2 בשתי המערכות</h2>
+<p>אותה תנועה בדיוק, משתי נקודות מבט. הספין מתחיל ב-$|0⟩$, בקוטב הצפוני.</p>
+<section class="stage" aria-label="הדמיה של פולס בשתי המערכות">
+  <div class="views">
+    <div><svg id="rot" viewBox="0 0 340 330" role="img" aria-label="ספירת בלוך במערכת המסתובבת"></svg><p class="cap">מהקרוסלה (המערכת המסתובבת)</p></div>
+    <div><svg id="lab" viewBox="0 0 340 330" role="img" aria-label="ספירת בלוך במעבדה"></svg><p class="cap">מבחוץ (המעבדה)</p></div>
+  </div>
+  <div class="btns" id="pulses">
+    <button type="button" data-a="90" aria-pressed="true">פולס π/2</button>
+    <button type="button" data-a="180" aria-pressed="false">פולס π</button>
+    <button type="button" data-a="360" aria-pressed="false">פולס 2π</button>
+    <button type="button" id="playb">▶ הפעל</button>
+  </div>
+  <div class="ctrl">
+    <label for="dur">משך ה-RF</label>
+    <input id="dur" dir="ltr" type="range" min="0" max="720" step="5" value="90">
+    <output id="durv" for="dur">90°</output>
+    <label for="det">סטייה מהתהודה</label>
+    <input id="det" dir="ltr" type="range" min="-3" max="3" step="0.25" value="0">
+    <output id="detv" for="det">0</output>
+  </div>
+  <p class="cap" style="margin-top:0"><b>משך ה-RF</b> נמדד בזווית שבה הוא היה מסובב את הספין בתהודה: <bdi dir="ltr">90°</bdi> הוא פולס <bdi dir="ltr">π/2</bdi>, ו-<bdi dir="ltr">180°</bdi> הוא פולס π. הזזת המחוון מציגה מיד את המצב בסוף הפולס, ו"הפעל" מריץ אותו מההתחלה.<br><b>סטייה מהתהודה:</b> ההפרש בין תדר לרמור של הספין לבין התדר של ה-RF, ביחידות של חוזק ה-RF. סטייה אפס פירושה תהודה מדויקת. ערך חיובי פירושו RF איטי מהספין, ושלילי פירושו RF מהיר ממנו.</p>
+  <div class="cards3">
+    <div><small>זווית מהקוטב</small><b id="rth">0°</b></div>
+    <div><small>הסתברות למצוא <bdi dir="ltr" class="m">|1⟩</bdi></small><b id="rp">0.00</b></div>
+    <div><small>הכי רחוק שאפשר להגיע</small><b id="rmax">1.00</b></div>
+  </div>
+  <svg id="rabi" viewBox="0 0 340 120" role="img" aria-label="ההסתברות למצוא 1 כפונקציה של משך ה-RF" style="width:100%;max-width:520px;display:block;margin:.4rem auto 0;direction:ltr"></svg>
+  <p class="cap">ההסתברות למצוא <bdi dir="ltr" class="m">|1⟩</bdi> בסוף הפולס, לפי משך ה-RF. הקו האנכי הוא המשך שנבחר.</p>
+  <p class="bdesc" id="rdesc"></p>
+</section>
+<p><b>מהקרוסלה</b> הספין מצייר קשת אחת פשוטה: מ-$z′$ אל $y′$, סביב הציר הכתום, שהוא השדה שה-RF יוצר.</p>
+<p><b>מבחוץ</b> שתי התנועות מתחברות: סיבוב מהיר סביב z, ובמקביל ירידה איטית מהקוטב. קצה החץ מצייר ספירלה. בהדמיה הסיבוב המהיר מואט מאוד כדי שאפשר יהיה לראות אותו. במכשיר אמיתי הספירלה צפופה פי אלפים.</p>
+
+<h2>מחוץ לתהודה</h2>
+<p>אם ה-RF מסתובב קצת יותר מהר או לאט מהספין, הקרוסלה לא מבטלת את השדה הקבוע לגמרי, ונשארת שארית לאורך $z′$. השדה שהספין "מרגיש" נטוי: חלק לאורך $x′$ וחלק לאורך $z′$.</p>
+<p>הספין מסתובב סביב הציר הנטוי הזה, ולכן מצייר מעגל שלא מגיע עד הקוטב הדרומי. ככל שהסטייה גדולה יותר ביחס לחוזק ה-RF, הציר קרוב יותר ל-$z′$, והמעגל קטן יותר. אפשר לראות את זה בהדמיה בעזרת המחוון.</p>
+<p><b>מה מודדים במחוון.</b> הסטייה מהתהודה היא ההפרש בין התדר של הספין לבין התדר של ה-RF. כדי לדעת אם היא "גדולה", משווים אותה לחוזק ה-RF, כלומר לקצב שבו ה-RF מסובב את הספין במערכת המסתובבת:</p>
+<ul>
+<li><b>סטייה 0.25:</b> קטנה. הציר כמעט לא נוטה, וההיפוך כמעט מלא.</li>
+<li><b>סטייה 1:</b> השארית לאורך $z′$ חזקה כמו ה-RF. הציר נוטה ב-45°, וההסתברות למצוא $|1⟩$ מגיעה לכל היותר ל-50%.</li>
+<li><b>סטייה 3:</b> הציר כמעט לאורך $z′$, וההסתברות מגיעה לכל היותר ל-10%.</li>
+</ul>
+<p>את הערך הזה מראה הכרטיס "הכי רחוק שאפשר להגיע" בהדמיה.</p>
+<p>זו בדיוק התהודה: רק בתדר הנכון שדה חלש מצליח להפוך את הספין. זה מה שהופך את ה-MRI לסלקטיבי: ה-RF משפיע רק על הספינים שהתדר שלהם מתאים.</p>
+
+<h2>מה קורה כשמאריכים את ה-RF</h2>
+<p><b>בתהודה</b> הספין פשוט ממשיך להסתובב סביב $x′$ כל עוד ה-RF פועל: 90° מביאים אותו לקו המשווה, 180° לקוטב הדרומי, 270° שוב לקו המשווה מהצד השני, ו-360° בחזרה להתחלה. ההסתברות למצוא $|1⟩$ עולה ויורדת שוב ושוב, כמו בגרף שבהדמיה. אלה <b>תנודות רבי</b>. (בסיבוב מלא של 360° הנקודה על הכדור חוזרת למקומה, אבל המצב עצמו מוכפל ב-$−1$. זו פאזה גלובלית, ואי אפשר למדוד אותה.)</p>
+<p><b>מחוץ לתהודה</b> התנודות מהירות יותר, אבל נמוכות יותר: הספין מקיף שוב ושוב מעגל קטן, וההסתברות לא מגיעה ל-1.</p>
+<p>למה זה חשוב:</p>
+<ul>
+<li><b>משך הפולס הוא השער.</b> אותו RF בדיוק, רק לזמן שונה, נותן סיבוב בזווית שונה. פולס ארוך מדי הוא שגיאה: הספין "עובר" את היעד.</li>
+<li><b>כך מכיילים.</b> בניסוי אמיתי מאריכים את הפולס בהדרגה ומודדים כל פעם את ההסתברות למצוא $|1⟩$. מקבלים את הגרף הזה, ומהשיא הראשון שלו יודעים כמה זמן נמשך פולס π.</li>
+<li><b>עוצמה או זמן.</b> את אותה זווית אפשר לקבל מ-RF חזק לזמן קצר או מ-RF חלש לזמן ארוך. מה שקובע הוא המכפלה של שניהם.</li>
+<li><b>פולס ארוך וחלש בוררני יותר.</b> הסטייה מהתהודה נמדדת ביחס לחוזק ה-RF. לכן אותה סטייה בהרץ נחשבת "גדולה" לפולס חלש ו"קטנה" לפולס חזק. פולס ארוך וחלש משפיע רק על ספינים שקרובים מאוד לתהודה, ופולס קצר וחזק משפיע על טווח רחב. ב-MRI משתמשים בזה כדי לעורר רק פרוסה אחת של הגוף.</li>
+</ul>
+
+<h2>בשפה של קוונטים</h2>
+<p>בקוונטים עושים את אותו דבר בדיוק: מסובבים את המצב בחזרה סביב z בקצב של ה-RF. אחרי הסיבוב הזה ההמילטוניאן כבר לא משתנה בזמן, ואת המשוואה קל לפתור.</p>
+<p>הפתרון הוא <a class="x" href="pauli-bloch.html#sr">סיבוב של ספירת בלוך</a>. לכן כל פולס הוא שער קוונטי: פולס π הופך את $|0⟩$ ל-$|1⟩$, כמו <a class="x" href="pauli-bloch.html#pauli">שער X</a>, ופולס π/2 יוצר סופרפוזיציה שווה.</p>
+
+<h2>שימושים</h2>
+<ul>
+<li><b>MRI ו-NMR.</b> כל תכנון הפולסים נעשה במערכת המסתובבת: כמה זמן להפעיל את ה-RF כדי לקבל 90° או 180°, ובאיזה כיוון.</li>
+<li><b>מחשבים קוונטיים.</b> קיוביטים של ספין ושל מוליכי-על מתנדנדים בג'יגה-הרץ, וכל שער מתוכנן במערכת המסתובבת:
+  <ul>
+  <li><b>משך הפולס</b> קובע את זווית הסיבוב.</li>
+  <li><b>הפאזה של ה-RF</b> קובעת סביב איזה ציר מסתובבים, $x′$ או $y′$.</li>
+  <li><b>סיבוב סביב z בחינם:</b> אפשר פשוט להזיז את "השעון" של הקרוסלה בתוכנה, בלי לשלוח פולס בכלל.</li>
+  </ul></li>
+<li><b>חיישנים קוונטיים ושעונים אטומיים.</b> פולס π/2, המתנה, ועוד פולס π/2. אם יש הפרש קטן בין תדר הספין לתדר הייחוס, הספין מסתובב לאט במערכת המסתובבת בזמן ההמתנה. מודדים כמה הוא הסתובב, ומזה יודעים את השדה המגנטי או את התדר המדויק.</li>
+</ul>
+
+<p class="note"><b>חשוב:</b> המערכת המסתובבת היא החלפת נקודת מבט, לא פיזיקה חדשה. "השדה" שנעלם או נשאר הוא שדה מדומה, כמו כוח קוריוליס על קרוסלה. כל מה שמודדים בסוף יוצא אותו דבר בשתי המערכות.</p>
+
+<footer><a href="index.html">← חזרה לכל העמודים</a></footer>
+</main>
+<script>
+(function(){
+  var doc=document.getElementById('doc');
+  doc.innerHTML=doc.innerHTML.replace(/\$([^$]+)\$/g,'<bdi dir="ltr" class="m">$1</bdi>');
+})();
+(function(){
+  var NS='http://www.w3.org/2000/svg',F='"STIX Two Text",Georgia,serif';
+  var K=12, ROT=document.getElementById('rot'), LAB=document.getElementById('lab');
+  var C=[170,168],R=118,EX=[-0.43*R,0.26*R],EY=[R,0],EZ=[0,-R];
+  var VV=(function(){var v=[1,0.43,0.26],n=Math.hypot(v[0],v[1],v[2]);return v.map(function(x){return x/n;});})();
+  function pr(v){return [C[0]+v[0]*EX[0]+v[1]*EY[0]+v[2]*EZ[0],C[1]+v[0]*EX[1]+v[1]*EY[1]+v[2]*EZ[1]];}
+  function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+  function txt(p,x,y,s,col,size){var t=el('text',{x:x,y:y,fill:col,'font-family':F,'font-size':size||16,'text-anchor':'middle','dominant-baseline':'central'},p);t.textContent=s;return t;}
+  function path(pts){return pts.map(function(q,i){return (i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1);}).join('');}
+  function frame(sv,pr1){
+    el('circle',{cx:C[0],cy:C[1],r:R,fill:'none',stroke:'var(--muted)','stroke-width':1.2},sv);
+    var f=[],b=[];for(var i=0;i<=96;i++){var a=i/96*2*Math.PI,p=[Math.cos(a),Math.sin(a),0];(dotv(p)>=0?f:b).push(i);}
+    var eq=[];for(i=0;i<=96;i++){var a2=i/96*2*Math.PI;eq.push([Math.cos(a2),Math.sin(a2),0]);}
+    drawSplit(sv,eq,'var(--muted)',0.9,null);
+    function axis(u,fa,g){var a=pr(u.map(function(x){return x*fa;})),c=pr(u.map(function(x){return -x*g;}));
+      el('line',{x1:c[0],y1:c[1],x2:a[0],y2:a[1],stroke:'var(--muted)','stroke-width':.8,'stroke-dasharray':'2 4'},sv);return a;}
+    var az=axis([0,0,1],1.16,1.1),ax=axis([1,0,0],1.75,1.4),ay=axis([0,1,0],1.18,1.12);
+    txt(sv,az[0]-14,az[1]+2,'z'+pr1,'var(--muted)',15);txt(sv,ax[0]-10,ax[1]+8,'x'+pr1,'var(--muted)',15);txt(sv,ay[0]+4,ay[1]-12,'y'+pr1,'var(--muted)',15);
+    var n0=pr([0,0,1]),s0=pr([0,0,-1]);
+    txt(sv,n0[0]+24,n0[1]-10,'|0⟩','var(--c0)',16);txt(sv,s0[0]+24,s0[1]+10,'|1⟩','var(--c1)',16);
+  }
+  function dotv(p){return p[0]*VV[0]+p[1]*VV[1]+p[2]*VV[2];}
+  function drawSplit(sv,pts,col,w,old){
+    var fr='',bk='',pf=false,pb=false;
+    for(var i=0;i<pts.length;i++){var q=pr(pts[i]),vis=dotv(pts[i])>=0,s=q[0].toFixed(1)+' '+q[1].toFixed(1);
+      if(vis){fr+=(pf?'L':'M')+s;pf=true;if(pb){bk+='L'+s;}pb=false;}
+      else{bk+=(pb?'L':'M')+s;pb=true;if(pf){fr+='L'+s;}pf=false;}}
+    if(old){old[0].setAttribute('d',fr);old[1].setAttribute('d',bk);return old;}
+    var a=el('path',{d:bk,fill:'none',stroke:col,'stroke-width':w,'stroke-dasharray':'4 4',opacity:.55},sv);
+    var c=el('path',{d:fr,fill:'none',stroke:col,'stroke-width':w},sv);return [c,a];
+  }
+  frame(ROT,'′');frame(LAB,'');
+  var axL=el('line',{stroke:'var(--al)','stroke-width':2.4,'stroke-linecap':'round'},ROT);
+  var axT=txt(ROT,0,0,'B','var(--al)',15);var axS=el('tspan',{'font-size':10,dy:4},axT);axS.textContent='eff';
+  var b0=pr([0,0,1.16]);txt(LAB,b0[0]-26,b0[1]+10,'B₀','var(--accent)',15);
+  function mk(sv,col){var tr=drawSplit(sv,[[0,0,1]],col,2.2,null);
+    var arr=el('line',{x1:C[0],y1:C[1],stroke:'var(--pt)','stroke-width':3.5,'stroke-linecap':'round'},sv);
+    var dot=el('circle',{r:6.5,fill:'var(--pt)'},sv);return {tr:tr,arr:arr,dot:dot};}
+  function mkProj(sv,pr){var L={x:'⟨X⟩',y:'⟨Y⟩',z:'⟨Z⟩'},o={},OFF={x:[-22,8],y:[0,-13],z:[-24,0]};
+    ['x','y','z'].forEach(function(k){o[k]={ln:el('line',{stroke:'var(--c1)','stroke-width':1,'stroke-dasharray':'2 3',opacity:.85},sv),d:el('circle',{r:4.5,fill:'var(--c1)'},sv),
+      t:el('text',{fill:'var(--c1)','font-family':'"STIX Two Text",serif','font-size':13,'text-anchor':'middle','dominant-baseline':'central'},sv)};o[k].t.textContent=L[k];});
+    return function(v,tip){var U={x:[v[0],0,0],y:[0,v[1],0],z:[0,0,v[2]]};
+      ['x','y','z'].forEach(function(k,j){var q=pr(U[k]),show=Math.abs(v[j])>0.08;
+        o[k].d.setAttribute('cx',q[0]);o[k].d.setAttribute('cy',q[1]);o[k].d.setAttribute('opacity',show?1:0.35);
+        o[k].ln.setAttribute('x1',tip[0]);o[k].ln.setAttribute('y1',tip[1]);o[k].ln.setAttribute('x2',q[0]);o[k].ln.setAttribute('y2',q[1]);
+        o[k].t.setAttribute('x',q[0]+OFF[k][0]);o[k].t.setAttribute('y',q[1]+OFF[k][1]);o[k].t.setAttribute('opacity',show?1:0);});};}
+  var PJR=mkProj(ROT,pr);
+  var VR=mk(ROT,'var(--ph)'),VL=mk(LAB,'var(--ph)');
+  function rotAxis(v,u,ang){var c=Math.cos(ang),s=Math.sin(ang),d=u[0]*v[0]+u[1]*v[1]+u[2]*v[2];
+    var cr=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+    return [0,1,2].map(function(i){return v[i]*c+cr[i]*s+u[i]*d*(1-c);});}
+  function rz(v,a){var c=Math.cos(a),s=Math.sin(a);return [v[0]*c-v[1]*s,v[0]*s+v[1]*c,v[2]];}
+  var D=0,raf=null,t0=null,durEl=document.getElementById('dur');
+  function T(){return durEl.value*Math.PI/180;}
+  function state(t){ // t in units 1/omega1
+    var W=Math.hypot(1,D),u=[1/W,0,D/W];
+    var m=rotAxis([0,0,1],u,-W*t);
+    var ml=rz(m,-(K-D)*t);return [m,ml];}
+  function f2(x){var v=Math.round(x*100)/100;return (Object.is(v,-0)?0:v).toFixed(2);}
+  // Rabi plot
+  var RB=document.getElementById('rabi'),PX=28,PW=300,PY=10,PH=80;
+  el('line',{x1:PX,y1:PY+PH,x2:PX+PW,y2:PY+PH,stroke:'var(--rule)','stroke-width':1.5},RB);
+  el('line',{x1:PX,y1:PY,x2:PX+PW,y2:PY,stroke:'var(--rule)','stroke-dasharray':'3 3'},RB);
+  txt(RB,PX-12,PY,'1','var(--muted)',11);txt(RB,PX-12,PY+PH,'0','var(--muted)',11);
+  [0,180,360,540,720].forEach(function(v){var x=PX+PW*v/720;el('line',{x1:x,y1:PY+PH,x2:x,y2:PY+PH+4,stroke:'var(--muted)'},RB);txt(RB,x,PY+PH+14,v+'°','var(--muted)',11);});
+  var rcur=el('path',{fill:'none',stroke:'var(--c1)','stroke-width':2},RB);
+  var rmaxL=el('line',{x1:PX,x2:PX+PW,stroke:'var(--al)','stroke-width':1,'stroke-dasharray':'4 3'},RB);
+  var rmark=el('line',{y1:PY-4,y2:PY+PH,stroke:'var(--pt)','stroke-width':2},RB);
+  function plot(){var W=Math.hypot(1,D),mx=1/(1+D*D),d='';
+    for(var i=0;i<=360;i++){var a=720*i/360,t=a*Math.PI/180,P=mx*Math.pow(Math.sin(W*t/2),2);d+=(i?'L':'M')+(PX+PW*a/720).toFixed(1)+' '+(PY+PH*(1-P)).toFixed(1);}
+    rcur.setAttribute('d',d);var y=PY+PH*(1-mx);rmaxL.setAttribute('y1',y);rmaxL.setAttribute('y2',y);}
+  function draw(t){
+    var N=Math.max(2,Math.ceil(t*130)),pr_=[],pl=[];
+    for(var i=0;i<=N;i++){var s=state(t*i/N);pr_.push(s[0]);pl.push(s[1]);}
+    drawSplit(ROT,pr_,'var(--ph)',2.2,VR.tr);drawSplit(LAB,pl,'var(--ph)',2.2,VL.tr);
+    [[VR,pr_[N]],[VL,pl[N]]].forEach(function(o){var q=pr(o[1]);o[0].arr.setAttribute('x2',q[0]);o[0].arr.setAttribute('y2',q[1]);o[0].dot.setAttribute('cx',q[0]);o[0].dot.setAttribute('cy',q[1]);});
+    PJR(pr_[N],pr(pr_[N]));
+    var m=pr_[N],th=Math.acos(Math.max(-1,Math.min(1,m[2])))*180/Math.PI;
+    document.getElementById('rth').textContent=Math.round(th)+'°';
+    document.getElementById('rp').textContent=f2((1-m[2])/2);
+    var x=PX+PW*Math.min(720,t*180/Math.PI)/720;rmark.setAttribute('x1',x);rmark.setAttribute('x2',x);
+  }
+  function k(t){return '<bdi dir="ltr" class="m">'+t+'</bdi>';}
+  function setup(){
+    var W=Math.hypot(1,D),u=[1/W,0,D/W],a=pr(u.map(function(x){return x*1.12;})),b=pr(u.map(function(x){return -x*0.5;}));
+    axL.setAttribute('x1',b[0]);axL.setAttribute('y1',b[1]);axL.setAttribute('x2',a[0]);axL.setAttribute('y2',a[1]);
+    axT.setAttribute('x',a[0]+(D>0?22:8));axT.setAttribute('y',a[1]+(D>0?-2:16));
+    document.getElementById('detv').textContent=(D>0?'+':D<0?'−':'')+Math.abs(D);
+    document.getElementById('durv').textContent=durEl.value+'°';
+    document.getElementById('rmax').textContent=f2(1/(1+D*D));
+    var v=+durEl.value,desc;
+    document.querySelectorAll('#pulses button[data-a]').forEach(function(x){x.setAttribute('aria-pressed',+x.dataset.a===v?'true':'false');});
+    if(D===0){
+      desc={90:'בתהודה, פולס π/2 מוריד את הספין מהקוטב אל קו המשווה, לכיוון '+k('+y′')+'.',
+        180:'בתהודה, פולס π הופך את הספין מ-'+k('|0⟩')+' ל-'+k('|1⟩')+'.',
+        360:'בתהודה, פולס 2π מחזיר את הספין להתחלה: סיבוב מלא סביב '+k('x′')+'.'}[v]||'בתהודה הספין ממשיך להסתובב סביב '+k('x′')+' כל עוד ה-RF פועל: הלוך וחזור בין '+k('|0⟩')+' ל-'+k('|1⟩')+'.';
+    } else desc='מחוץ לתהודה הספין מקיף מעגל קטן סביב הציר הנטוי, מהר יותר מבתהודה, ולא מגיע עד הקוטב הדרומי.';
+    document.getElementById('rdesc').innerHTML=desc;plot();
+  }
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function play(){
+    if(raf)cancelAnimationFrame(raf);setup();var Tt=T(),dur=Math.min(12000,2500+1700*Tt/(Math.PI/2));
+    if(reduce||Tt===0){draw(Tt);return;}
+    t0=null;function step(ts){if(t0===null)t0=ts;var f=Math.min(1,(ts-t0)/dur);draw(Tt*f);if(f<1)raf=requestAnimationFrame(step);}
+    raf=requestAnimationFrame(step);
+  }
+  function still(){if(raf)cancelAnimationFrame(raf);setup();draw(T());}
+  document.querySelectorAll('#pulses button[data-a]').forEach(function(b){b.addEventListener('click',function(){durEl.value=b.dataset.a;play();});});
+  document.getElementById('playb').addEventListener('click',play);
+  durEl.addEventListener('input',still);
+  document.getElementById('det').addEventListener('input',function(e){D=+e.target.value;still();});
+  play();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מטריצת הצפיפות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Secular+One&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFBFE; --ink:#1B1E4B; --muted:#5A5F86; --accent:#4F5BD5; --accent-soft:#ECEEFE;
+  --rule:#DADDF0; --card:#FFFFFF;
+  --c0:#C2543A; --c1:#0E7C6E; --th:#4F5BD5; --ph:#8A3FB8; --al:#A0620C; --pt:#3A3F8F;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#12142E; --ink:#E8E9F7; --muted:#A3A7CF; --accent:#8E97FF; --accent-soft:#1E2250;
+    --rule:#2A2E5A; --card:#181B3C;
+    --c0:#F08E74; --c1:#5FD0BE; --th:#8E97FF; --ph:#D19BF2; --al:#F2B05A; --pt:#C9CCFF; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#12142E; --ink:#E8E9F7; --muted:#A3A7CF; --accent:#8E97FF; --accent-soft:#1E2250;
+  --rule:#2A2E5A; --card:#181B3C;
+  --c0:#F08E74; --c1:#5FD0BE; --th:#8E97FF; --ph:#D19BF2; --al:#F2B05A; --pt:#C9CCFF; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Frank Ruhl Libre","David Libre",Georgia,serif;font-size:1.08rem;line-height:1.75}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.15rem 4rem}
+h3{font-family:"Secular One",sans-serif;font-weight:400;font-size:1.2rem;color:var(--accent);margin:1.8rem 0 .3rem}
+h1,h2{font-family:"Secular One","Frank Ruhl Libre",sans-serif;font-weight:400;line-height:1.25}
+h1{font-size:2rem;margin:.4rem 0 .3rem}
+h2{font-size:1.5rem;margin:2.6rem 0 .6rem;padding-bottom:.35rem;border-bottom:2px solid var(--accent)}
+p{margin:.55rem 0}
+.sub{color:var(--muted);margin:0 0 1.2rem}
+.m{font-family:"STIX Two Text","Cambria Math",serif;white-space:nowrap;unicode-bidi:isolate}
+.en{font-family:"STIX Two Text",Georgia,serif;font-size:.88em;color:var(--muted);unicode-bidi:isolate}
+.formula{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:clamp(1.15rem,4.6vw,1.6rem);
+  margin:1rem 0 .4rem;padding:.8rem .4rem;background:var(--card);border:1px solid var(--rule);border-radius:12px;overflow-x:auto;white-space:nowrap}
+.formula .a{color:var(--al)} .formula .p{color:var(--ph)} .formula .t{color:var(--th)}
+.formula sup{font-size:.62em}
+.key{display:grid;grid-template-columns:auto 1fr;gap:.25rem .8rem;margin:.6rem 0 1rem;font-size:1rem}
+.key .sym{direction:ltr;font-family:"STIX Two Text",serif;font-size:1.1rem;text-align:center}
+.stage{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:1rem .9rem 1.1rem;margin:1.2rem 0}
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;align-items:center;direction:ltr}
+.views svg{width:100%;height:auto;display:block}
+.cap{direction:rtl;text-align:center;color:var(--muted);font-size:.95rem;margin-top:-.2rem}
+.ctrl{display:grid;grid-template-columns:auto 1fr 3.4rem;gap:.55rem .8rem;align-items:center;margin:1rem 0 .4rem;font-size:1rem}
+.ctrl label{white-space:nowrap}
+.ctrl output{direction:ltr;font-family:"STIX Two Text",serif;text-align:left}
+.ctrl input[type=range]{width:100%}
+#lt{color:var(--th)} #lp{color:var(--ph)} #la{color:var(--al)}
+.live{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:clamp(1rem,4vw,1.25rem);margin:.6rem 0;overflow-x:auto;white-space:nowrap}
+.live .a{color:var(--al)} .live .p{color:var(--ph)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.6rem 0}
+.cards div{background:var(--accent-soft);border-radius:8px;padding:.4rem .8rem}
+.cards small{display:block;color:var(--muted);font-size:.9rem}
+.cards b{font-family:"STIX Two Text",serif;font-size:1.4rem;font-weight:500}
+.presets{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem;align-items:center}
+.presets span{color:var(--muted);font-size:.95rem}
+.presets button{font-family:"STIX Two Text",serif;font-size:1rem;padding:.25rem .7rem;border-radius:8px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;direction:ltr}
+.presets button[dir="rtl"]{direction:rtl;font-family:"Frank Ruhl Libre",serif}
+.presets button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bdesc{text-align:center;min-height:1.9em;margin:.5rem 0 .2rem;font-size:1.05rem}
+.note{background:var(--accent-soft);border-radius:8px;padding:.75rem .95rem;margin:1rem 0}
+.wrap{overflow-x:auto;margin:.8rem 0}
+table{border-collapse:collapse;width:100%;font-size:1rem}
+th{font-family:"Secular One",sans-serif;font-weight:400;color:var(--muted);text-align:right;padding:.45rem;border-bottom:2px solid var(--accent)}
+td{padding:.45rem;border-bottom:1px solid var(--rule)}
+ol{padding-inline-start:1.4rem} li{margin:.35rem 0}
+footer{margin-top:3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--rule);padding-top:1rem}
+a.x{color:var(--accent);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+a.x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mat{display:inline-flex;align-items:stretch;vertical-align:middle;direction:ltr}
+.mat::before,.mat::after{content:"";width:.32em;border:1.6px solid currentColor}
+.mat::before{border-right:0;border-radius:.7em 0 0 .7em}
+.mat::after{border-left:0;border-radius:0 .7em .7em 0}
+.g2{display:grid;grid-template-columns:repeat(2,auto);gap:.15em .9em;padding:.2em .45em;text-align:center;font-size:.85em}
+.cases{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:1rem}
+.cases td,.cases th{padding:.45rem;border-bottom:1px solid var(--rule);text-align:right;vertical-align:top}
+.cases th{font-family:"Secular One",sans-serif;font-weight:400;color:var(--muted);border-bottom:2px solid var(--accent)}
+.nread{display:grid;grid-template-columns:1fr;gap:.5rem;margin:.7rem 0}
+.nread>div{background:var(--accent-soft);border-radius:8px;padding:.45rem .7rem}
+.nread small{display:block;color:var(--muted);font-size:.9rem}
+.nv{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:1.05rem;margin-top:.2rem;white-space:nowrap;overflow-x:auto}
+.nv .mat .g2{font-size:.95em}
+.btns{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin:.8rem 0 .2rem}
+.btns button{font-family:"Frank Ruhl Libre",serif;font-size:1.02rem;padding:.3rem .85rem;border-radius:8px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.btns button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+.btns button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.7rem 0}
+.cards3 div{background:var(--accent-soft);border-radius:8px;padding:.4rem .6rem;text-align:center}
+.cards3 small{display:block;color:var(--muted);font-size:.85rem;line-height:1.3}
+.cards3 b{font-family:"STIX Two Text",serif;font-size:1.3rem;font-weight:500;direction:ltr;display:block}
+@media (max-width:420px){.cards3{grid-template-columns:1fr}}
+
+.cmp td:first-child{color:var(--muted);white-space:nowrap}
+.grp{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;justify-content:center;margin:.55rem 0}
+.grp>span{color:var(--muted);font-size:.95rem;margin-inline-end:.2rem}
+.grp button{font-family:"Frank Ruhl Libre",serif;font-size:1rem;padding:.25rem .75rem;border-radius:8px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.grp button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+.grp button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#plot{width:100%;height:auto;display:block;max-width:30rem;margin:.3rem auto 0}
+
+.ex2{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.8rem;margin:1rem 0}
+.ex2>div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:.8rem .9rem}
+.ex2 h3{margin:.1rem 0 .4rem}
+.rho{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:1.15rem;margin:.5rem 0;white-space:nowrap}
+.rho .g2{font-size:.95em}
+.mt{width:100%;border-collapse:collapse;font-size:.98rem;margin:.4rem 0}
+.mt th,.mt td{padding:.3rem .35rem;border-bottom:1px solid var(--rule);text-align:center}
+.mt th{font-family:"Secular One",sans-serif;font-weight:400;color:var(--muted);border-bottom:2px solid var(--accent)}
+.mt td:first-child{font-family:"STIX Two Text",serif;font-weight:500}
+.tag2{display:inline-block;font-size:.85rem;border-radius:999px;padding:.05rem .6rem;background:var(--accent-soft);color:var(--accent);margin-inline-start:.4rem}
+
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main id="doc">
+<p style="margin:0 0 .4rem;font-size:.95rem"><a href="index.html" style="color:var(--accent)">← כל העמודים</a></p>
+
+<h1>מטריצת הצפיפות</h1>
+<p class="sub">איך מתארים מצב שאנחנו מכירים רק סטטיסטית, ולמה סופרפוזיציה היא לא "חצי-חצי"</p>
+
+<h2>שתי קופסאות שנראות אותו דבר</h2>
+<p>נניח שיש שתי קופסאות מלאות ספינים:</p>
+<ul>
+<li><b>קופסה א':</b> כל הספינים במצב $|+⟩$, סופרפוזיציה שווה של $|0⟩$ ו-$|1⟩$.</li>
+<li><b>קופסה ב':</b> בחצי מהספינים $|0⟩$ ובחצי $|1⟩$, מעורבבים באקראי. כל ספין נמצא במצב מוגדר, אבל אנחנו לא יודעים באיזה.</li>
+</ul>
+<p>מודדים לאורך z: בשתי הקופסאות יוצא חצי $+1$ וחצי $−1$. האם הן אותו דבר? <b>לא.</b> מודדים לאורך x: קופסה א' נותנת תמיד $+1$, וקופסה ב' עדיין חצי-חצי. סופרפוזיציה היא לא "חוסר ידיעה". יש בה משהו נוסף: הפאזה בין הרכיבים.</p>
+<p>למצב כמו בקופסה א' קוראים <b>מצב טהור</b>: אפשר לתאר אותו בווקטור אחד. למצב כמו בקופסה ב' קוראים <b>מצב מעורב</b>: תערובת סטטיסטית של כמה מצבים. וקטור אחד כבר לא מספיק כדי לתאר אותו. צריך אובייקט חדש.</p>
+
+<h2>ההגדרה</h2>
+<p><b>מטריצת הצפיפות</b> היא ממוצע משוקלל של המצבים שבתערובת:</p>
+<div class="formula">ρ = Σ p<sub>i</sub> |ψ<sub>i</sub>⟩⟨ψ<sub>i</sub>|</div>
+<div class="key">
+  <span class="sym">p<sub>i</sub></span><span><b>ההסתברות</b> שהמערכת נמצאת במצב $|ψ<sub>i</sub>⟩$. ההסתברויות מסתכמות ל-1.</span>
+  <span class="sym">|ψ⟩⟨ψ|</span><span><b>מכפלה של עמודה בשורה:</b> הווקטור כעמודה, כפול הצמוד שלו כשורה. מתקבלת מטריצה <bdi dir="ltr">2×2</bdi>.</span>
+</div>
+<p>למצב טהור יש איבר אחד בסכום. לקיוביט $|ψ⟩ = α|0⟩ + β|1⟩$:</p>
+<div class="rho">ρ = |ψ⟩⟨ψ| = <span class="mat"><span class="g2"><span>|α|²</span><span>αβ*</span><span>α*β</span><span>|β|²</span></span></span></div>
+<ul>
+<li><b>האלכסון</b> (<b>populations</b>): ההסתברויות למצוא $|0⟩$ ו-$|1⟩$ במדידה לאורך z.</li>
+<li><b>מחוץ לאלכסון</b> (<b>coherences</b>): הקשר בין הרכיבים, כולל הפאזה היחסית. הם אלה שמבדילים סופרפוזיציה מתערובת.</li>
+</ul>
+
+<h2>שתי הדוגמאות</h2>
+<div class="ex2">
+<div>
+<h3>קופסה א': $|+⟩$ <span class="tag2">טהור</span></h3>
+<div class="rho">ρ = ½ <span class="mat"><span class="g2"><span>1</span><span>1</span><span>1</span><span>1</span></span></span></div>
+<table class="mt"><tr><th>מדידה לאורך</th><th>תוצאה <bdi dir="ltr">+1</bdi></th><th>תוצאה <bdi dir="ltr">−1</bdi></th><th>ממוצע</th></tr><tr><td>z</td><td>50%</td><td>50%</td><td><bdi dir="ltr">0</bdi></td></tr><tr><td>x</td><td>100%</td><td>0%</td><td><bdi dir="ltr">+1</bdi></td></tr><tr><td>y</td><td>50%</td><td>50%</td><td><bdi dir="ltr">0</bdi></td></tr></table>
+<p>האלכסון: חצי-חצי לאורך z. מחוץ לאלכסון: $½$, הקוהרנטיות. היא זו שנותנת $+1$ בוודאות לאורך x. על ספירת בלוך: נקודה <b>על פני השטח</b>, $n = (1, 0, 0)$.</p>
+</div>
+<div>
+<h3>קופסה ב': חצי $|0⟩$, חצי $|1⟩$ <span class="tag2">מעורב</span></h3>
+<div class="rho">ρ = ½|0⟩⟨0| + ½|1⟩⟨1| = ½ <span class="mat"><span class="g2"><span>1</span><span>0</span><span>0</span><span>1</span></span></span></div>
+<table class="mt"><tr><th>מדידה לאורך</th><th>תוצאה <bdi dir="ltr">+1</bdi></th><th>תוצאה <bdi dir="ltr">−1</bdi></th><th>ממוצע</th></tr><tr><td>z</td><td>50%</td><td>50%</td><td><bdi dir="ltr">0</bdi></td></tr><tr><td>x</td><td>50%</td><td>50%</td><td><bdi dir="ltr">0</bdi></td></tr><tr><td>y</td><td>50%</td><td>50%</td><td><bdi dir="ltr">0</bdi></td></tr></table>
+<p>אותו אלכסון בדיוק, אבל אפסים מחוץ לאלכסון. בלי קוהרנטיות, כל מדידה בכל כיוון היא הטלת מטבע. על ספירת בלוך: <b>המרכז</b>, $n = (0, 0, 0)$. זה <b>המצב המעורב המקסימלי</b>: אנחנו לא יודעים עליו כלום.</p>
+</div>
+</div>
+
+<h2>איך מחשבים מדידה מ-ρ</h2>
+<ul>
+<li><b>לאורך z:</b> קוראים ישר מהאלכסון. האיבר העליון הוא ההסתברות ל-$+1$, והתחתון ל-$−1$.</li>
+<li><b>לאורך x ו-y:</b> קוראים מהאיבר שמחוץ לאלכסון. החלק הממשי שלו, כפול 2, הוא ממוצע המדידה לאורך x. החלק המדומה שלו, כפול $−2$, הוא ממוצע המדידה לאורך y.</li>
+<li><b>באופן כללי:</b> ממוצע של כל גודל $A$ הוא $tr(ρA)$: כופלים את ρ ב-$A$ ומחברים את האלכסון. <a class="x" href="pauli-bloch.html#expect">ערך התצפית</a> של מצב טהור הוא מקרה פרטי.</li>
+</ul>
+<p>מהממוצע עוברים להסתברות: לאורך כל ציר, ההסתברות ל-$+1$ היא $(1 + ממוצע)/2$.</p>
+
+<h2>כדור בלוך: טהור על הקליפה, מעורב בפנים</h2>
+<p>כל מטריצת צפיפות של קיוביט אפשר לכתוב בעזרת וקטור בלוך $n$:</p>
+<div class="rho">ρ = ½ <span class="mat"><span class="g2"><span>1 + n<sub>z</sub></span><span>n<sub>x</sub> − i n<sub>y</sub></span><span>n<sub>x</sub> + i n<sub>y</sub></span><span>1 − n<sub>z</sub></span></span></span></div>
+<p>שלושת הרכיבים של $n$ הם שוב <a class="x" href="pauli-bloch.html#expect">ממוצעי המדידה</a> לאורך x, y, z. ההבדל: עכשיו $n$ יכול להיות <b>קצר מ-1</b>.</p>
+<ul>
+<li><b>אורך 1:</b> מצב טהור, על פני הכדור.</li>
+<li><b>אורך בין 0 ל-1:</b> מצב מעורב, בתוך הכדור. ככל שהחץ קצר יותר, יש יותר אקראיות בכל כיוון.</li>
+<li><b>אורך 0:</b> המרכז, המצב המעורב המקסימלי.</li>
+</ul>
+<p>מידה לכמה המצב טהור היא $tr(ρ²) = (1 + |n|²)/2$: ‏1 למצב טהור, ו-½ במרכז.</p>
+
+<section class="stage" aria-label="מטריצת הצפיפות על כדור בלוך">
+  <div class="views">
+    <div><svg id="ball" viewBox="0 0 340 320" role="img" aria-label="כדור בלוך עם וקטור בלוך"></svg><p class="cap">כדור בלוך</p></div>
+    <div dir="rtl">
+      <div class="rho" id="rlive"></div>
+      <div id="mlive"></div>
+      <div class="cards">
+        <div><small>אורך החץ</small><b id="rlen"></b></div>
+        <div><small>טוהר <bdi dir="ltr" class="m">tr(ρ²)</bdi></small><b id="rpur"></b></div>
+      </div>
+    </div>
+  </div>
+  <div class="ctrl" style="grid-template-columns:auto 1fr 3.6rem">
+    <label for="br">אורך החץ</label><input id="br" dir="ltr" type="range" min="0" max="1" step="0.01" value="1"><output id="brv"></output>
+    <label for="bt">זווית <bdi>θ</bdi></label><input id="bt" dir="ltr" type="range" min="0" max="180" step="1" value="90"><output id="btv"></output>
+    <label for="bp">זווית <bdi>φ</bdi></label><input id="bp" dir="ltr" type="range" min="0" max="360" step="1" value="0"><output id="bpv"></output>
+  </div>
+  <div class="grp" id="bpre">
+    <button type="button" data-v="1,90,0">קופסה א': <bdi dir="ltr">|+⟩</bdi></button>
+    <button type="button" data-v="0,0,0">קופסה ב': חצי-חצי</button>
+    <button type="button" data-v="1,0,0"><bdi dir="ltr">|0⟩</bdi></button>
+    <button type="button" data-v="0.707,45,0">חצי <bdi dir="ltr">|0⟩</bdi>, חצי <bdi dir="ltr">|+⟩</bdi></button>
+  </div>
+</section>
+<p>נסה להתחיל ב-$|+⟩$ ולקצר את החץ: הקוהרנטיות מחוץ לאלכסון קטנות, והמדידה לאורך x הופכת אקראית יותר ויותר. האלכסון, כלומר המדידה לאורך z, לא משתנה בכלל.</p>
+
+<h2>אותה מטריצה, מתכונים שונים</h2>
+<p>תערובת של חצי $|0⟩$ וחצי $|1⟩$ נותנת $ρ = I/2$. גם תערובת של חצי $|+⟩$ וחצי $|−⟩$ נותנת בדיוק $I/2$. שני מתכונים שונים לגמרי, אותה מטריצה.</p>
+<p>והמסקנה החשובה: <b>אין שום מדידה שמבדילה ביניהם.</b> כל ההסתברויות מחושבות מ-ρ בלבד. לכן ρ היא כל מה שאפשר לדעת על המצב, והדרך שבה הוא הוכן לא משנה.</p>
+
+<h2>מאיפה מגיעים מצבים מעורבים</h2>
+<ul>
+<li><b>מקור לא מושלם:</b> מכשיר שמכין לפעמים $|0⟩$ ולפעמים $|1⟩$, באקראי.</li>
+<li><b>מידע "באיזה מסלול" שאף אחד לא קרא:</b> בניסוי שני החרכים, אם משהו בסביבה "רשם" באיזה חרך הפוטון עבר, הפוטון כבר לא בסופרפוזיציה של שני המסלולים אלא בתערובת שלהם. הקוהרנטיות נעלמת, ואיתה הפסים.</li>
+<li><b>רעש מהסביבה (דקוהרנטיות):</b> כך קיוביט אמיתי מאבד את הקוונטיות שלו עם הזמן. החץ מתקצר לכיוון המרכז, וזו אחת הבעיות המרכזיות בבניית מחשב קוונטי.</li>
+</ul>
+
+<h2>שער על מצב מעורב</h2>
+<p>שער $U$ פועל על כל אחד מהמצבים שבתערובת, ולכן $ρ → UρU<sup>†</sup>$. על הכדור זה אותו סיבוב כמו תמיד, רק שהחץ קצר: הוא מסתובב, אבל האורך שלו לא משתנה. שערים לא הופכים מצב מעורב לטהור, ולא להפך.</p>
+
+<footer><a href="index.html">← חזרה לכל העמודים</a></footer>
+</main>
+<script>
+(function(){
+  var doc=document.getElementById('doc');
+  doc.innerHTML=doc.innerHTML.replace(/\$([^$]+)\$/g,'<bdi dir="ltr" class="m">$1</bdi>');
+})();
+(function(){
+  var NS='http://www.w3.org/2000/svg',F='"STIX Two Text",Georgia,serif';
+  function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+  function txt(p,x,y,s,col,size){var t=el('text',{x:x,y:y,fill:col,'font-family':F,'font-size':size||16,'text-anchor':'middle','dominant-baseline':'central'},p);t.textContent=s;return t;}
+  var SV=document.getElementById('ball'),C=[170,165],R=118,EX=[-0.43*R,0.26*R],EY=[R,0],EZ=[0,-R];
+  function pr(v){return [C[0]+v[0]*EX[0]+v[1]*EY[0]+v[2]*EZ[0],C[1]+v[0]*EX[1]+v[1]*EY[1]+v[2]*EZ[1]];}
+  el('circle',{cx:C[0],cy:C[1],r:R,fill:'var(--accent-soft)','fill-opacity':.55,stroke:'var(--muted)','stroke-width':1.2},SV);
+  var d='';for(var i=0;i<=96;i++){var a=i/96*2*Math.PI,q=pr([Math.cos(a),Math.sin(a),0]);d+=(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1);}
+  el('path',{d:d,fill:'none',stroke:'var(--muted)','stroke-width':.8,'stroke-dasharray':'4 4',opacity:.8},SV);
+  function axis(u,f,g){var p=pr(u.map(function(x){return x*f;})),q=pr(u.map(function(x){return -x*g;}));
+    el('line',{x1:q[0],y1:q[1],x2:p[0],y2:p[1],stroke:'var(--muted)','stroke-width':.8,'stroke-dasharray':'2 4'},SV);return p;}
+  var az=axis([0,0,1],1.16,1.1),ax=axis([1,0,0],1.75,1.4),ay=axis([0,1,0],1.18,1.12);
+  txt(SV,az[0]-12,az[1]+2,'z','var(--muted)',15);txt(SV,ax[0]-10,ax[1]+8,'x','var(--muted)',15);txt(SV,ay[0]+4,ay[1]-12,'y','var(--muted)',15);
+  var n0=pr([0,0,1]),s0=pr([0,0,-1]);txt(SV,n0[0]+24,n0[1]-10,'|0⟩','var(--c0)',16);txt(SV,s0[0]+24,s0[1]+10,'|1⟩','var(--c1)',16);
+  el('circle',{cx:C[0],cy:C[1],r:3,fill:'var(--muted)'},SV);
+  var L={x:'⟨X⟩',y:'⟨Y⟩',z:'⟨Z⟩'},o={},OFF={x:[-22,8],y:[0,-13],z:[-24,0]};
+  ['x','y','z'].forEach(function(k){o[k]={ln:el('line',{stroke:'var(--c1)','stroke-width':1,'stroke-dasharray':'2 3',opacity:.85},SV),d:el('circle',{r:4.5,fill:'var(--c1)'},SV),
+    t:el('text',{fill:'var(--c1)','font-family':F,'font-size':13,'text-anchor':'middle','dominant-baseline':'central'},SV)};o[k].t.textContent=L[k];});
+  var arr=el('line',{x1:C[0],y1:C[1],stroke:'var(--pt)','stroke-width':3.5,'stroke-linecap':'round'},SV);
+  var dot=el('circle',{r:6.5,fill:'var(--pt)'},SV);
+  var $=function(i){return document.getElementById(i);};
+  function f2(x){var v=Math.round(x*100)/100;if(Object.is(v,-0))v=0;return (v<0?'−':'')+Math.abs(v).toFixed(2);}
+  function cx(re,im){var r=Math.round(re*100)/100,i=Math.round(im*100)/100;if(i===0)return f2(r);if(r===0)return f2(i)+'i';
+    return f2(r)+(i<0?' − ':' + ')+Math.abs(i).toFixed(2)+'i';}
+  function mat(a,b,c,dd){return '<span class="mat"><span class="g2"><span>'+a+'</span><span>'+b+'</span><span>'+c+'</span><span>'+dd+'</span></span></span>';}
+  function upd(){
+    var r=+$('br').value,t=$('bt').value*Math.PI/180,p=$('bp').value*Math.PI/180;
+    var n=[r*Math.sin(t)*Math.cos(p),r*Math.sin(t)*Math.sin(p),r*Math.cos(t)],tip=pr(n);
+    arr.setAttribute('x2',tip[0]);arr.setAttribute('y2',tip[1]);dot.setAttribute('cx',tip[0]);dot.setAttribute('cy',tip[1]);
+    var U={x:[n[0],0,0],y:[0,n[1],0],z:[0,0,n[2]]};
+    ['x','y','z'].forEach(function(k,j){var q=pr(U[k]),show=Math.abs(n[j])>0.08;o[k].d.setAttribute('cx',q[0]);o[k].d.setAttribute('cy',q[1]);o[k].d.setAttribute('opacity',show?1:0.35);
+      o[k].ln.setAttribute('x1',tip[0]);o[k].ln.setAttribute('y1',tip[1]);o[k].ln.setAttribute('x2',q[0]);o[k].ln.setAttribute('y2',q[1]);
+      o[k].t.setAttribute('x',q[0]+OFF[k][0]);o[k].t.setAttribute('y',q[1]+OFF[k][1]);o[k].t.setAttribute('opacity',show?1:0);});
+    $('rlive').innerHTML='ρ = '+mat(f2((1+n[2])/2),cx(n[0]/2,-n[1]/2),cx(n[0]/2,n[1]/2),f2((1-n[2])/2));
+    var h='<table class="mt"><tr><th>ציר</th><th><bdi dir="ltr">+1</bdi></th><th><bdi dir="ltr">−1</bdi></th><th>ממוצע</th></tr>';
+    ['x','y','z'].forEach(function(k,j){h+='<tr><td>'+k+'</td><td>'+Math.round((1+n[j])*50)+'%</td><td>'+Math.round((1-n[j])*50)+'%</td><td><bdi dir="ltr">'+f2(n[j])+'</bdi></td></tr>';});
+    $('mlive').innerHTML=h+'</table>';
+    $('rlen').textContent=f2(r);$('rpur').textContent=f2((1+r*r)/2);
+    $('brv').textContent=f2(r);$('btv').textContent=$('bt').value+'°';$('bpv').textContent=$('bp').value+'°';
+  }
+  ['br','bt','bp'].forEach(function(i){$(i).addEventListener('input',upd);});
+  document.querySelectorAll('#bpre button').forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.v.split(',');$('br').value=v[0];$('bt').value=v[1];$('bp').value=v[2];upd();});});
+  upd();
+})();
+</script>
+</body>
+</html>

@@ -169,11 +169,10 @@ footer a{color:var(--accent)}
     <input id="det" dir="ltr" type="range" min="-3" max="3" step="0.25" value="0">
     <output id="detv" for="det">0</output>
   </div>
-  <p class="cap" style="margin-top:0"><b>משך ה-RF</b> נמדד בזווית שבה הוא היה מסובב את הספין בתהודה: <bdi dir="ltr">90°</bdi> הוא פולס <bdi dir="ltr">π/2</bdi>, ו-<bdi dir="ltr">180°</bdi> הוא פולס π. הזזת המחוון מציגה מיד את המצב בסוף הפולס, ו"הפעל" מריץ אותו מההתחלה.<br><b>סטייה מהתהודה:</b> ההפרש בין תדר לרמור של הספין לבין התדר של ה-RF, ביחידות של חוזק ה-RF. סטייה אפס פירושה תהודה מדויקת. ערך חיובי פירושו RF איטי מהספין, ושלילי פירושו RF מהיר ממנו.</p>
-  <div class="cards3">
+  <p class="cap" style="margin-top:0"><b>משך ה-RF</b> נמדד בזווית שבה הוא היה מסובב את הספין בתהודה: <bdi dir="ltr">90°</bdi> הוא פולס <bdi dir="ltr">π/2</bdi>, ו-<bdi dir="ltr">180°</bdi> הוא פולס π. הזזת המחוון מציגה מיד את המצב בסוף הפולס, ו"הפעל" מריץ אותו מההתחלה.<br><b>סטייה מהתהודה:</b> ההפרש בין תדר לרמור של הספין לבין התדר של ה-RF. הוא נמדד <b>ביחידות של חוזק ה-RF</b>, כלומר ביחס לקצב שבו ה-RF מסובב את הספין בתהודה. למשל, אם בתהודה ה-RF מסובב את הספין 10,000 פעמים בשנייה, סטייה 1 פירושה הפרש של 10 קילו-הרץ בין התדרים. סטייה אפס פירושה תהודה מדויקת. ערך חיובי פירושו RF איטי מהספין, ושלילי פירושו RF מהיר ממנו.</p>
+  <div class="cards3" style="grid-template-columns:repeat(2,1fr)">
     <div><small>זווית מהקוטב</small><b id="rth">0°</b></div>
     <div><small>הסתברות למצוא <bdi dir="ltr" class="m">|1⟩</bdi></small><b id="rp">0.00</b></div>
-    <div><small>הכי רחוק שאפשר להגיע</small><b id="rmax">1.00</b></div>
   </div>
   <svg id="rabi" viewBox="0 0 340 120" role="img" aria-label="ההסתברות למצוא 1 כפונקציה של משך ה-RF" style="width:100%;max-width:520px;display:block;margin:.4rem auto 0;direction:ltr"></svg>
   <p class="cap">ההסתברות למצוא <bdi dir="ltr" class="m">|1⟩</bdi> בסוף הפולס, לפי משך ה-RF. הקו האנכי הוא המשך שנבחר.</p>
@@ -191,7 +190,6 @@ footer a{color:var(--accent)}
 <li><b>סטייה 1:</b> השארית לאורך $z′$ חזקה כמו ה-RF. הציר נוטה ב-45°, וההסתברות למצוא $|1⟩$ מגיעה לכל היותר ל-50%.</li>
 <li><b>סטייה 3:</b> הציר כמעט לאורך $z′$, וההסתברות מגיעה לכל היותר ל-10%.</li>
 </ul>
-<p>את הערך הזה מראה הכרטיס "הכי רחוק שאפשר להגיע" בהדמיה.</p>
 <p>זו בדיוק התהודה: רק בתדר הנכון שדה חלש מצליח להפוך את הספין. זה מה שהופך את ה-MRI לסלקטיבי: ה-RF משפיע רק על הספינים שהתדר שלהם מתאים.</p>
 
 <h2>מה קורה כשמאריכים את ה-RF</h2>
@@ -221,7 +219,6 @@ footer a{color:var(--accent)}
 <li><b>חיישנים קוונטיים ושעונים אטומיים.</b> פולס π/2, המתנה, ועוד פולס π/2. אם יש הפרש קטן בין תדר הספין לתדר הייחוס, הספין מסתובב לאט במערכת המסתובבת בזמן ההמתנה. מודדים כמה הוא הסתובב, ומזה יודעים את השדה המגנטי או את התדר המדויק.</li>
 </ul>
 
-<p class="note"><b>חשוב:</b> המערכת המסתובבת היא החלפת נקודת מבט, לא פיזיקה חדשה. "השדה" שנעלם או נשאר הוא שדה מדומה, כמו כוח קוריוליס על קרוסלה. כל מה שמודדים בסוף יוצא אותו דבר בשתי המערכות.</p>
 
 <footer><a href="index.html">← חזרה לכל העמודים</a></footer>
 </main>
@@ -233,8 +230,8 @@ footer a{color:var(--accent)}
 (function(){
   var NS='http://www.w3.org/2000/svg',F='"STIX Two Text",Georgia,serif';
   var K=12, ROT=document.getElementById('rot'), LAB=document.getElementById('lab');
-  var C=[170,168],R=118,EX=[-0.43*R,0.26*R],EY=[R,0],EZ=[0,-R];
-  var VV=(function(){var v=[1,0.43,0.26],n=Math.hypot(v[0],v[1],v[2]);return v.map(function(x){return x/n;});})();
+  var C=[170,168],R=118,EX=[-0.342*R,0.2432*R],EY=[0.940*R,0.0885*R],EZ=[0,-0.9659*R];
+  var VV=(function(){var v=[0.9077,0.3304,0.2588],n=Math.hypot(v[0],v[1],v[2]);return v.map(function(x){return x/n;});})();
   function pr(v){return [C[0]+v[0]*EX[0]+v[1]*EY[0]+v[2]*EZ[0],C[1]+v[0]*EX[1]+v[1]*EY[1]+v[2]*EZ[1]];}
   function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
   function txt(p,x,y,s,col,size){var t=el('text',{x:x,y:y,fill:col,'font-family':F,'font-size':size||16,'text-anchor':'middle','dominant-baseline':'central'},p);t.textContent=s;return t;}
@@ -296,11 +293,10 @@ footer a{color:var(--accent)}
   txt(RB,PX-12,PY,'1','var(--muted)',11);txt(RB,PX-12,PY+PH,'0','var(--muted)',11);
   [0,180,360,540,720].forEach(function(v){var x=PX+PW*v/720;el('line',{x1:x,y1:PY+PH,x2:x,y2:PY+PH+4,stroke:'var(--muted)'},RB);txt(RB,x,PY+PH+14,v+'°','var(--muted)',11);});
   var rcur=el('path',{fill:'none',stroke:'var(--c1)','stroke-width':2},RB);
-  var rmaxL=el('line',{x1:PX,x2:PX+PW,stroke:'var(--al)','stroke-width':1,'stroke-dasharray':'4 3'},RB);
   var rmark=el('line',{y1:PY-4,y2:PY+PH,stroke:'var(--pt)','stroke-width':2},RB);
   function plot(){var W=Math.hypot(1,D),mx=1/(1+D*D),d='';
     for(var i=0;i<=360;i++){var a=720*i/360,t=a*Math.PI/180,P=mx*Math.pow(Math.sin(W*t/2),2);d+=(i?'L':'M')+(PX+PW*a/720).toFixed(1)+' '+(PY+PH*(1-P)).toFixed(1);}
-    rcur.setAttribute('d',d);var y=PY+PH*(1-mx);rmaxL.setAttribute('y1',y);rmaxL.setAttribute('y2',y);}
+    rcur.setAttribute('d',d);}
   function draw(t){
     var N=Math.max(2,Math.ceil(t*130)),pr_=[],pl=[];
     for(var i=0;i<=N;i++){var s=state(t*i/N);pr_.push(s[0]);pl.push(s[1]);}
@@ -319,7 +315,6 @@ footer a{color:var(--accent)}
     axT.setAttribute('x',a[0]+(D>0?22:8));axT.setAttribute('y',a[1]+(D>0?-2:16));
     document.getElementById('detv').textContent=(D>0?'+':D<0?'−':'')+Math.abs(D);
     document.getElementById('durv').textContent=durEl.value+'°';
-    document.getElementById('rmax').textContent=f2(1/(1+D*D));
     var v=+durEl.value,desc;
     document.querySelectorAll('#pulses button[data-a]').forEach(function(x){x.setAttribute('aria-pressed',+x.dataset.a===v?'true':'false');});
     if(D===0){

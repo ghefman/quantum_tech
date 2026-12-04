@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>פאולי וקליפורד</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Secular+One&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--xc:#5B4BC8;--yc:#0E7C6E;--zc:#C2543A;
+  --paper:#FBFBFE; --ink:#1B1E4B; --muted:#5A5F86; --accent:#4F5BD5; --accent-soft:#ECEEFE;
+  --rule:#DADDF0; --card:#FFFFFF;
+  --c0:#C2543A; --c1:#0E7C6E; --th:#4F5BD5; --ph:#8A3FB8; --al:#A0620C; --pt:#3A3F8F;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--xc:#A99CFF;--yc:#5FD0BE;--zc:#F08E74;
+    --paper:#12142E; --ink:#E8E9F7; --muted:#A3A7CF; --accent:#8E97FF; --accent-soft:#1E2250;
+    --rule:#2A2E5A; --card:#181B3C;
+    --c0:#F08E74; --c1:#5FD0BE; --th:#8E97FF; --ph:#D19BF2; --al:#F2B05A; --pt:#C9CCFF; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{--xc:#A99CFF;--yc:#5FD0BE;--zc:#F08E74;
+  --paper:#12142E; --ink:#E8E9F7; --muted:#A3A7CF; --accent:#8E97FF; --accent-soft:#1E2250;
+  --rule:#2A2E5A; --card:#181B3C;
+  --c0:#F08E74; --c1:#5FD0BE; --th:#8E97FF; --ph:#D19BF2; --al:#F2B05A; --pt:#C9CCFF; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Frank Ruhl Libre","David Libre",Georgia,serif;font-size:1.08rem;line-height:1.75}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.15rem 4rem}
+h3{font-family:"Secular One",sans-serif;font-weight:400;font-size:1.2rem;color:var(--accent);margin:1.8rem 0 .3rem}
+h1,h2{font-family:"Secular One","Frank Ruhl Libre",sans-serif;font-weight:400;line-height:1.25}
+h1{font-size:2rem;margin:.4rem 0 .3rem}
+h2{font-size:1.5rem;margin:2.6rem 0 .6rem;padding-bottom:.35rem;border-bottom:2px solid var(--accent)}
+p{margin:.55rem 0}
+.sub{color:var(--muted);margin:0 0 1.2rem}
+.m{font-family:"STIX Two Text","Cambria Math",serif;white-space:nowrap;unicode-bidi:isolate}
+.en{font-family:"STIX Two Text",Georgia,serif;font-size:.88em;color:var(--muted);unicode-bidi:isolate}
+.formula{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:clamp(1.15rem,4.6vw,1.6rem);
+  margin:1rem 0 .4rem;padding:.8rem .4rem;background:var(--card);border:1px solid var(--rule);border-radius:12px;overflow-x:auto;white-space:nowrap}
+.formula .a{color:var(--al)} .formula .p{color:var(--ph)} .formula .t{color:var(--th)}
+.formula sup{font-size:.62em}
+.key{display:grid;grid-template-columns:auto 1fr;gap:.25rem .8rem;margin:.6rem 0 1rem;font-size:1rem}
+.key .sym{direction:ltr;font-family:"STIX Two Text",serif;font-size:1.1rem;text-align:center}
+.stage{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:1rem .9rem 1.1rem;margin:1.2rem 0}
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;align-items:center;direction:ltr}
+.views svg{width:100%;height:auto;display:block}
+.cap{direction:rtl;text-align:center;color:var(--muted);font-size:.95rem;margin-top:-.2rem}
+.ctrl{display:grid;grid-template-columns:auto 1fr 3.4rem;gap:.55rem .8rem;align-items:center;margin:1rem 0 .4rem;font-size:1rem}
+.ctrl label{white-space:nowrap}
+.ctrl output{direction:ltr;font-family:"STIX Two Text",serif;text-align:left}
+.ctrl input[type=range]{width:100%}
+#lt{color:var(--th)} #lp{color:var(--ph)} #la{color:var(--al)}
+.live{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:clamp(1rem,4vw,1.25rem);margin:.6rem 0;overflow-x:auto;white-space:nowrap}
+.live .a{color:var(--al)} .live .p{color:var(--ph)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.6rem 0}
+.cards div{background:var(--accent-soft);border-radius:8px;padding:.4rem .8rem}
+.cards small{display:block;color:var(--muted);font-size:.9rem}
+.cards b{font-family:"STIX Two Text",serif;font-size:1.4rem;font-weight:500}
+.presets{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem;align-items:center}
+.presets span{color:var(--muted);font-size:.95rem}
+.presets button{font-family:"STIX Two Text",serif;font-size:1rem;padding:.25rem .7rem;border-radius:8px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;direction:ltr}
+.presets button[dir="rtl"]{direction:rtl;font-family:"Frank Ruhl Libre",serif}
+.presets button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bdesc{text-align:center;min-height:1.9em;margin:.5rem 0 .2rem;font-size:1.05rem}
+.note{background:var(--accent-soft);border-radius:8px;padding:.75rem .95rem;margin:1rem 0}
+.wrap{overflow-x:auto;margin:.8rem 0}
+table{border-collapse:collapse;width:100%;font-size:1rem}
+th{font-family:"Secular One",sans-serif;font-weight:400;color:var(--muted);text-align:right;padding:.45rem;border-bottom:2px solid var(--accent)}
+td{padding:.45rem;border-bottom:1px solid var(--rule)}
+ol{padding-inline-start:1.4rem} li{margin:.35rem 0}
+footer{margin-top:3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--rule);padding-top:1rem}
+a.x{color:var(--accent);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+a.x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mat{display:inline-flex;align-items:stretch;vertical-align:middle;direction:ltr}
+.mat::before,.mat::after{content:"";width:.32em;border:1.6px solid currentColor}
+.mat::before{border-right:0;border-radius:.7em 0 0 .7em}
+.mat::after{border-left:0;border-radius:0 .7em .7em 0}
+.g2{display:grid;grid-template-columns:repeat(2,auto);gap:.15em .9em;padding:.2em .45em;text-align:center;font-size:.85em}
+.cases{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:1rem}
+.cases td,.cases th{padding:.45rem;border-bottom:1px solid var(--rule);text-align:right;vertical-align:top}
+.cases th{font-family:"Secular One",sans-serif;font-weight:400;color:var(--muted);border-bottom:2px solid var(--accent)}
+.nread{display:grid;grid-template-columns:1fr;gap:.5rem;margin:.7rem 0}
+.nread>div{background:var(--accent-soft);border-radius:8px;padding:.45rem .7rem}
+.nread small{display:block;color:var(--muted);font-size:.9rem}
+.nv{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:1.05rem;margin-top:.2rem;white-space:nowrap;overflow-x:auto}
+.nv .mat .g2{font-size:.95em}
+.btns{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin:.8rem 0 .2rem}
+.btns button{font-family:"Frank Ruhl Libre",serif;font-size:1.02rem;padding:.3rem .85rem;border-radius:8px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.btns button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+.btns button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.7rem 0}
+.cards3 div{background:var(--accent-soft);border-radius:8px;padding:.4rem .6rem;text-align:center}
+.cards3 small{display:block;color:var(--muted);font-size:.85rem;line-height:1.3}
+.cards3 b{font-family:"STIX Two Text",serif;font-size:1.3rem;font-weight:500;direction:ltr;display:block}
+@media (max-width:420px){.cards3{grid-template-columns:1fr}}
+
+.cmp td:first-child{color:var(--muted);white-space:nowrap}
+.grp{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;justify-content:center;margin:.55rem 0}
+.grp>span{color:var(--muted);font-size:.95rem;margin-inline-end:.2rem}
+.grp button{font-family:"Frank Ruhl Libre",serif;font-size:1rem;padding:.25rem .75rem;border-radius:8px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.grp button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+.grp button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#plot{width:100%;height:auto;display:block;max-width:30rem;margin:.3rem auto 0}
+
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 .1em}
+.fr>span{font-size:.88em;padding:0 .12em}
+.fr>span:first-child{border-bottom:1px solid currentColor}
+sup .fr{font-size:.9em;vertical-align:.15em}
+.hbox{background:var(--accent-soft);border-radius:10px;padding:.5rem .8rem;margin:.4rem 0 .6rem;font-size:.98rem}
+.hbox .hl{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:1.15rem;margin:.2rem 0;white-space:nowrap;overflow-x:auto}
+.psil{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:clamp(.95rem,3.6vw,1.2rem);margin:.6rem 0;white-space:nowrap;overflow-x:auto}
+.cv svg{width:100%;max-width:420px;display:block;margin:0 auto;direction:ltr}
+.mapt{direction:ltr;width:100%;max-width:26rem;margin:.6rem auto;border-collapse:collapse}
+.mapt td{padding:.3rem .5rem;border-bottom:1px solid var(--rule);text-align:center;direction:ltr;font-family:"STIX Two Text",serif;font-size:1.1rem}
+.verdict{text-align:center;font-family:"Secular One",sans-serif;font-size:1.15rem;margin:.4rem 0}
+.verdict.yes{color:var(--c1)}.verdict.no{color:var(--al)}
+.seq{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:1.05rem;color:var(--muted);margin:.2rem 0;white-space:nowrap;overflow-x:auto}
+.mult th{text-align:center}
+.mult td{text-align:center;direction:ltr;font-family:"STIX Two Text",serif}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main id="doc">
+<p style="margin:0 0 .4rem;font-size:.95rem"><a href="index.html" style="color:var(--accent)">← כל העמודים</a></p>
+
+<h1>חבורת פאולי וחבורת קליפורד</h1>
+
+<p>כל השערים הם סיבובים של ספירת בלוך, אבל לא כולם שווים. יש משפחה של שערים, <b>שערי קליפורד</b>, שהם "קלים" בשני מובנים: מחשב רגיל יכול לחשב אותם בקלות, וקל להגן עליהם מפני שגיאות. ושערים מחוץ למשפחה, כמו T, הם בדיוק מה שנותן למחשב קוונטי את הכוח שלו.</p>
+
+<h2>חבורת פאולי</h2>
+<p>מתחילים מארבע המטריצות $I, X, Y, Z$. כשכופלים שתיים מהן, יוצאת שוב אחת מהן, אולי עם מקדם $±1$ או $±i$:</p>
+<div class="wrap"><table class="mult" dir="ltr">
+<tr><th>×</th><th>X</th><th>Y</th><th>Z</th></tr>
+<tr><th>X</th><td>I</td><td>iZ</td><td>−iY</td></tr>
+<tr><th>Y</th><td>−iZ</td><td>I</td><td>iX</td></tr>
+<tr><th>Z</th><td>iY</td><td>−iX</td><td>I</td></tr>
+</table></div>
+<p>(השורה היא המטריצה השמאלית במכפלה. למשל $XY = iZ$ ו-$YX = −iZ$.) לכן ארבע המטריצות, כל אחת עם אחד מארבעת המקדמים $±1, ±i$, יוצרות קבוצה סגורה של 16 איברים: <b>חבורת פאולי</b>. כל מכפלה של איברים ממנה נשארת בתוכה.</p>
+<p><b>למה זה חשוב: מטריצות פאולי הן גם השגיאות הבסיסיות של קיוביט.</b> במחשב אמיתי הקיוביט מקבל "מכות" שלא רצינו: שדה תועה, רעש חשמלי, או פולס לא מדויק. כל מכה כזו היא פעולה שלא ביקשנו על הקיוביט. כשאומרים ש-$X$ היא שגיאה, הכוונה שהסביבה הפעילה על הקיוביט את $X$ בלי שרצינו:</p>
+<ul>
+<li><b>שגיאת $X$, היפוך ביט:</b> $|0⟩$ הופך ל-$|1⟩$ ולהפך. זו השגיאה המוכרת גם ממחשב רגיל.</li>
+<li><b>שגיאת $Z$, היפוך פאזה:</b> $|0⟩$ נשאר, ו-$|1⟩$ מקבל סימן מינוס. לכן $|+⟩$ הופך ל-$|−⟩$. לשגיאה הזו אין מקבילה במחשב רגיל.</li>
+<li><b>שגיאת $Y$:</b> שתיהן יחד.</li>
+</ul>
+<p>למה דווקא שלוש אלה: כל שגיאה על קיוביט, גם סיבוב קטן ולא מדויק, אפשר לכתוב כצירוף של $I, X, Y, Z$. קוד לתיקון שגיאות מודד בעזרת קיוביטי עזר <b>איזו</b> מהן קרתה, בלי למדוד את המידע עצמו. המדידה הזו "מכריעה" את השגיאה לאחת מהן. אז מתקנים אותה בהפעלה של אותה מטריצה שוב, כי כל מטריצת פאולי מבטלת את עצמה. לכן מספיק לדעת לתקן את שלוש השגיאות האלה.</p>
+
+<h2>חבורת קליפורד</h2>
+<p><b>ההגדרה:</b> שער $U$ הוא שער קליפורד אם כשמקיפים בו מטריצת פאולי, $U P U<sup>†</sup>$, יוצאת שוב מטריצת פאולי. כלומר הוא לוקח את השגיאות הבסיסיות לשגיאות בסיסיות, רק אולי מחליף ביניהן.</p>
+<p><b>האינטואיציה על הספירה:</b> $U P U<sup>†</sup>$ הוא אותו גודל מדיד, רק לאורך ציר מסובב. לכן התנאי אומר ש<b>הסיבוב לוקח צירים לצירים</b>. במילים אחרות, הוא מעביר את <a class="x" href="pauli-bloch.html#bases">ששת מצבי הבסיס</a> זה לזה. ששת המצבים הם הקודקודים של אוקטהדרון, ושערי קליפורד הם הסיבובים שמשאירים אותו על עצמו. יש בדיוק 24 כאלה.</p>
+<ul>
+<li><b>דוגמאות:</b> $X, Y, Z$ (חצאי סיבוב סביב ציר), $H$ (מחליף את x ו-z), ו-$S$ (רבע סיבוב סביב z).</li>
+<li><b>מה מספיק:</b> $H$ ו-$S$ יחד בונים את כל 24 הסיבובים של קיוביט אחד. כשמוסיפים להם $CNOT$, מקבלים את כל שערי קליפורד לכל מספר קיוביטים.</li>
+<li><b>CNOT מעביר שגיאות:</b> הוא לוקח $X$ על הקיוביט השולט ל-$X ⊗ X$, כלומר מפיץ היפוך ביט מהשולט אל המטרה. ו-$Z$ על המטרה הופך ל-$Z ⊗ Z$. השגיאה עדיין שגיאת פאולי, רק על יותר קיוביטים.</li>
+</ul>
+
+<h2>שערים שאינם קליפורד (non-Clifford)</h2>
+<p><b>ההגדרה:</b> שער $U$ שבשבילו לפחות אחת ממטריצות פאולי, אחרי $U P U<sup>†</sup>$, כבר לא יוצאת מטריצת פאולי, אלא <b>צירוף</b> של כמה מהן.</p>
+<p><b>על הספירה:</b> הסיבוב לוקח לפחות קודקוד אחד של האוקטהדרון לנקודה שאינה קודקוד. ציר מדידה "רגיל" הופך לציר באלכסון בין הצירים.</p>
+<ul>
+<li><b>$T$:</b> רבע מ-$S$, סיבוב של 45° סביב z. הוא לוקח את $X$ ל-$<span class="fr"><span>X + Y</span><span>√2</span></span>$, ציר באמצע הדרך בין x ל-y.</li>
+<li><b>סיבוב $R(θ)$ בזווית כללית:</b> כל זווית שאינה כפולה של 90° יוצאת מהחבורה.</li>
+<li><b>טופולי:</b> שער של שלושה קיוביטים, NOT מבוקר על ידי שני קיוביטים. גם הוא לוקח חלק ממטריצות פאולי למשהו שאינו מטריצת פאולי.</li>
+</ul>
+<p><b>אוניברסליות:</b> שער אחד כזה, יחד עם שערי קליפורד, מספיק כדי לבנות כל חישוב קוונטי. למשל, ברצף של $H$ ו-$T$ אפשר לקרב כל סיבוב של קיוביט כמה שרוצים. $T$ משאיר את הספירה "בין הקודקודים", וחזרות עליו, משולבות עם $H$, ממלאות בהדרגה את כל הספירה.</p>
+
+<h2>לבדוק בעצמך</h2>
+<p>מפעילים שערים ברצף. הטבלה מראה לאן הסיבוב המצטבר $U$ לוקח את שלוש מטריצות פאולי: אם כולן יוצאות מטריצות פאולי, $U$ הוא שער קליפורד.</p>
+<section class="stage cv" aria-label="בדיקה אם שער הוא קליפורד">
+  <svg id="cs" viewBox="0 0 400 330" role="img" aria-label="ספירת בלוך עם ששת מצבי הבסיס"></svg>
+  <div class="grp" id="cg">
+    <button type="button" data-g="H">H</button>
+    <button type="button" data-g="S">S</button>
+    <button type="button" data-g="Sd"><bdi dir="ltr">S<sup>†</sup></bdi></button>
+    <button type="button" data-g="X">X</button>
+    <button type="button" data-g="Y">Y</button>
+    <button type="button" data-g="Z">Z</button>
+    <button type="button" data-g="T">T</button>
+    <button type="button" data-g="Td"><bdi dir="ltr">T<sup>†</sup></bdi></button>
+    <button type="button" data-g="R">איפוס</button>
+  </div>
+  <div class="seq" id="cseq"></div>
+  <table class="mapt" id="cmap"></table>
+  <div class="verdict" id="cver"></div>
+</section>
+<p>נסה $T$ פעם אחת: $X$ הופך ל-$<span class="fr"><span>X + Y</span><span>√2</span></span>$, שזו כבר לא מטריצת פאולי, והנקודות על הספירה זזות לאמצע הדרך בין קודקודים. עכשיו לחץ $T$ שוב: $T · T = S$, וחזרנו לקליפורד.</p>
+
+<h2>למה צריך שער שאינו קליפורד</h2>
+<ul>
+<li><b>משפט גוטסמן-קניל:</b> מעגל שבנוי רק משערי קליפורד, שמתחיל ב-$|0⟩$ ומסתיים במדידה רגילה, אפשר לחשב ביעילות במחשב רגיל, גם עם הרבה קיוביטים ושזירה. כלומר שערי קליפורד לבד לא נותנים שום יתרון קוונטי.</li>
+</ul>
+
+<h2>המחיר: שערי T יקרים</h2>
+<p>במחשב קוונטי עם תיקון שגיאות, שערי קליפורד זולים יחסית: בהרבה קודים אפשר לבצע אותם ישירות על הקיוביט הלוגי, בלי ששגיאה אחת תתפשט לכמה קיוביטים. את $T$ אי אפשר לבצע כך. במקומו מכינים מראש מצבים מיוחדים, <b>מצבי קסם</b> (magic states), ומשתמשים בהם כ"דלק" לשער. הכנה נקייה של מצבי קסם, <b>זיקוק</b> (distillation), צורכת הרבה קיוביטים וזמן.</p>
+<p>לכן מספר שערי ה-T במעגל, ה-<b>T-count</b>, הוא אחד המדדים העיקריים לעלות של אלגוריתם קוונטי.</p>
+
+<footer><a href="index.html">← חזרה לכל העמודים</a></footer>
+</main>
+<script>
+(function(){
+  var doc=document.getElementById('doc');
+  doc.innerHTML=doc.innerHTML.replace(/\$([^$]+)\$/g,'<bdi dir="ltr" class="m">$1</bdi>');
+})();
+
+function mkSphere(svgId,C,R,opts){
+  opts=opts||{};var NS='http://www.w3.org/2000/svg',F='"STIX Two Text",Georgia,serif',SV=document.getElementById(svgId);
+  function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||SV).appendChild(e);return e;}
+  function tx(x,y,s,col,size){var t=el('text',{x:x,y:y,fill:col,'font-family':F,'font-size':size||15,'text-anchor':'middle','dominant-baseline':'central'});t.textContent=s;return t;}
+  var EX=[-0.342*R,0.2432*R],EY=[0.940*R,0.0885*R],EZ=[0,-0.9659*R],VV=[0.9077,0.3304,0.2588];
+  function pr(v){return [C[0]+v[0]*EX[0]+v[1]*EY[0]+v[2]*EZ[0],C[1]+v[0]*EX[1]+v[1]*EY[1]+v[2]*EZ[1]];}
+  function front(v){return v[0]*VV[0]+v[1]*VV[1]+v[2]*VV[2]>=-0.05;}
+  el('circle',{cx:C[0],cy:C[1],r:R,fill:opts.fill||'none',stroke:'var(--muted)','stroke-width':1.2});
+  var d='';for(var i=0;i<=96;i++){var a=i/96*2*Math.PI,q=pr([Math.cos(a),Math.sin(a),0]);d+=(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1);}
+  el('path',{d:d,fill:'none',stroke:'var(--muted)','stroke-width':.8,'stroke-dasharray':'4 4',opacity:.8});
+  function axis(u,f,g,lab,dx,dy){var p=pr(u.map(function(x){return x*f;})),q=pr(u.map(function(x){return -x*g;}));
+    el('line',{x1:q[0],y1:q[1],x2:p[0],y2:p[1],stroke:'var(--muted)','stroke-width':.8,'stroke-dasharray':'2 4'});tx(p[0]+dx,p[1]+dy,lab,'var(--muted)',14);}
+  var L=opts.labels||['x','y','z'];
+  axis([1,0,0],1.75,1.4,L[0],-10,8);axis([0,1,0],1.18,1.12,L[1],4,-12);axis([0,0,1],1.16,1.1,L[2],-12,2);
+  return {el:el,tx:tx,pr:pr,front:front,svg:SV};
+}
+function rotAxis(v,u,ang){var c=Math.cos(ang),s=Math.sin(ang),d=u[0]*v[0]+u[1]*v[1]+u[2]*v[2];
+  var cr=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+  return [0,1,2].map(function(i){return v[i]*c+cr[i]*s+u[i]*d*(1-c);});}
+
+(function(){
+  var S=mkSphere('cs',[200,170],120,{});
+  var D=Math.PI/180,r2=Math.SQRT1_2;
+  var base=[[[0,0,1],'|0⟩','var(--zc)'],[[0,0,-1],'|1⟩','var(--zc)'],[[1,0,0],'|+⟩','var(--xc)'],[[-1,0,0],'|−⟩','var(--xc)'],[[0,1,0],'|+i⟩','var(--yc)'],[[0,-1,0],'|−i⟩','var(--yc)']];
+  // octahedron edges (fixed, faint)
+  for(var i=0;i<6;i++)for(var j=i+1;j<6;j++){var a=base[i][0],b=base[j][0];if(a[0]*b[0]+a[1]*b[1]+a[2]*b[2]===0){var p=S.pr(a),q=S.pr(b);S.el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:'var(--rule)','stroke-width':1});}}
+  var pts=base.map(function(b){var c=S.el('circle',{r:7,fill:b[2],stroke:'var(--paper)','stroke-width':1.5});var t=S.tx(0,0,b[1],b[2],13);return {cur:b[0].slice(),c:c,t:t};});
+  var Rm=[[1,0,0],[0,1,0],[0,0,1]],seq=[],busy=false;
+  var G={H:{u:[r2,0,r2],a:180},S:{u:[0,0,1],a:90},Sd:{u:[0,0,1],a:-90,l:'S†'},X:{u:[1,0,0],a:180},Y:{u:[0,1,0],a:180},Z:{u:[0,0,1],a:180},T:{u:[0,0,1],a:45},Td:{u:[0,0,1],a:-45,l:'T†'}};
+  function place(){pts.forEach(function(p){var q=S.pr(p.cur),f=S.front(p.cur);p.c.setAttribute('cx',q[0]);p.c.setAttribute('cy',q[1]);p.c.setAttribute('opacity',f?1:.45);
+    var o=p.cur[2]>0.5?[22,-10]:p.cur[2]<-0.5?[22,10]:[0,-15];p.t.setAttribute('x',q[0]+o[0]);p.t.setAttribute('y',q[1]+o[1]);p.t.setAttribute('opacity',f?1:.5);});}
+  function nm(v){var names=['X','Y','Z'],parts=[],nice=function(c){var a=Math.abs(c);if(Math.abs(a-1)<1e-6)return '';if(Math.abs(a-r2)<1e-6)return null;return a.toFixed(2)+' ';};
+    var nz=v.map(function(c,i){return Math.abs(c)>1e-6?i:-1;}).filter(function(i){return i>=0;});
+    if(nz.length===1){var i=nz[0];return {p:true,s:(v[i]<0?'−':'')+names[i]};}
+    var allr2=nz.every(function(i){return Math.abs(Math.abs(v[i])-r2)<1e-6;});
+    var s='';nz.forEach(function(i,k){var c=v[i];s+=(k?(c<0?' − ':' + '):(c<0?'−':''))+(allr2?'':Math.abs(c).toFixed(2)+' ')+names[i];});
+    return {p:false,s:allr2&&nz.length===2?'<span class="fr"><span>'+s+'</span><span>√2</span></span>':s};}
+  function table(){var h='',ok=true;['X','Y','Z'].forEach(function(n,j){var v=[Rm[0][j],Rm[1][j],Rm[2][j]],r=nm(v);ok=ok&&r.p;
+      h+='<tr><td>U '+n+' U<sup>†</sup></td><td>=</td><td>'+r.s+'</td></tr>';});
+    document.getElementById('cmap').innerHTML=h;var V=document.getElementById('cver');
+    V.className='verdict '+(ok?'yes':'no');V.textContent=ok?'U הוא שער קליפורד':'U אינו שער קליפורד';
+    document.getElementById('cseq').innerHTML=seq.length?'U = '+seq.slice().reverse().join(' ').replace(/†/g,'<sup>†</sup>'):'U = I (עוד לא הופעל שער)';}
+  function rotM(u,ang){return [[1,0,0],[0,1,0],[0,0,1]].map(function(e){return rotAxis(e,u,ang);});}// columns as rows
+  function apply(g){var gg=G[g],ang=gg.a*D;
+    var cols=[0,1,2].map(function(j){return rotAxis([Rm[0][j],Rm[1][j],Rm[2][j]],gg.u,ang);});
+    Rm=[[cols[0][0],cols[1][0],cols[2][0]],[cols[0][1],cols[1][1],cols[2][1]],[cols[0][2],cols[1][2],cols[2][2]]];
+    Rm=Rm.map(function(r){return r.map(function(x){return Math.abs(x)<1e-9?0:x;});});
+    seq.push(gg.l||g);
+    var start=pts.map(function(p){return p.cur.slice();}),t0=null,dur=Math.abs(gg.a)/180*900+300;busy=true;
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function step(ts){if(t0===null)t0=ts;var q=reduce?1:Math.min(1,(ts-t0)/dur),e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;
+      pts.forEach(function(p,i){p.cur=rotAxis(start[i],gg.u,ang*e);});place();if(q<1)requestAnimationFrame(step);else{busy=false;table();}}
+    requestAnimationFrame(step);}
+  document.querySelectorAll('#cg button').forEach(function(b){b.addEventListener('click',function(){if(busy)return;var g=b.dataset.g;
+    if(g==='R'){Rm=[[1,0,0],[0,1,0],[0,0,1]];seq=[];pts.forEach(function(p,i){p.cur=base[i][0].slice();});place();table();return;}apply(g);});});
+  place();table();
+})();
+
+</script>
+</body>
+</html>

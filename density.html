@@ -44,6 +44,9 @@ p{margin:.55rem 0}
   margin:1rem 0 .4rem;padding:.8rem .4rem;background:var(--card);border:1px solid var(--rule);border-radius:12px;overflow-x:auto;white-space:nowrap}
 .formula .a{color:var(--al)} .formula .p{color:var(--ph)} .formula .t{color:var(--th)}
 .formula sup{font-size:.62em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 .1em}
+.fr>span{font-size:.88em;padding:0 .12em}
+.fr>span:first-child{border-bottom:1px solid currentColor}
 .key{display:grid;grid-template-columns:auto 1fr;gap:.25rem .8rem;margin:.6rem 0 1rem;font-size:1rem}
 .key .sym{direction:ltr;font-family:"STIX Two Text",serif;font-size:1.1rem;text-align:center}
 .stage{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:1rem .9rem 1.1rem;margin:1.2rem 0}
@@ -151,7 +154,7 @@ footer a{color:var(--accent)}
 <li><b>מחוץ לאלכסון</b> (<b>coherences</b>): הקשר בין הרכיבים, כולל הפאזה היחסית. הם אלה שמבדילים סופרפוזיציה מתערובת.</li>
 </ul>
 
-<h2>שתי הדוגמאות</h2>
+<h2>דוגמאות</h2>
 <div class="ex2">
 <div>
 <h3>קופסה א': $|+⟩$ <span class="tag2">טהור</span></h3>
@@ -171,20 +174,22 @@ footer a{color:var(--accent)}
 <ul>
 <li><b>לאורך z:</b> קוראים ישר מהאלכסון. האיבר העליון הוא ההסתברות ל-$+1$, והתחתון ל-$−1$.</li>
 <li><b>לאורך x ו-y:</b> קוראים מהאיבר שמחוץ לאלכסון. החלק הממשי שלו, כפול 2, הוא ממוצע המדידה לאורך x. החלק המדומה שלו, כפול $−2$, הוא ממוצע המדידה לאורך y.</li>
-<li><b>באופן כללי:</b> ממוצע של כל גודל $A$ הוא $tr(ρA)$: כופלים את ρ ב-$A$ ומחברים את האלכסון. <a class="x" href="pauli-bloch.html#expect">ערך התצפית</a> של מצב טהור הוא מקרה פרטי.</li>
+<li><b>באופן כללי:</b> ממוצע של כל גודל $A$ הוא $tr(ρA)$: כופלים את ρ ב-$A$ ומחברים את האלכסון. <a class="x" href="operators.html#expect">ערך התצפית</a> של מצב טהור הוא מקרה פרטי.</li>
 </ul>
-<p>מהממוצע עוברים להסתברות: לאורך כל ציר, ההסתברות ל-$+1$ היא $(1 + ממוצע)/2$.</p>
+<p>מהממוצע עוברים להסתברות. אם $⟨A⟩$ הוא ממוצע המדידה לאורך ציר מסוים, ההסתברות לקבל $+1$ לאורך אותו ציר היא:</p>
+<div class="formula">P(+1) = <span class="fr"><span>1 + ⟨A⟩</span><span>2</span></span></div>
 
 <h2>כדור בלוך: טהור על הקליפה, מעורב בפנים</h2>
 <p>כל מטריצת צפיפות של קיוביט אפשר לכתוב בעזרת וקטור בלוך $n$:</p>
 <div class="rho">ρ = ½ <span class="mat"><span class="g2"><span>1 + n<sub>z</sub></span><span>n<sub>x</sub> − i n<sub>y</sub></span><span>n<sub>x</sub> + i n<sub>y</sub></span><span>1 − n<sub>z</sub></span></span></span></div>
-<p>שלושת הרכיבים של $n$ הם שוב <a class="x" href="pauli-bloch.html#expect">ממוצעי המדידה</a> לאורך x, y, z. ההבדל: עכשיו $n$ יכול להיות <b>קצר מ-1</b>.</p>
+<p>שלושת הרכיבים של $n$ הם שוב <a class="x" href="operators.html#expect">ממוצעי המדידה</a> לאורך x, y, z. ההבדל: עכשיו $n$ יכול להיות <b>קצר מ-1</b>.</p>
 <ul>
 <li><b>אורך 1:</b> מצב טהור, על פני הכדור.</li>
 <li><b>אורך בין 0 ל-1:</b> מצב מעורב, בתוך הכדור. ככל שהחץ קצר יותר, יש יותר אקראיות בכל כיוון.</li>
 <li><b>אורך 0:</b> המרכז, המצב המעורב המקסימלי.</li>
 </ul>
-<p>מידה לכמה המצב טהור היא $tr(ρ²) = (1 + |n|²)/2$: ‏1 למצב טהור, ו-½ במרכז.</p>
+<p>מידה לכמה המצב טהור היא הטוהר (purity). הוא 1 למצב טהור, ו-½ במרכז הכדור:</p>
+<div class="formula">tr(ρ²) = <span class="fr"><span>1 + |n|²</span><span>2</span></span></div>
 
 <section class="stage" aria-label="מטריצת הצפיפות על כדור בלוך">
   <div class="views">
@@ -237,7 +242,7 @@ footer a{color:var(--accent)}
   var NS='http://www.w3.org/2000/svg',F='"STIX Two Text",Georgia,serif';
   function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
   function txt(p,x,y,s,col,size){var t=el('text',{x:x,y:y,fill:col,'font-family':F,'font-size':size||16,'text-anchor':'middle','dominant-baseline':'central'},p);t.textContent=s;return t;}
-  var SV=document.getElementById('ball'),C=[170,165],R=118,EX=[-0.43*R,0.26*R],EY=[R,0],EZ=[0,-R];
+  var SV=document.getElementById('ball'),C=[170,165],R=118,EX=[-0.342*R,0.2432*R],EY=[0.940*R,0.0885*R],EZ=[0,-0.9659*R];
   function pr(v){return [C[0]+v[0]*EX[0]+v[1]*EY[0]+v[2]*EZ[0],C[1]+v[0]*EX[1]+v[1]*EY[1]+v[2]*EZ[1]];}
   el('circle',{cx:C[0],cy:C[1],r:R,fill:'var(--accent-soft)','fill-opacity':.55,stroke:'var(--muted)','stroke-width':1.2},SV);
   var d='';for(var i=0;i<=96;i++){var a=i/96*2*Math.PI,q=pr([Math.cos(a),Math.sin(a),0]);d+=(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1);}

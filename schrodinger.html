@@ -107,6 +107,13 @@ a.x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .grp button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #plot{width:100%;height:auto;display:block;max-width:30rem;margin:.3rem auto 0}
 
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 .1em}
+.fr>span{font-size:.88em;padding:0 .12em}
+.fr>span:first-child{border-bottom:1px solid currentColor}
+sup .fr{font-size:.9em;vertical-align:.15em}
+.hbox{background:var(--accent-soft);border-radius:10px;padding:.5rem .8rem;margin:.4rem 0 .6rem;font-size:.98rem}
+.hbox .hl{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:1.15rem;margin:.2rem 0;white-space:nowrap;overflow-x:auto}
+.psil{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:clamp(.95rem,3.6vw,1.2rem);margin:.6rem 0;white-space:nowrap;overflow-x:auto}
 footer a{color:var(--accent)}
 </style>
 </head>
@@ -121,36 +128,35 @@ footer a{color:var(--accent)}
 <p>משוואת שרדינגר אומרת <b>איך המצב משתנה ברגע הבא</b>, בהינתן המצב עכשיו. היא לא נותנת את המצב ישירות. היא נותנת רק את "המהירות" שבה הוא משתנה, וכדי לקבל את המצב בכל זמן צריך לצבור את כל השינויים הקטנים. זה בדיוק התפקיד של החוק השני של ניוטון בפיזיקה קלאסית:</p>
 <div class="wrap"><table class="cmp">
 <tr><th></th><th>פיזיקה קלאסית</th><th>קוונטים</th></tr>
-<tr><td>מה מתאר את המערכת</td><td>מקום ומהירות</td><td>המצב $|ψ⟩$</td></tr>
-<tr><td>מה קובע את השינוי</td><td>הכוח</td><td>ההמילטוניאן $H$</td></tr>
+<tr><td>המערכת (דוגמה)</td><td>כדור שנזרק באוויר</td><td>ספין של אלקטרון בשדה מגנטי</td></tr>
+<tr><td>מה מתאר את המערכת</td><td>המקום והמהירות של הכדור</td><td>המצב של הספין, $|ψ⟩$</td></tr>
+<tr><td>מה קובע את השינוי</td><td>הכוח, כאן כוח הכבידה</td><td>ההמילטוניאן $H$, כאן השדה המגנטי</td></tr>
 <tr><td>החוק</td><td>הכוח קובע את התאוצה</td><td>$H$ קובע את קצב השינוי של המצב</td></tr>
-<tr><td>מה מקבלים כשפותרים</td><td>מסלול של כדור</td><td>"מסלול" של המצב, $|ψ(t)⟩$</td></tr>
+<tr><td>מה מקבלים כשפותרים</td><td>איפה הכדור יהיה בכל רגע</td><td>מה יהיה המצב של הספין בכל רגע, $|ψ(t)⟩$, ומזה ההסתברויות לתוצאות מדידה</td></tr>
 </table></div>
 
-<h2>מה נכנס ומה יוצא</h2>
-<p><b>נכנסים שני דברים:</b></p>
-<ul>
-<li><b>ההמילטוניאן $H$:</b> תיאור של המערכת. מה האנרגיות, אילו שדות פועלים, אילו כוחות.</li>
-<li><b>מצב ההתחלה $|ψ(0)⟩$:</b> איפה המערכת נמצאת ברגע אפס.</li>
-</ul>
-<p><b>יוצא:</b> המצב $|ψ(t)⟩$ בכל זמן $t$. ממנו אפשר לחשב כל דבר מדיד בכל רגע: <a class="x" href="postulates.html#p3">הסתברויות של תוצאות מדידה</a>, ערכי תצפית, ומתי לעצור פולס כדי לקבל שער רצוי.</p>
+<h2>מה נכנס ומה יוצא: ניסוי</h2>
+<p>הכי קל לראות מה המשוואה עושה דרך ניסוי. נמשיך עם הספין:</p>
+<ol>
+<li><b>מכינים את המערכת.</b> מכינים ספין במצב $|+⟩$, כלומר מצביע לאורך x. זה <b>מצב ההתחלה</b> $|ψ(0)⟩$, הדבר הראשון שנכנס למשוואה.</li>
+<li><b>מפעילים עליה משהו.</b> מדליקים שדה מגנטי לאורך z. השדה הזה הוא <b>ההמילטוניאן</b> $H$, הדבר השני שנכנס: הוא קובע מה האנרגיות במערכת ואיך היא תשתנה.</li>
+<li><b>מחכים זמן t.</b> כאן עובדת המשוואה: מתוך מצב ההתחלה וההמילטוניאן היא מחשבת את <b>המצב בכל רגע</b>, $|ψ(t)⟩$. זה מה שיוצא.</li>
+<li><b>מודדים.</b> מודדים את הספין לאורך x. מתוך $|ψ(t)⟩$ יודעים מראש את <a class="x" href="postulates.html#p3">ההסתברות לכל תוצאה</a>. כאן ההסתברות לקבל $+1$ יורדת ועולה שוב ושוב בקצב קבוע, כי הספין מסתובב סביב השדה. זה בדיוק המקרה הראשון בהדמיה בהמשך העמוד: שם רואים את זה כחץ שמסתובב סביב z על הספירה. הגרף בהדמיה מראה מדידה לאורך z, ולכן בו ההסתברויות נשארות קבועות.</li>
+</ol>
 
 <h2>המשוואה</h2>
-<div class="formula">iħ · d|ψ⟩/dt = H|ψ⟩</div>
+<div class="formula"><span>iħ · <span class="fr"><span>d|ψ⟩</span><span>dt</span></span> = H|ψ⟩</span></div>
 <div class="key">
-  <span class="sym">d|ψ⟩/dt</span><span><b>קצב השינוי של המצב:</b> לאן ובאיזו מהירות הוא זז ברגע הזה.</span>
+  <span class="sym"><span class="fr"><span>d|ψ⟩</span><span>dt</span></span></span><span><b>קצב השינוי של המצב:</b> לאן ובאיזו מהירות הוא זז ברגע הזה.</span>
   <span class="sym">H</span><span><b>ההמילטוניאן,</b> אופרטור האנרגיה. הוא מה שקובע את השינוי. (כאן $H$ אינו שער הדמרד.)</span>
-  <span class="sym">i</span><span><b>הופך את השינוי לסיבוב,</b> כמו שמוסבר בפרק הבא.</span>
-  <span class="sym">ħ</span><span><b>ממיר בין אנרגיה לתדר:</b> אנרגיה $E$ מתאימה לסיבוב בקצב $E/ħ$.</span>
+  <span class="sym">i</span><span><b>הופך את השינוי לסיבוב:</b> המצב לא גדל ולא דועך, רק מסתובב.</span>
+  <span class="sym">ħ</span><span><b>ממיר בין אנרגיה לתדר:</b> אנרגיה $E$ מתאימה לסיבוב בקצב $<span class="fr"><span>E</span><span>ħ</span></span>$.</span>
 </div>
 
-<h2>למה i הופך שינוי לסיבוב</h2>
-<p>חשוב על אבן קשורה בחוט שמסתובבת במעגל. המהירות שלה תמיד ניצבת לחוט, ולכן היא לא מתקרבת למרכז ולא מתרחקת ממנו. היא רק מסתובבת.</p>
-<p>עם האמפליטודות קורה אותו דבר. כפל ב-$i$ מסובב חץ ב-90°. המשוואה אומרת שהשינוי של כל אמפליטודה ניצב לאמפליטודה עצמה, ולכן החץ לא מתארך ולא מתקצר. הוא רק מסתובב.</p>
-<p>בלי ה-$i$ השינוי היה באותו כיוון כמו החץ, והחץ היה גדל או דועך, כמו ריבית או כמו דעיכה רדיואקטיבית. אז ההסתברויות לא היו מסתכמות ל-100%. זו גם הסיבה ש-$H$ חייב להיות <a class="x" href="pauli-bloch.html#ops">הרמיטי</a>: האנרגיות שלו ממשיות, וזה מה שמבטיח סיבוב נקי, בלי גדילה ובלי דעיכה.</p>
+<p>$H$ חייב להיות <a class="x" href="operators.html#ops">הרמיטי</a>: כך האנרגיות שלו ממשיות, והמצב רק מסתובב, בלי לגדול ובלי לדעוך. לכן סך ההסתברויות נשאר 100% לאורך כל הזמן.</p>
 
-<h2>מצבי אנרגיה: שעון שמתקתק</h2>
-<p>יש מצבים מיוחדים, <b>מצבי האנרגיה</b>, שבהם $H$ רק מכפיל את המצב במספר, האנרגיה $E$. במצב כזה המשוואה פשוטה מאוד: האמפליטודה מסתובבת כמו מחוג של שעון, עם כיוון השעון, בקצב $E/ħ$. האורך שלה לא משתנה.</p>
+<h2 id="clocks">מצבי אנרגיה: שעון שמתקתק</h2>
+<p>יש מצבים מיוחדים, <b>מצבי האנרגיה</b>, שבהם $H$ רק מכפיל את המצב במספר, האנרגיה $E$. במצב כזה המשוואה פשוטה מאוד: האמפליטודה מסתובבת כמו מחוג של שעון, עם כיוון השעון, בקצב $<span class="fr"><span>E</span><span>ħ</span></span>$. האורך שלה לא משתנה.</p>
 <ul>
 <li><b>מצב אנרגיה אחד:</b> רק פאזה גלובלית מסתובבת. שום דבר שאפשר למדוד לא משתנה, ולכן הוא נקרא <b>מצב סטציונרי</b>.</li>
 <li><b>סופרפוזיציה של כמה אנרגיות:</b> כל רכיב הוא מחוג שמסתובב במהירות אחרת. <a class="x" href="hilbert.html#two-clocks">הפאזה היחסית</a> ביניהם משתנה, ו<b>זו</b> התנועה שאפשר למדוד.</li>
@@ -158,22 +164,24 @@ footer a{color:var(--accent)}
 </ul>
 
 <h2>לראות את זה</h2>
-<p>קיוביט בשדה מגנטי. בוחרים את כיוון השדה, כלומר את $H$, ואת מצב ההתחלה. משמאל: שני השעונים של האמפליטודות. מימין: אותו מצב על ספירת בלוך. הציר הכתום הוא כיוון השדה.</p>
+<p>קיוביט בשדה מגנטי. בוחרים את כיוון השדה, כלומר את $H$, ואת מצב ההתחלה. הציר הכתום על הספירה הוא כיוון השדה.</p>
 <section class="stage" aria-label="הדמיה של משוואת שרדינגר לקיוביט">
   <div class="views">
-    <div><svg id="clk" viewBox="0 0 360 200" role="img" aria-label="שני שעונים של האמפליטודות"></svg><p class="cap">האמפליטודות: שני שעונים</p></div>
-    <div><svg id="sph" viewBox="0 0 340 320" role="img" aria-label="ספירת בלוך"></svg><p class="cap">ספירת בלוך</p></div>
+    <div><p class="cap" style="margin:0 0 .2rem">שני השעונים של האמפליטודות</p><svg id="clk" viewBox="0 0 360 200" role="img" aria-label="שני שעונים של האמפליטודות"></svg></div>
+    <div><p class="cap" style="margin:0 0 .2rem">אותו מצב על ספירת בלוך</p><svg id="sph" viewBox="0 0 340 320" role="img" aria-label="ספירת בלוך"></svg></div>
   </div>
   <div class="grp" id="gh"><span>השדה:</span>
     <button type="button" data-h="z" aria-pressed="true">לאורך <bdi>z</bdi></button>
     <button type="button" data-h="x" aria-pressed="false">לאורך <bdi>x</bdi></button>
     <button type="button" data-h="d" aria-pressed="false">באלכסון</button>
   </div>
+  <div class="hbox" id="hdisp" aria-live="polite"></div>
   <div class="grp" id="gs"><span>מצב התחלה:</span>
     <button type="button" data-s="0" aria-pressed="false"><bdi dir="ltr">|0⟩</bdi></button>
     <button type="button" data-s="p" aria-pressed="true"><bdi dir="ltr">|+⟩</bdi></button>
   </div>
   <div class="grp"><button type="button" id="play" aria-pressed="false">עצור</button></div>
+  <div class="psil" id="psil"></div>
   <div class="cards">
     <div><small>הסתברות למדוד <bdi dir="ltr" class="m">|0⟩</bdi></small><b id="q0"></b></div>
     <div><small>הסתברות למדוד <bdi dir="ltr" class="m">|1⟩</bdi></small><b id="q1"></b></div>
@@ -199,19 +207,13 @@ footer a{color:var(--accent)}
 <li>מחברים את הרכיבים בחזרה. זה הפתרון.</li>
 </ol>
 <p>את כל המתכון אפשר לכתוב כאופרטור אחד:</p>
-<div class="formula">|ψ(t)⟩ = e<sup>−iHt/ħ</sup> |ψ(0)⟩</div>
+<div class="formula"><span>|ψ(t)⟩ = e<sup style="font-size:.95em;vertical-align:.7em"><span class="fr"><span>−iHt</span><span>ħ</span></span></sup> |ψ(0)⟩</span></div>
 <p><b>מאיפה האקספוננט?</b> בכל צעד זמן קטן $H$ נותן למצב "דחיפה" קטנה. כשחוזרים על הדחיפה הזו המון פעמים ברצף, מקבלים אקספוננט, בדיוק כמו בריבית דריבית, שבה הרבה תוספות קטנות מצטברות. ה-$i$ הופך את הצמיחה לסיבוב, ולכן האופרטור הזה <a class="x" href="postulates.html#p4">אוניטרי</a>: הוא משמר את ההסתברויות ואפשר להריץ אותו אחורה.</p>
 
 <h2>כשההמילטוניאן משתנה בזמן</h2>
 <p>למשל כשמפעילים שדה רדיו שמסתובב. המתכון לא עובד ישירות, כי מצבי האנרגיה עצמם משתנים. משתמשים בטריקים כמו <a class="x" href="rotating.html">המערכת המסתובבת</a>, שהופכת את הבעיה לבעיה עם המילטוניאן קבוע, או פותרים את המשוואה במחשב, צעד אחר צעד.</p>
 
-<h2>ומה עם חלקיק במרחב?</h2>
-<p>זו אותה משוואה בדיוק. ההבדל הוא שהמצב הוא כבר לא שתי אמפליטודות, אלא אמפליטודה לכל נקודה במרחב: פונקציית הגל. וההמילטוניאן כולל שני חלקים:</p>
-<ul>
-<li><b>אנרגיה קינטית:</b> ככל שפונקציית הגל "מתפתלת" יותר, כלומר אורך הגל קצר יותר, האנרגיה גבוהה יותר.</li>
-<li><b>אנרגיה פוטנציאלית:</b> כמה "יקר" לחלקיק להימצא בכל מקום.</li>
-</ul>
-<p>מצבי האנרגיה הם <b>גלים עומדים</b>, כמו התנודות של מיתר בגיטרה. בקופסה נכנסים רק אורכי גל מסוימים, ולכן האנרגיות בדידות. סופרפוזיציה של שני גלים עומדים מתנהגת כמו הקיוביט: שני מחוגים במהירויות שונות, וההסתברות "משתכשכת" הלוך וחזור בתוך הקופסה בקצב של הפרש האנרגיות.</p>
+<p class="next" style="margin-top:2rem;font-size:1.05rem"><b>המשך:</b> <a class="x" href="well.html">חלקיק במרחב: בור פוטנציאל ומנהור</a></p>
 
 <footer><a href="index.html">← חזרה לכל העמודים</a></footer>
 </main>
@@ -237,8 +239,8 @@ footer a{color:var(--accent)}
   function setc(K,re,im){var x=K.cx+K.r*re,y=K.cy-K.r*im,m=Math.hypot(re,im);
     K.ln.setAttribute('x2',x);K.ln.setAttribute('y2',y);K.hd.setAttribute('cx',x);K.hd.setAttribute('cy',y);K.hd.setAttribute('opacity',m<0.02?0:1);}
   // sphere
-  var SV=document.getElementById('sph'),C=[170,165],R=118,EX=[-0.43*R,0.26*R],EY=[R,0],EZ=[0,-R];
-  var VV=(function(){var v=[1,0.43,0.26],n=Math.hypot(v[0],v[1],v[2]);return v.map(function(x){return x/n;});})();
+  var SV=document.getElementById('sph'),C=[170,165],R=118,EX=[-0.342*R,0.2432*R],EY=[0.940*R,0.0885*R],EZ=[0,-0.9659*R];
+  var VV=(function(){var v=[0.9077,0.3304,0.2588],n=Math.hypot(v[0],v[1],v[2]);return v.map(function(x){return x/n;});})();
   function pr(v){return [C[0]+v[0]*EX[0]+v[1]*EY[0]+v[2]*EZ[0],C[1]+v[0]*EX[1]+v[1]*EY[1]+v[2]*EZ[1]];}
   function dotv(p){return p[0]*VV[0]+p[1]*VV[1]+p[2]*VV[2];}
   function split(pts,old,col,w){var fr='',bk='',pf=false,pb=false;
@@ -295,13 +297,22 @@ footer a{color:var(--accent)}
     var v=bloch(a,b),q=pr(v);arr.setAttribute('x2',q[0]);arr.setAttribute('y2',q[1]);dot.setAttribute('cx',q[0]);dot.setAttribute('cy',q[1]);PJ(v,q);
     var pts=[],N=160,t1=Math.min(t,2*Math.PI);for(var i=0;i<=N;i++){var ss=psi(t1*i/N);pts.push(bloch(ss[0],ss[1]));}split(pts,trail);
     var p1=b[0]*b[0]+b[1]*b[1];
+    document.getElementById('psil').textContent='|ψ(t)⟩ = '+cnum(a)+' |0⟩ + '+cnum(b)+' |1⟩';
     document.getElementById('q0').textContent=Math.round((1-p1)*100)+'%';document.getElementById('q1').textContent=Math.round(p1*100)+'%';
     var d='';for(i=0;i<=200;i++){var tt=TMAX*i/200;if(tt>t)break;var sb=psi(tt)[1],pp=sb[0]*sb[0]+sb[1]*sb[1];
       d+=(i?'L':'M')+(PX+PW*tt/TMAX).toFixed(1)+' '+(PY+PH*(1-pp)).toFixed(1);}curve.setAttribute('d',d);
   }
+  function mt(a,b,c,d){return '<span class="mat"><span class="g2"><span>'+a+'</span><span>'+b+'</span><span>'+c+'</span><span>'+d+'</span></span></span>';}
+  var HD={z:{f:'H = ħω (𝟙 + ½ Z)',m:mt('1.5','0','0','0.5'),w:'לאורך z'},
+          x:{f:'H = ħω (𝟙 + ½ X)',m:mt('1','0.5','0.5','1'),w:'לאורך x'},
+          d:{f:'H = ħω (𝟙 + ½ · <span class="fr"><span>X + Z</span><span>√2</span></span>)',m:mt('1.35','0.35','0.35','0.65'),w:'באלכסון'}};
+  function cnum(z){var r=Math.round(z[0]*100)/100,i=Math.round(z[1]*100)/100;if(Object.is(r,-0))r=0;if(Object.is(i,-0))i=0;
+    var rs=(r<0?'−':'')+Math.abs(r).toFixed(2),is=Math.abs(i).toFixed(2)+'i';return '('+rs+(i<0?' − ':' + ')+is+')';}
   function setup(){var n=NAX[hk],p=pr(n.map(function(x){return x*1.2;})),q=pr(n.map(function(x){return -x*1.2;}));
     hax.setAttribute('x1',q[0]);hax.setAttribute('y1',q[1]);hax.setAttribute('x2',p[0]);hax.setAttribute('y2',p[1]);
-    document.getElementById('sdesc').innerHTML=DESC[hk+sk];t=0;draw();}
+    document.getElementById('sdesc').innerHTML=DESC[hk+sk];
+    var h=HD[hk];document.getElementById('hdisp').innerHTML='<b>ההמילטוניאן של שדה '+h.w+':</b><div class="hl">'+h.f+'</div><div class="hl">= ħω '+h.m+'</div>החלק של <bdi>𝟙</bdi> רק מוסיף פאזה גלובלית: שני השעונים מסתובבים יחד. החלק השני הוא מה שמזיז את החץ על הספירה. ω הוא קצב הסיבוב, תדר לרמור.';
+    t=0;draw();}
   function frame(ts){if(last===null)last=ts;var dt=(ts-last)/1000;last=ts;
     if(run){t+=dt*1.1;if(t>TMAX)t=0;draw();}requestAnimationFrame(frame);}
   function pick(g,attr,cb){document.querySelectorAll('#'+g+' button').forEach(function(b){b.addEventListener('click',function(){

@@ -177,7 +177,7 @@ footer a{color:var(--accent)}
 <div class="formula">σ<sub>n</sub> = n · σ<br>= sin θ cos φ · X<br>+ sin θ sin φ · Y + cos θ · Z</div>
 <div class="formula">σ<sub>n</sub> = <span class="mat"><span class="g2"><span>cos θ</span><span>e<sup>−iφ</sup> sin θ</span><span>e<sup>iφ</sup> sin θ</span><span>−cos θ</span></span></span></div>
 <p><b>מה זה אומר:</b> $σ<sub>n</sub>$ היא <b>מדידת ספין לאורך הכיוון n</b>. $Z$ שואלת "למעלה או למטה לאורך z?", ו-$σ<sub>n</sub>$ שואלת את אותה שאלה לאורך כל כיוון שבוחרים, כמו מגנט שטרן-גרלך שמסובבים לזווית כלשהי.</p>
-<p><b>הערכים העצמיים תמיד $+1$ ו-$−1$</b>, לכל כיוון. רק הווקטורים העצמיים משתנים. זו בדיוק המסקנה ש<a class="x" href="pauli-bloch.html#diag">לכסון שומר את הערכים העצמיים</a>: זה אותו אופרטור, מכוון לציר אחר. הווקטורים העצמיים הם:</p>
+<p><b>הערכים העצמיים תמיד $+1$ ו-$−1$</b>, לכל כיוון. רק הווקטורים העצמיים משתנים. זו בדיוק המסקנה ש<a class="x" href="operators.html#diag">לכסון שומר את הערכים העצמיים</a>: זה אותו אופרטור, מכוון לציר אחר. הווקטורים העצמיים הם:</p>
 <div class="formula">|0<sub>n</sub>⟩ = cos(θ/2) |0⟩ + e<sup>iφ</sup> sin(θ/2) |1⟩</div>
 <div class="formula">|1<sub>n</sub>⟩ = sin(θ/2) |0⟩ − e<sup>iφ</sup> cos(θ/2) |1⟩</div>
 <p>$|0<sub>n</sub>⟩$ (ערך עצמי $+1$) הוא הנקודה על הכדור בכיוון n, ו-$|1<sub>n</sub>⟩$ (ערך עצמי $−1$) הוא הנקודה הנגדית. שים לב ש-$|0<sub>n</sub>⟩$ הוא בדיוק הנוסחה של מצב כללי מתחילת העמוד, בלי הפאזה הגלובלית. כלומר <b>כל מצב של קיוביט הוא "ספין למעלה" לאורך כיוון כלשהו</b>.</p>
@@ -285,7 +285,7 @@ footer a{color:var(--accent)}
   }
   var A=clock(90,112,72,'|0⟩','var(--c0)'), B=clock(270,112,72,'|1⟩','var(--c1)');
 
-  var sv=document.getElementById('sphere'), C=[175,165], R=118, EX=[-0.43*R,0.26*R], EY=[R,0], EZ=[0,-R];
+  var sv=document.getElementById('sphere'), C=[175,165], R=118, EX=[-0.342*R,0.2432*R], EY=[0.940*R,0.0885*R], EZ=[0,-0.9659*R];
   function pr(v){return [C[0]+v[0]*EX[0]+v[1]*EY[0]+v[2]*EZ[0], C[1]+v[0]*EX[1]+v[1]*EY[1]+v[2]*EZ[1]];}
   el('circle',{cx:C[0],cy:C[1],r:R,fill:'none',stroke:'var(--muted)','stroke-width':1.2},sv);
   var d='';for(var i=0;i<=96;i++){var a=i/96*2*Math.PI,q=pr([Math.cos(a),Math.sin(a),0]);d+=(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1);}
@@ -354,7 +354,7 @@ footer a{color:var(--accent)}
   var hArr=el('line',{x1:H.cx,y1:H.cy,stroke:'var(--pt)','stroke-width':3.5,'stroke-linecap':'round'},hp);
   var hDot=el('circle',{r:7,fill:'var(--pt)'},hp);
 
-  var C=[140,140], R=r, EX=[R,0], EY=[0.43*R,-0.26*R], EZ=[0,-R];
+  var C=[140,140], R=r, EX=[0.940*R,0.0885*R], EY=[0.342*R,-0.2432*R], EZ=[0,-0.9659*R];
   function pr(v){return [C[0]+v[0]*EX[0]+v[1]*EY[0]+v[2]*EZ[0], C[1]+v[0]*EX[1]+v[1]*EY[1]+v[2]*EZ[1]];}
   el('circle',{cx:C[0],cy:C[1],r:R,fill:'none',stroke:'var(--muted)','stroke-width':1.2},xz);
   var d='';for(var i=0;i<=96;i++){var a=i/96*2*Math.PI,q=pr([Math.cos(a),Math.sin(a),0]);d+=(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1);}
@@ -410,7 +410,7 @@ footer a{color:var(--accent)}
   function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
   function txt(p,x,y,s,col,size){var t=el('text',{x:x,y:y,fill:col,'font-family':F,'font-size':size||16,'text-anchor':'middle','dominant-baseline':'central'},p);t.textContent=s;return t;}
   function k(t){return '<bdi dir="ltr" class="m">'+t+'</bdi>';}
-  var sv=document.getElementById('nsph'),C=[170,170],R=120,EX=[-0.43*R,0.26*R],EY=[R,0],EZ=[0,-R];
+  var sv=document.getElementById('nsph'),C=[170,170],R=120,EX=[-0.342*R,0.2432*R],EY=[0.940*R,0.0885*R],EZ=[0,-0.9659*R];
   function pr(v){return [C[0]+v[0]*EX[0]+v[1]*EY[0]+v[2]*EZ[0],C[1]+v[0]*EX[1]+v[1]*EY[1]+v[2]*EZ[1]];}
   function path(pts){return pts.map(function(q,i){return (i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1);}).join('');}
   el('circle',{cx:C[0],cy:C[1],r:R,fill:'none',stroke:'var(--muted)','stroke-width':1.2},sv);

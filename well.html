@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>בור פוטנציאל ומנהור</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Secular+One&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFBFE; --ink:#1B1E4B; --muted:#5A5F86; --accent:#4F5BD5; --accent-soft:#ECEEFE;
+  --rule:#DADDF0; --card:#FFFFFF;
+  --c0:#C2543A; --c1:#0E7C6E; --th:#4F5BD5; --ph:#8A3FB8; --al:#A0620C; --pt:#3A3F8F;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#12142E; --ink:#E8E9F7; --muted:#A3A7CF; --accent:#8E97FF; --accent-soft:#1E2250;
+    --rule:#2A2E5A; --card:#181B3C;
+    --c0:#F08E74; --c1:#5FD0BE; --th:#8E97FF; --ph:#D19BF2; --al:#F2B05A; --pt:#C9CCFF; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#12142E; --ink:#E8E9F7; --muted:#A3A7CF; --accent:#8E97FF; --accent-soft:#1E2250;
+  --rule:#2A2E5A; --card:#181B3C;
+  --c0:#F08E74; --c1:#5FD0BE; --th:#8E97FF; --ph:#D19BF2; --al:#F2B05A; --pt:#C9CCFF; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Frank Ruhl Libre","David Libre",Georgia,serif;font-size:1.08rem;line-height:1.75}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.15rem 4rem}
+h3{font-family:"Secular One",sans-serif;font-weight:400;font-size:1.2rem;color:var(--accent);margin:1.8rem 0 .3rem}
+h1,h2{font-family:"Secular One","Frank Ruhl Libre",sans-serif;font-weight:400;line-height:1.25}
+h1{font-size:2rem;margin:.4rem 0 .3rem}
+h2{font-size:1.5rem;margin:2.6rem 0 .6rem;padding-bottom:.35rem;border-bottom:2px solid var(--accent)}
+p{margin:.55rem 0}
+.sub{color:var(--muted);margin:0 0 1.2rem}
+.m{font-family:"STIX Two Text","Cambria Math",serif;white-space:nowrap;unicode-bidi:isolate}
+.en{font-family:"STIX Two Text",Georgia,serif;font-size:.88em;color:var(--muted);unicode-bidi:isolate}
+.formula{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:clamp(1.15rem,4.6vw,1.6rem);
+  margin:1rem 0 .4rem;padding:.8rem .4rem;background:var(--card);border:1px solid var(--rule);border-radius:12px;overflow-x:auto;white-space:nowrap}
+.formula .a{color:var(--al)} .formula .p{color:var(--ph)} .formula .t{color:var(--th)}
+.formula sup{font-size:.62em}
+.key{display:grid;grid-template-columns:auto 1fr;gap:.25rem .8rem;margin:.6rem 0 1rem;font-size:1rem}
+.key .sym{direction:ltr;font-family:"STIX Two Text",serif;font-size:1.1rem;text-align:center}
+.stage{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:1rem .9rem 1.1rem;margin:1.2rem 0}
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;align-items:center;direction:ltr}
+.views svg{width:100%;height:auto;display:block}
+.cap{direction:rtl;text-align:center;color:var(--muted);font-size:.95rem;margin-top:-.2rem}
+.ctrl{display:grid;grid-template-columns:auto 1fr 3.4rem;gap:.55rem .8rem;align-items:center;margin:1rem 0 .4rem;font-size:1rem}
+.ctrl label{white-space:nowrap}
+.ctrl output{direction:ltr;font-family:"STIX Two Text",serif;text-align:left}
+.ctrl input[type=range]{width:100%}
+#lt{color:var(--th)} #lp{color:var(--ph)} #la{color:var(--al)}
+.live{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:clamp(1rem,4vw,1.25rem);margin:.6rem 0;overflow-x:auto;white-space:nowrap}
+.live .a{color:var(--al)} .live .p{color:var(--ph)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.6rem 0}
+.cards div{background:var(--accent-soft);border-radius:8px;padding:.4rem .8rem}
+.cards small{display:block;color:var(--muted);font-size:.9rem}
+.cards b{font-family:"STIX Two Text",serif;font-size:1.4rem;font-weight:500}
+.presets{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem;align-items:center}
+.presets span{color:var(--muted);font-size:.95rem}
+.presets button{font-family:"STIX Two Text",serif;font-size:1rem;padding:.25rem .7rem;border-radius:8px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;direction:ltr}
+.presets button[dir="rtl"]{direction:rtl;font-family:"Frank Ruhl Libre",serif}
+.presets button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bdesc{text-align:center;min-height:1.9em;margin:.5rem 0 .2rem;font-size:1.05rem}
+.note{background:var(--accent-soft);border-radius:8px;padding:.75rem .95rem;margin:1rem 0}
+.wrap{overflow-x:auto;margin:.8rem 0}
+table{border-collapse:collapse;width:100%;font-size:1rem}
+th{font-family:"Secular One",sans-serif;font-weight:400;color:var(--muted);text-align:right;padding:.45rem;border-bottom:2px solid var(--accent)}
+td{padding:.45rem;border-bottom:1px solid var(--rule)}
+ol{padding-inline-start:1.4rem} li{margin:.35rem 0}
+footer{margin-top:3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--rule);padding-top:1rem}
+a.x{color:var(--accent);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+a.x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mat{display:inline-flex;align-items:stretch;vertical-align:middle;direction:ltr}
+.mat::before,.mat::after{content:"";width:.32em;border:1.6px solid currentColor}
+.mat::before{border-right:0;border-radius:.7em 0 0 .7em}
+.mat::after{border-left:0;border-radius:0 .7em .7em 0}
+.g2{display:grid;grid-template-columns:repeat(2,auto);gap:.15em .9em;padding:.2em .45em;text-align:center;font-size:.85em}
+.cases{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:1rem}
+.cases td,.cases th{padding:.45rem;border-bottom:1px solid var(--rule);text-align:right;vertical-align:top}
+.cases th{font-family:"Secular One",sans-serif;font-weight:400;color:var(--muted);border-bottom:2px solid var(--accent)}
+.nread{display:grid;grid-template-columns:1fr;gap:.5rem;margin:.7rem 0}
+.nread>div{background:var(--accent-soft);border-radius:8px;padding:.45rem .7rem}
+.nread small{display:block;color:var(--muted);font-size:.9rem}
+.nv{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:1.05rem;margin-top:.2rem;white-space:nowrap;overflow-x:auto}
+.nv .mat .g2{font-size:.95em}
+.btns{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin:.8rem 0 .2rem}
+.btns button{font-family:"Frank Ruhl Libre",serif;font-size:1.02rem;padding:.3rem .85rem;border-radius:8px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.btns button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+.btns button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.7rem 0}
+.cards3 div{background:var(--accent-soft);border-radius:8px;padding:.4rem .6rem;text-align:center}
+.cards3 small{display:block;color:var(--muted);font-size:.85rem;line-height:1.3}
+.cards3 b{font-family:"STIX Two Text",serif;font-size:1.3rem;font-weight:500;direction:ltr;display:block}
+@media (max-width:420px){.cards3{grid-template-columns:1fr}}
+
+.cmp td:first-child{color:var(--muted);white-space:nowrap}
+.grp{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;justify-content:center;margin:.55rem 0}
+.grp>span{color:var(--muted);font-size:.95rem;margin-inline-end:.2rem}
+.grp button{font-family:"Frank Ruhl Libre",serif;font-size:1rem;padding:.25rem .75rem;border-radius:8px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.grp button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+.grp button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#plot{width:100%;height:auto;display:block;max-width:30rem;margin:.3rem auto 0}
+
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 .1em}
+.fr>span{font-size:.88em;padding:0 .12em}
+.fr>span:first-child{border-bottom:1px solid currentColor}
+sup .fr{font-size:.9em;vertical-align:.15em}
+.hbox{background:var(--accent-soft);border-radius:10px;padding:.5rem .8rem;margin:.4rem 0 .6rem;font-size:.98rem}
+.hbox .hl{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:1.15rem;margin:.2rem 0;white-space:nowrap;overflow-x:auto}
+.psil{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:clamp(.95rem,3.6vw,1.2rem);margin:.6rem 0;white-space:nowrap;overflow-x:auto}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main id="doc">
+<p style="margin:0 0 .4rem;font-size:.95rem"><a href="index.html" style="color:var(--accent)">← כל העמודים</a></p>
+
+<h1>חלקיק במרחב: בור פוטנציאל ומנהור</h1>
+<p class="sub">פונקציית גל, רמות אנרגיה בבור, מעבר מעל הבור ומנהור</p>
+<p>העמוד הזה ממשיך את <a class="x" href="schrodinger.html">משוואת שרדינגר</a>: אותה משוואה בדיוק, אבל לחלקיק שזז במרחב במקום לקיוביט.</p>
+
+<h2>חלקיק במרחב: פונקציית גל</h2>
+<p>לחלקיק שזז על קו, המצב הוא כבר לא שתי אמפליטודות, אלא אמפליטודה לכל נקודה: <b>פונקציית הגל</b> $ψ(x, t)$. ריבוע הגודל שלה, $|ψ(x, t)|²$, אומר כמה סביר למצוא את החלקיק ליד $x$. סך כל ההסתברות על כל הקו חייב להיות 1, וזה <b>תנאי הנרמול</b>.</p>
+<p>המשוואה היא אותה משוואה בדיוק, וההמילטוניאן כולל שני חלקים:</p>
+<div class="formula"><span>iħ <span class="fr"><span>∂ψ</span><span>∂t</span></span> = −<span class="fr"><span>ħ²</span><span>2m</span></span> <span class="fr"><span>∂²ψ</span><span>∂x²</span></span> + V(x)ψ</span></div>
+<div class="key">
+  <span class="sym"><span class="fr"><span>∂²ψ</span><span>∂x²</span></span></span><span><b>אנרגיה קינטית:</b> העקמומיות של פונקציית הגל. ככל שהיא "מתפתלת" יותר, כלומר אורך הגל קצר יותר, האנרגיה הקינטית גבוהה יותר.</span>
+  <span class="sym">V(x)</span><span><b>אנרגיה פוטנציאלית:</b> כמה "יקר" לחלקיק להימצא בכל מקום.</span>
+</div>
+
+<h3>זמן לחוד, מקום לחוד</h3>
+<p>כשהפוטנציאל לא משתנה בזמן, מצבי האנרגיה נראים כך:</p>
+<div class="formula"><span>ψ(x, t) = e<sup style="font-size:.95em;vertical-align:.7em"><span class="fr"><span>−iEt</span><span>ħ</span></span></sup> · φ(x)</span></div>
+<p>זה בדיוק <a class="x" href="schrodinger.html#clocks">"השעון שמתקתק"</a> מעמוד משוואת שרדינגר: הצורה $φ(x)$ לא משתנה, ורק פאזה גלובלית מסתובבת בקצב $<span class="fr"><span>E</span><span>ħ</span></span>$. כשמציבים את זה במשוואה, הזמן נעלם ונשארת משוואה על הצורה בלבד, <b>משוואת שרדינגר הבלתי תלויה בזמן</b>:</p>
+<div class="formula"><span>−<span class="fr"><span>ħ²</span><span>2m</span></span> φ″ + V(x) φ = E φ</span></div>
+
+<h3>איך לקרוא את המשוואה: עקמומיות</h3>
+<p>מסדרים אותה מחדש: העקמומיות $φ″$ פרופורציונית ל-$(V − E)·φ$. זה כל הסיפור:</p>
+<ul>
+<li><b>איפה ש-E גדולה מ-V</b> (אזור שהחלקיק "מותר" להיות בו גם קלאסית): העקמומיות הפוכה לסימן של $φ$, ולכן הגרף תמיד מתכופף בחזרה לכיוון הציר. התוצאה: <b>תנודה</b>, גל. ככל שההפרש $E − V$ גדול יותר, הוא מתכופף חזק יותר, ואורך הגל קצר יותר. חלקיק מהיר יותר, אורך גל קצר יותר.</li>
+<li><b>איפה ש-E קטנה מ-V</b> (אזור "אסור" קלאסית): העקמומיות באותו סימן כמו $φ$, ולכן הגרף מתכופף <b>הלאה</b> מהציר. התוצאה: גדילה או <b>דעיכה מעריכית</b>. פיזיקלית מותרת רק הדעיכה, כי פונקציית הגל חייבת להתאפס רחוק. ככל ש-$V − E$ גדול יותר, הדעיכה מהירה יותר.</li>
+<li><b>בגבול בין אזורים</b> פונקציית הגל והשיפוע שלה רציפים: אין קפיצות ואין "שבירות". התנאי הזה הוא שקובע איך האזורים מתחברים.</li>
+</ul>
+
+<h2>בור פוטנציאל סופי</h2>
+<p>בור ברוחב $a$: בתוכו האנרגיה הפוטנציאלית היא 0, ומחוצה לו היא $V<sub>0</sub>$. מה שקורה תלוי באנרגיה של החלקיק.</p>
+
+<h3>אנרגיה נמוכה מ-V<sub>0</sub>: חלקיק כלוא</h3>
+<ul>
+<li><b>בתוך הבור</b> פונקציית הגל מתנודדת.</li>
+<li><b>בקירות</b> היא דועכת, אבל לא מתאפסת מיד. יש הסתברות למצוא את החלקיק בתוך הקיר, אף שקלאסית אין לו מספיק אנרגיה להיות שם.</li>
+<li><b>רק אנרגיות מסוימות מותרות.</b> הגל שבפנים צריך להתחבר בצורה חלקה לזנב דועך בשני הצדדים. זה מצליח רק עבור אורכי גל מסוימים, כמו מיתר של גיטרה, רק עם קצוות "רכים". לכן יש מספר סופי של רמות אנרגיה, ותמיד לפחות אחת.</li>
+<li><b>בהשוואה לבור עם קירות אינסופיים,</b> הזנבות נותנים לגל קצת יותר מקום. אורך הגל ארוך מעט יותר, ולכן האנרגיות נמוכות מעט יותר.</li>
+</ul>
+
+<section class="stage" aria-label="מצבים כלואים בבור סופי">
+  <svg id="bw" viewBox="0 0 360 250" role="img" aria-label="הבור, רמות האנרגיה ופונקציית הגל" style="width:100%;max-width:560px;display:block;margin:0 auto;direction:ltr"></svg>
+  <div class="grp" id="blev"><span>רמה:</span></div>
+  <div class="grp" id="bmode">
+    <button type="button" data-m="psi" aria-pressed="true">פונקציית הגל</button>
+    <button type="button" data-m="prob" aria-pressed="false">הסתברות</button>
+  </div>
+  <div class="ctrl" style="grid-template-columns:auto 1fr 3.4rem">
+    <label for="bv">עומק הבור</label><input id="bv" dir="ltr" type="range" min="5" max="80" step="1" value="30"><output id="bvv"></output>
+    <label for="ba">רוחב הבור</label><input id="ba" dir="ltr" type="range" min="0.5" max="4" step="0.05" value="2"><output id="bav"></output>
+  </div>
+  <div class="ctrl" id="babove" style="grid-template-columns:auto 1fr 3.4rem;display:none">
+    <label for="bE">אנרגיה ביחס לעומק</label><input id="bE" dir="ltr" type="range" min="1.05" max="2.5" step="0.01" value="1.4"><output id="bEv"></output>
+  </div>
+  <div class="cards3">
+    <div><small>מספר הרמות הכלואות</small><b id="bn"></b></div>
+    <div><small>אנרגיה ביחס לעומק</small><b id="be"></b></div>
+    <div><small>הסתברות להימצא בקיר</small><b id="bp"></b></div>
+  </div>
+  <p class="bdesc" id="bdesc"></p>
+  <p class="cap">הקווים האופקיים הם רמות האנרגיה המותרות. הקטעים המקווקוים מימין הם הרמות של בור באותו רוחב עם קירות אינסופיים. החלק הכתום של פונקציית הגל נמצא בתוך הקיר.</p>
+</section>
+<p>נסה להקטין את עומק הבור: הרמות העליונות "נפלטות" אחת אחרי השנייה, והזנבות של הרמה האחרונה מתארכים. נסה להגדיל אותו: הרמות מתקרבות לאלה של בור אינסופי.</p>
+<p><b>ומה אם האנרגיה גדולה מ-$V<sub>0</sub>$?</b> לחץ על "מעל הבור". קלאסית, חלקיק כזה לא נלכד: הוא עובר מעל הבור, מאיץ בתוכו ומאט כשהוא יוצא. בקוונטים רואים את אותו דבר באורך הגל: קצר בתוך הבור, ארוך מחוצה לו. ההבדלים מהמצב הכלוא:</p>
+<ul>
+<li><b>כל אנרגיה מותרת,</b> ולא רק רמות בדידות. אין זנבות שצריכים לדעוך, ולכן אין תנאי שבורר אנרגיות.</li>
+<li><b>הגל לא דועך</b> מחוץ לבור, אלא ממשיך בלי סוף לשני הצדדים. החלקיק לא כלוא.</li>
+<li><b>מחוץ לבור הגל לרוב גבוה יותר.</b> גם קלאסית: חלקיק איטי מבלה יותר זמן בכל מקטע, ולכן הסיכוי למצוא אותו שם גבוה יותר.</li>
+<li><b>ההבדל הקוונטי באמת:</b> חלק מהגל מוחזר בקצוות של הבור, אף שקלאסית החלקיק היה עובר תמיד. את זה מראה ההדמיה הבאה.</li>
+</ul>
+
+<h3>אנרגיה גבוהה מ-V<sub>0</sub>: מעבר מעל הבור</h3>
+<p>גל שמגיע משמאל עובר מעל הבור. בתוך הבור החלקיק מהיר יותר, ולכן אורך הגל שם קצר יותר. בכל קצה של הבור <b>חלק מהגל מוחזר</b>, גם אם קלאסית החלקיק היה עובר תמיד. ההסתברות לעבור ($T$) וההסתברות לחזור ($R$) מסתכמות ל-1.</p>
+<p>כשמספר שלם של חצאי אורכי גל נכנס בדיוק ברוחב הבור, ההחזרות משני הקצוות מבטלות זו את זו, והמעבר מלא: $T = 1$. זו <b>תהודה</b>.</p>
+
+<h3>מנהור</h3>
+<p>אם הופכים את הבור ל<b>מחסום</b>, כלומר האנרגיה הפוטנציאלית גבוהה דווקא באמצע, וחלקיק עם אנרגיה נמוכה מ-$V<sub>0</sub>$ מגיע אליו, קלאסית הוא חוזר תמיד. בקוונטים פונקציית הגל דועכת בתוך המחסום אבל לא מתאפסת. אם המחסום דק, מה שנשאר ממנה בצד השני ממשיך כגל: החלקיק <b>עבר דרך</b> המחסום. ההסתברות לכך יורדת מעריכית עם רוחב המחסום.</p>
+<p>מנהור הוא מה שמאפשר מיקרוסקופ מנהור סורק, את דעיכת אלפא בגרעינים, את התכנות של זיכרון פלאש, ואת צומתי ג'וזפסון שעליהם בנויים קיוביטים מוליכי-על.</p>
+
+<section class="stage" aria-label="מעבר והחזרה של גל">
+  <div class="grp" id="smode"><span>סוג:</span>
+    <button type="button" data-k="well" aria-pressed="true">בור</button>
+    <button type="button" data-k="bar" aria-pressed="false">מחסום</button>
+  </div>
+  <svg id="sw" viewBox="0 0 360 170" role="img" aria-label="פונקציית הגל של חלקיק שמגיע משמאל" style="width:100%;max-width:560px;display:block;margin:0 auto;direction:ltr"></svg>
+  <p class="cap">הקו הכחול הוא הגל, והמקווקו הוא הגודל שלו. משמאל הגל המגיע והגל המוחזר מתאבכים, ומימין נשאר רק הגל שעבר.</p>
+  <svg id="st" viewBox="0 0 360 120" role="img" aria-label="הסתברות המעבר לפי האנרגיה" style="width:100%;max-width:560px;display:block;margin:.4rem auto 0;direction:ltr"></svg>
+  <p class="cap">הסתברות המעבר לפי האנרגיה. הנקודה היא האנרגיה שנבחרה.</p>
+  <div class="ctrl" style="grid-template-columns:auto 1fr 3.4rem">
+    <label for="se">אנרגיה ביחס ל-<bdi dir="ltr">V₀</bdi></label><input id="se" dir="ltr" type="range" min="1.01" max="5" step="0.01" value="1.5"><output id="sev"></output>
+    <label for="sa">רוחב</label><input id="sa" dir="ltr" type="range" min="0.3" max="3" step="0.05" value="1.3"><output id="sav"></output>
+  </div>
+  <div class="cards">
+    <div><small>הסתברות לעבור (<bdi dir="ltr">T</bdi>)</small><b id="sT"></b></div>
+    <div><small>הסתברות לחזור (<bdi dir="ltr">R</bdi>)</small><b id="sR"></b></div>
+  </div>
+  <p class="bdesc" id="sdesc2"></p>
+</section>
+
+<footer><a href="index.html">← חזרה לכל העמודים</a></footer>
+</main>
+<script>
+(function(){
+  var doc=document.getElementById('doc');
+  doc.innerHTML=doc.innerHTML.replace(/\$([^$]+)\$/g,'<bdi dir="ltr" class="m">$1</bdi>');
+})();
+</script>
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg',F='"STIX Two Text",Georgia,serif';
+  function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+  function tx(p,x,y,s,col,size,anc){var t=el('text',{x:x,y:y,fill:col,'font-family':F,'font-size':size||12,'text-anchor':anc||'middle','dominant-baseline':'central'},p);t.textContent=s;return t;}
+  var $=function(i){return document.getElementById(i);};
+  function pct(x){return (x<0.001&&x>0?'<0.1':(100*x).toFixed(x<0.1?1:0))+'%';}
+  // ---------- bound states ----------
+  var SV=$('bw'),W=360,H=250,PL=14,PR=346,PT=14,PB=225,lev=0,mode='psi';
+  function roots(V0,a){var z0=a/2*Math.sqrt(V0),out=[];
+    function f(z,odd){var r=Math.sqrt(Math.max(0,z0*z0-z*z));return odd?(-z/Math.tan(z)-r):(z*Math.tan(z)-r);}
+    for(var n=0;;n++){var odd=n%2===1,lo=n*Math.PI/2+1e-9,hi=Math.min((n+1)*Math.PI/2-1e-9,z0);
+      if(lo>=z0)break;var flo=f(lo,odd),fhi=f(hi,odd);if(flo*fhi>0)break;
+      for(var it=0;it<80;it++){var m=(lo+hi)/2,fm=f(m,odd);if(flo*fm<=0){hi=m;fhi=fm;}else{lo=m;flo=fm;}}
+      out.push({z:(lo+hi)/2,odd:odd});}
+    return out.map(function(o){var k=2*o.z/a,E=k*k;return {k:k,E:E,kap:Math.sqrt(Math.max(1e-9,V0-E)),odd:o.odd};});}
+  function phi(st,a,x){var h=a/2,ax=Math.abs(x);
+    if(ax<=h)return st.odd?Math.sin(st.k*x):Math.cos(st.k*x);
+    var edge=st.odd?Math.sin(st.k*h):Math.cos(st.k*h);return (st.odd&&x<0?-1:1)*edge*Math.exp(-st.kap*(ax-h));}
+  var above=false;
+  function drawB(){
+    var V0=+$('bv').value,a=+$('ba').value,S=roots(V0,a);if(lev>=S.length)lev=S.length-1;var Eab=+$('bE').value*V0;
+    while(SV.firstChild)SV.removeChild(SV.firstChild);
+    var half=a/2+Math.max(1.2,a*0.6),X=function(x){return PL+(x+half)/(2*half)*(PR-PL);},Emax=above?Math.max(V0*1.18,Eab*1.22):V0*1.18,Y=function(e){return PB-(e/Emax)*(PB-PT);};
+    // forbidden shading
+    if(!above){el('rect',{x:PL,y:Y(V0),width:X(-a/2)-PL,height:PB-Y(V0),fill:'var(--al)',opacity:.08},SV);
+    el('rect',{x:X(a/2),y:Y(V0),width:PR-X(a/2),height:PB-Y(V0),fill:'var(--al)',opacity:.08},SV);}
+    el('path',{d:'M'+PL+' '+Y(V0)+'H'+X(-a/2)+'V'+Y(0)+'H'+X(a/2)+'V'+Y(V0)+'H'+PR,fill:'none',stroke:'var(--ink)','stroke-width':2.2},SV);
+    tx(SV,PL+2,Y(V0)-9,'V₀','var(--muted)',12,'start');tx(SV,X(-a/2),PB+12,'−a/2','var(--muted)',11);tx(SV,X(a/2),PB+12,'a/2','var(--muted)',11);
+    // infinite-well levels
+    for(var n=1;;n++){var Ei=Math.pow(n*Math.PI/a,2);if(Ei>Emax)break;el('line',{x1:PR-26,x2:PR-4,y1:Y(Ei),y2:Y(Ei),stroke:'var(--muted)','stroke-dasharray':'3 3'},SV);}
+    S.forEach(function(st,i){el('line',{x1:X(-a/2-0.25),x2:X(a/2+0.25),y1:Y(st.E),y2:Y(st.E),stroke:(i===lev&&!above)?'var(--accent)':'var(--rule)','stroke-width':(i===lev&&!above)?1.6:1.2},SV);});
+    $('bn').textContent=S.length;
+    if(above){var k=Math.sqrt(Eab),q=Math.sqrt(Eab-V0),A=Math.cos(k*a/2),Bc=-(k/q)*Math.sin(k*a/2),N2=600,vals=[],mx=0;
+      for(var j=0;j<=N2;j++){var xx=-half+2*half*j/N2,ax=Math.abs(xx),vv=ax<=a/2?Math.cos(k*xx):A*Math.cos(q*(ax-a/2))+Bc*Math.sin(q*(ax-a/2));vals.push([xx,vv]);if(Math.abs(vv)>mx)mx=Math.abs(vv);}
+      el('line',{x1:PL,x2:PR,y1:Y(Eab),y2:Y(Eab),stroke:'var(--accent)','stroke-width':1.2,'stroke-dasharray':'5 4'},SV);
+      var ampA=0.16*V0/Emax*(PB-PT),pin='',pout='';
+      vals.forEach(function(p,j){var yv=mode==='psi'?p[1]/mx:Math.pow(p[1]/mx,2),pt=X(p[0]).toFixed(1)+' '+(Y(Eab)-ampA*yv).toFixed(1);pin+=(j?'L':'M')+pt;});
+      el('path',{d:pin,fill:'none',stroke:'var(--accent)','stroke-width':2.4},SV);
+      el('line',{x1:X(-a/2),x2:X(-a/2),y1:Y(V0),y2:Y(0),stroke:'var(--ink)','stroke-width':2.2},SV);
+      $('be').textContent=(Eab/V0).toFixed(2);$('bp').textContent='—';$('bEv').textContent=(Eab/V0).toFixed(2);
+      $('bdesc').textContent='מעל הבור החלקיק לא כלוא: כל אנרגיה מותרת, והגל ממשיך בלי סוף לשני הצדדים. בתוך הבור החלקיק מהיר יותר ולכן אורך הגל קצר יותר, ומחוץ לבור הוא איטי יותר ואורך הגל ארוך יותר.';
+      return;}
+    $('bdesc').textContent='';
+    if(!S.length)return;
+    var st=S[lev],amp=0.16*V0/Emax*(PB-PT);
+    var inP='',outL='',outR='',N=500,dx=2*half/N,tot=0,wall=0;
+    for(var i=0;i<=N;i++){var x=-half+2*half*i/N,v=phi(st,a,x),p=v*v;tot+=p;if(Math.abs(x)>a/2)wall+=p;}
+    for(i=0;i<=N;i++){x=-half+2*half*i/N;v=phi(st,a,x);var yv=mode==='psi'?v:v*v,pt=X(x).toFixed(1)+' '+(Y(st.E)-amp*yv).toFixed(1);
+      if(x< -a/2)outL+=(outL?'L':'M')+pt;else if(x>a/2)outR+=(outR?'L':'M')+pt;else inP+=(inP?'L':'M')+pt;}
+    var e1=(Y(st.E)-amp*(mode==='psi'?phi(st,a,-a/2):Math.pow(phi(st,a,-a/2),2))).toFixed(1),e2=(Y(st.E)-amp*(mode==='psi'?phi(st,a,a/2):Math.pow(phi(st,a,a/2),2))).toFixed(1);
+    el('path',{d:outL+'L'+X(-a/2).toFixed(1)+' '+e1,fill:'none',stroke:'var(--al)','stroke-width':2.4},SV);
+    el('path',{d:'M'+X(a/2).toFixed(1)+' '+e2+outR.replace(/^M/,'L'),fill:'none',stroke:'var(--al)','stroke-width':2.4},SV);
+    el('path',{d:inP,fill:'none',stroke:'var(--accent)','stroke-width':2.4},SV);
+    $('be').textContent=(st.E/V0).toFixed(2);$('bp').textContent=pct(wall/tot);
+  }
+  function levBtns(){var V0=+$('bv').value,a=+$('ba').value,S=roots(V0,a),g=$('blev');
+    g.querySelectorAll('button').forEach(function(b){b.remove();});if(lev>=S.length)lev=S.length-1;if(lev<0)lev=0;
+    S.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-pressed',(i===lev&&!above)?'true':'false');
+      b.addEventListener('click',function(){lev=i;above=false;levBtns();});g.appendChild(b);});
+    var ab=document.createElement('button');ab.type='button';ab.innerHTML='מעל הבור (<bdi dir="ltr">E &gt; V₀</bdi>)';ab.setAttribute('aria-pressed',above?'true':'false');
+    ab.addEventListener('click',function(){above=true;levBtns();});g.appendChild(ab);
+    $('babove').style.display=above?'grid':'none';
+    $('bvv').textContent=V0;$('bav').textContent=a.toFixed(2);drawB();}
+  ['bv','ba'].forEach(function(id){$(id).addEventListener('input',levBtns);});
+  $('bE').addEventListener('input',drawB);
+  $('bmode').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.m;
+    $('bmode').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});drawB();});});
+  levBtns();
+  // ---------- scattering ----------
+  function C(r,i){return [r,i||0];}function add(a,b){return [a[0]+b[0],a[1]+b[1]];}function sub(a,b){return [a[0]-b[0],a[1]-b[1]];}
+  function mul(a,b){return [a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];}function dv(a,b){var d=b[0]*b[0]+b[1]*b[1];return [(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d];}
+  function eiq(q,x){var e=Math.exp(-q[1]*x);return [e*Math.cos(q[0]*x),e*Math.sin(q[0]*x)];}
+  function sq(d){return d>=0?C(Math.sqrt(d),0):C(0,Math.sqrt(-d));}var I=C(0,1);
+  function solve(m11,m12,m21,m22,b1,b2){var det=sub(mul(m11,m22),mul(m12,m21));return [dv(sub(mul(b1,m22),mul(m12,b2)),det),dv(sub(mul(m11,b2),mul(b1,m21)),det)];}
+  var V0s=10,kind='well';
+  function scat(E,a){var VL=kind==='well'?V0s:0,VC=kind==='well'?0:V0s,qL=sq(E-VL),qC=sq(E-VC);
+    var ea=eiq(qC,a),ema=eiq([-qC[0],-qC[1]],a),eL=eiq(qL,a);
+    var B=solve(ea,ema,mul(mul(I,qC),ea),mul(mul(C(-1),mul(I,qC)),ema),eL,mul(mul(I,qL),eL));
+    var A=solve(C(1),C(1),mul(I,qL),mul(C(-1),mul(I,qL)),add(B[0],B[1]),mul(mul(I,qC),sub(B[0],B[1])));
+    var t=dv(C(1),A[0]),r=dv(A[1],A[0]);return {qL:qL,qC:qC,t:t,r:r,Br:dv(B[0],A[0]),Bl:dv(B[1],A[0]),T:t[0]*t[0]+t[1]*t[1],R:r[0]*r[0]+r[1]*r[1]};}
+  var SW=$('sw'),ST=$('st');
+  function drawS(){
+    var E=+$('se').value*V0s,a=+$('sa').value,s=scat(E,a);
+    while(SW.firstChild)SW.removeChild(SW.firstChild);while(ST.firstChild)ST.removeChild(ST.firstChild);
+    var x0=-3.5,x1=a+3.5,X=function(x){return 12+(x-x0)/(x1-x0)*336;};
+    // potential shape
+    var Vy=function(v){return 160-(v/V0s)*30;},VL=kind==='well'?V0s:0,VC=kind==='well'?0:V0s;
+    el('path',{d:'M12 '+Vy(VL)+'H'+X(0)+'V'+Vy(VC)+'H'+X(a)+'V'+Vy(VL)+'H348',fill:'none',stroke:'var(--muted)','stroke-width':1.5},SW);
+    el('rect',{x:X(0),y:6,width:X(a)-X(0),height:150,fill:kind==='well'?'var(--accent-soft)':'var(--al)',opacity:kind==='well'?.5:.1},SW);
+    var N=700,re='',up='',dn='',vals=[],mx=0;
+    for(var i=0;i<=N;i++){var x=x0+(x1-x0)*i/N,p;
+      if(x<0)p=add(eiq(s.qL,x),mul(s.r,eiq([-s.qL[0],-s.qL[1]],x)));else if(x<=a)p=add(mul(s.Br,eiq(s.qC,x)),mul(s.Bl,eiq([-s.qC[0],-s.qC[1]],x)));else p=mul(s.t,eiq(s.qL,x));
+      var m=Math.hypot(p[0],p[1]);vals.push([x,p[0],m]);if(m>mx)mx=m;}
+    var mid=78,sc=62/Math.max(mx,1e-6);
+    vals.forEach(function(v,i){var X1=X(v[0]).toFixed(1);re+=(i?'L':'M')+X1+' '+(mid-sc*v[1]).toFixed(1);up+=(i?'L':'M')+X1+' '+(mid-sc*v[2]).toFixed(1);dn+=(i?'L':'M')+X1+' '+(mid+sc*v[2]).toFixed(1);});
+    el('line',{x1:12,x2:348,y1:mid,y2:mid,stroke:'var(--rule)'},SW);
+    el('path',{d:up,fill:'none',stroke:'var(--muted)','stroke-dasharray':'4 3'},SW);el('path',{d:dn,fill:'none',stroke:'var(--muted)','stroke-dasharray':'4 3'},SW);
+    el('path',{d:re,fill:'none',stroke:'var(--accent)','stroke-width':1.6},SW);
+    tx(SW,X(0),166,'0','var(--muted)',10);tx(SW,X(a),166,'a','var(--muted)',10);
+    // T(E) plot
+    var lo=+$('se').min,hi=+$('se').max,PX=30,PW=318,PY=10,PH=82,TX=function(e){return PX+(e-lo)/(hi-lo)*PW;};
+    el('line',{x1:PX,x2:PX+PW,y1:PY+PH,y2:PY+PH,stroke:'var(--rule)','stroke-width':1.5},ST);el('line',{x1:PX,x2:PX+PW,y1:PY,y2:PY,stroke:'var(--rule)','stroke-dasharray':'3 3'},ST);
+    tx(ST,PX-10,PY,'1','var(--muted)',10);tx(ST,PX-10,PY+PH,'0','var(--muted)',10);tx(ST,PX-20,PY+PH/2,'T','var(--muted)',12);
+    var d='';for(i=0;i<=300;i++){var e=lo+(hi-lo)*i/300,T=scat(e*V0s,a).T;d+=(i?'L':'M')+TX(e).toFixed(1)+' '+(PY+PH*(1-T)).toFixed(1);}
+    el('path',{d:d,fill:'none',stroke:'var(--c1)','stroke-width':2},ST);
+    if(kind==='bar'&&lo<1){el('line',{x1:TX(1),x2:TX(1),y1:PY,y2:PY+PH,stroke:'var(--al)','stroke-dasharray':'3 3'},ST);tx(ST,TX(1),PY+PH+12,'V₀','var(--al)',11);}
+    [lo,hi].forEach(function(v){tx(ST,TX(v),PY+PH+12,v.toFixed(v<1?2:0)+'V₀','var(--muted)',10);});
+    el('circle',{cx:TX(+$('se').value),cy:PY+PH*(1-s.T),r:5,fill:'var(--pt)'},ST);
+    $('sev').textContent=(+$('se').value).toFixed(2);$('sav').textContent=a.toFixed(2);
+    $('sT').textContent=pct(s.T);$('sR').textContent=pct(s.R);
+    var desc;
+    if(kind==='well')desc=s.T>0.995?'תהודה: מספר שלם של חצאי אורכי גל נכנס בדיוק ברוחב הבור, וההחזרות משני הקצוות מבטלות זו את זו.':'חלק מהגל מוחזר בקצוות הבור, אף שקלאסית החלקיק היה עובר תמיד.';
+    else desc=E<V0s?'מנהור: בתוך המחסום הגל דועך, אבל לא מתאפס. מה שנשאר ממנו בצד השני ממשיך כגל. נסה להרחיב את המחסום ולראות איך המעבר צונח.':'מעל המחסום: קלאסית החלקיק עובר תמיד, אבל בקוונטים עדיין יש החזרה חלקית.';
+    $('sdesc2').textContent=desc;
+  }
+  $('smode').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){kind=b.dataset.k;
+    $('smode').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    var se=$('se');if(kind==='well'){se.min='1.01';se.max='5';se.value='1.5';}else{se.min='0.05';se.max='3';se.value='0.6';}drawS();});});
+  ['se','sa'].forEach(function(id){$(id).addEventListener('input',drawS);});
+  drawS();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>קידוד צפוף</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Secular+One&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFBFE; --ink:#1B1E4B; --muted:#5A5F86; --accent:#4F5BD5; --accent-soft:#ECEEFE;
+  --rule:#DADDF0; --card:#FFFFFF;
+  --c0:#C2543A; --c1:#0E7C6E; --th:#4F5BD5; --ph:#8A3FB8; --al:#A0620C; --pt:#3A3F8F;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#12142E; --ink:#E8E9F7; --muted:#A3A7CF; --accent:#8E97FF; --accent-soft:#1E2250;
+    --rule:#2A2E5A; --card:#181B3C;
+    --c0:#F08E74; --c1:#5FD0BE; --th:#8E97FF; --ph:#D19BF2; --al:#F2B05A; --pt:#C9CCFF; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#12142E; --ink:#E8E9F7; --muted:#A3A7CF; --accent:#8E97FF; --accent-soft:#1E2250;
+  --rule:#2A2E5A; --card:#181B3C;
+  --c0:#F08E74; --c1:#5FD0BE; --th:#8E97FF; --ph:#D19BF2; --al:#F2B05A; --pt:#C9CCFF; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Frank Ruhl Libre","David Libre",Georgia,serif;font-size:1.08rem;line-height:1.75}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.15rem 4rem}
+h3{font-family:"Secular One",sans-serif;font-weight:400;font-size:1.2rem;color:var(--accent);margin:1.8rem 0 .3rem}
+h1,h2{font-family:"Secular One","Frank Ruhl Libre",sans-serif;font-weight:400;line-height:1.25}
+h1{font-size:2rem;margin:.4rem 0 .3rem}
+h2{font-size:1.5rem;margin:2.6rem 0 .6rem;padding-bottom:.35rem;border-bottom:2px solid var(--accent)}
+p{margin:.55rem 0}
+.sub{color:var(--muted);margin:0 0 1.2rem}
+.m{font-family:"STIX Two Text","Cambria Math",serif;white-space:nowrap;unicode-bidi:isolate}
+.en{font-family:"STIX Two Text",Georgia,serif;font-size:.88em;color:var(--muted);unicode-bidi:isolate}
+.formula{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:clamp(1.15rem,4.6vw,1.6rem);
+  margin:1rem 0 .4rem;padding:.8rem .4rem;background:var(--card);border:1px solid var(--rule);border-radius:12px;overflow-x:auto;white-space:nowrap}
+.formula .a{color:var(--al)} .formula .p{color:var(--ph)} .formula .t{color:var(--th)}
+.formula sup{font-size:.62em}
+.key{display:grid;grid-template-columns:auto 1fr;gap:.25rem .8rem;margin:.6rem 0 1rem;font-size:1rem}
+.key .sym{direction:ltr;font-family:"STIX Two Text",serif;font-size:1.1rem;text-align:center}
+.stage{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:1rem .9rem 1.1rem;margin:1.2rem 0}
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;align-items:center;direction:ltr}
+.views svg{width:100%;height:auto;display:block}
+.cap{direction:rtl;text-align:center;color:var(--muted);font-size:.95rem;margin-top:-.2rem}
+.ctrl{display:grid;grid-template-columns:auto 1fr 3.4rem;gap:.55rem .8rem;align-items:center;margin:1rem 0 .4rem;font-size:1rem}
+.ctrl label{white-space:nowrap}
+.ctrl output{direction:ltr;font-family:"STIX Two Text",serif;text-align:left}
+.ctrl input[type=range]{width:100%}
+#lt{color:var(--th)} #lp{color:var(--ph)} #la{color:var(--al)}
+.live{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:clamp(1rem,4vw,1.25rem);margin:.6rem 0;overflow-x:auto;white-space:nowrap}
+.live .a{color:var(--al)} .live .p{color:var(--ph)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.6rem 0}
+.cards div{background:var(--accent-soft);border-radius:8px;padding:.4rem .8rem}
+.cards small{display:block;color:var(--muted);font-size:.9rem}
+.cards b{font-family:"STIX Two Text",serif;font-size:1.4rem;font-weight:500}
+.presets{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem;align-items:center}
+.presets span{color:var(--muted);font-size:.95rem}
+.presets button{font-family:"STIX Two Text",serif;font-size:1rem;padding:.25rem .7rem;border-radius:8px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;direction:ltr}
+.presets button[dir="rtl"]{direction:rtl;font-family:"Frank Ruhl Libre",serif}
+.presets button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bdesc{text-align:center;min-height:1.9em;margin:.5rem 0 .2rem;font-size:1.05rem}
+.note{background:var(--accent-soft);border-radius:8px;padding:.75rem .95rem;margin:1rem 0}
+.wrap{overflow-x:auto;margin:.8rem 0}
+table{border-collapse:collapse;width:100%;font-size:1rem}
+th{font-family:"Secular One",sans-serif;font-weight:400;color:var(--muted);text-align:right;padding:.45rem;border-bottom:2px solid var(--accent)}
+td{padding:.45rem;border-bottom:1px solid var(--rule)}
+ol{padding-inline-start:1.4rem} li{margin:.35rem 0}
+footer{margin-top:3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--rule);padding-top:1rem}
+a.x{color:var(--accent);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+a.x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mat{display:inline-flex;align-items:stretch;vertical-align:middle;direction:ltr}
+.mat::before,.mat::after{content:"";width:.32em;border:1.6px solid currentColor}
+.mat::before{border-right:0;border-radius:.7em 0 0 .7em}
+.mat::after{border-left:0;border-radius:0 .7em .7em 0}
+.g2{display:grid;grid-template-columns:repeat(2,auto);gap:.15em .9em;padding:.2em .45em;text-align:center;font-size:.85em}
+.cases{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:1rem}
+.cases td,.cases th{padding:.45rem;border-bottom:1px solid var(--rule);text-align:right;vertical-align:top}
+.cases th{font-family:"Secular One",sans-serif;font-weight:400;color:var(--muted);border-bottom:2px solid var(--accent)}
+.nread{display:grid;grid-template-columns:1fr;gap:.5rem;margin:.7rem 0}
+.nread>div{background:var(--accent-soft);border-radius:8px;padding:.45rem .7rem}
+.nread small{display:block;color:var(--muted);font-size:.9rem}
+.nv{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:1.05rem;margin-top:.2rem;white-space:nowrap;overflow-x:auto}
+.nv .mat .g2{font-size:.95em}
+.btns{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin:.8rem 0 .2rem}
+.btns button{font-family:"Frank Ruhl Libre",serif;font-size:1.02rem;padding:.3rem .85rem;border-radius:8px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.btns button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+.btns button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.7rem 0}
+.cards3 div{background:var(--accent-soft);border-radius:8px;padding:.4rem .6rem;text-align:center}
+.cards3 small{display:block;color:var(--muted);font-size:.85rem;line-height:1.3}
+.cards3 b{font-family:"STIX Two Text",serif;font-size:1.3rem;font-weight:500;direction:ltr;display:block}
+@media (max-width:420px){.cards3{grid-template-columns:1fr}}
+
+.cmp td:first-child{color:var(--muted);white-space:nowrap}
+.grp{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;justify-content:center;margin:.55rem 0}
+.grp>span{color:var(--muted);font-size:.95rem;margin-inline-end:.2rem}
+.grp button{font-family:"Frank Ruhl Libre",serif;font-size:1rem;padding:.25rem .75rem;border-radius:8px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.grp button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+.grp button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#plot{width:100%;height:auto;display:block;max-width:30rem;margin:.3rem auto 0}
+
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 .1em}
+.fr>span{font-size:.88em;padding:0 .12em}
+.fr>span:first-child{border-bottom:1px solid currentColor}
+sup .fr{font-size:.9em;vertical-align:.15em}
+.hbox{background:var(--accent-soft);border-radius:10px;padding:.5rem .8rem;margin:.4rem 0 .6rem;font-size:.98rem}
+.hbox .hl{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:1.15rem;margin:.2rem 0;white-space:nowrap;overflow-x:auto}
+.psil{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:clamp(.95rem,3.6vw,1.2rem);margin:.6rem 0;white-space:nowrap;overflow-x:auto}
+.circ svg{width:100%;max-width:620px;display:block;margin:0 auto;direction:ltr}
+.amp svg{width:100%;max-width:420px;display:block;margin:0 auto;direction:ltr}
+.stbig{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:1.3rem;margin:.4rem 0;min-height:2.4rem}
+.steps{display:flex;gap:.5rem;justify-content:center;align-items:center;margin:.5rem 0}
+.steps button{font-family:"Frank Ruhl Libre",serif;font-size:1rem;padding:.3rem .9rem;border-radius:8px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.steps button:disabled{opacity:.35;cursor:default}
+.ct td,.ct th{text-align:center}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main id="doc">
+<p style="margin:0 0 .4rem;font-size:.95rem"><a href="index.html" style="color:var(--accent)">← כל העמודים</a></p>
+
+<h1>קידוד צפוף (Superdense Coding)</h1>
+<p class="sub">איך שולחים שני ביטים קלאסיים בעזרת קיוביט אחד</p>
+
+<h2>הבעיה</h2>
+<p>אליס רוצה לשלוח לבוב הודעה של שני ביטים: 00, 01, 10 או 11. היא יכולה לשלוח לו רק <b>קיוביט אחד</b>. אבל כשבוב מודד קיוביט בודד הוא מקבל רק תוצאה אחת, 0 או 1, כלומר ביט אחד. אז איך מעבירים שניים?</p>
+<p><b>הטריק:</b> הקיוביט השני כבר אצל בוב. לפני שההודעה בכלל ידועה, אליס ובוב חולקים <b>זוג קיוביטים שזורים</b>: אחד אצלה ואחד אצלו. אליס עושה פעולה רק על הקיוביט שלה ושולחת אותו לבוב. עכשיו לבוב יש את שני הקיוביטים, ומשניהם יחד הוא קורא שני ביטים.</p>
+
+<h2>האינטואיציה: שתי שאלות על הקשר בין הקיוביטים</h2>
+<p>בזוג שזור, לאף קיוביט אין ערך מוגדר בפני עצמו. מה שמוגדר הוא <b>הקשר ביניהם</b>. אפשר לשאול עליו שתי שאלות של כן או לא:</p>
+<ol>
+<li><b>אם מודדים את שניהם לאורך z, האם התוצאות שוות?</b></li>
+<li><b>אם מודדים את שניהם לאורך x, האם התוצאות שוות?</b></li>
+</ol>
+<p>בדרך כלל אי אפשר לדעת גם תשובה על z וגם תשובה על x. אבל כאן השאלות הן על <b>הזוג</b>, לא על קיוביט בודד, ולכן לשתיהן יש תשובה מוגדרת בבת אחת. ארבעת הצירופים של התשובות הם ארבעת <b>מצבי בל</b>:</p>
+<div class="wrap"><table class="ct">
+<tr><th>מצב בל</th><th>z שווים?</th><th>x שווים?</th></tr>
+<tr><td><bdi dir="ltr">|Φ<sup>+</sup>⟩ = <span class="fr"><span>|00⟩ + |11⟩</span><span>√2</span></span></bdi></td><td>כן</td><td>כן</td></tr>
+<tr><td><bdi dir="ltr">|Ψ<sup>+</sup>⟩ = <span class="fr"><span>|01⟩ + |10⟩</span><span>√2</span></span></bdi></td><td>לא</td><td>כן</td></tr>
+<tr><td><bdi dir="ltr">|Φ<sup>−</sup>⟩ = <span class="fr"><span>|00⟩ − |11⟩</span><span>√2</span></span></bdi></td><td>כן</td><td>לא</td></tr>
+<tr><td><bdi dir="ltr">|Ψ<sup>−</sup>⟩ = <span class="fr"><span>|01⟩ − |10⟩</span><span>√2</span></span></bdi></td><td>לא</td><td>לא</td></tr>
+</table></div>
+<p><b>איך קוראים את הטבלה:</b></p>
+<ul>
+<li><b>עמודת z: מסתכלים על הספרות.</b> במצבי $Φ$ מופיעים רק $|00⟩$ ו-$|11⟩$, אז במדידה לאורך z שני הקיוביטים תמיד יוצאים זהים. במצבי $Ψ$ מופיעים רק $|01⟩$ ו-$|10⟩$, אז הם תמיד יוצאים שונים.</li>
+<li><b>עמודת x: מסתכלים על הסימן באמצע.</b> פלוס פירושו שבמדידה לאורך x התוצאות שוות, ומינוס פירושו שהן שונות. את זה לא רואים ישר מהכתיב. צריך לכתוב את המצב מחדש בבסיס x.</li>
+</ul>
+<p><b>דוגמה: $|Φ<sup>−</sup>⟩$.</b> מציבים את $|0⟩$ ו-$|1⟩$ בבסיס x:</p>
+<div class="formula">|0⟩ = <span class="fr"><span>|+⟩ + |−⟩</span><span>√2</span></span> &nbsp;&nbsp; |1⟩ = <span class="fr"><span>|+⟩ − |−⟩</span><span>√2</span></span></div>
+<p>פותחים את שני האיברים. ב-$|00⟩$ כל ארבעת הצירופים מופיעים עם פלוס. ב-$|11⟩$ הצירופים המעורבים $|+−⟩$ ו-$|−+⟩$ מקבלים מינוס:</p>
+<div class="formula">|00⟩ = ½ (|++⟩ + |+−⟩ + |−+⟩ + |−−⟩)</div>
+<div class="formula">|11⟩ = ½ (|++⟩ − |+−⟩ − |−+⟩ + |−−⟩)</div>
+<p>בהפרש ביניהם $|++⟩$ ו-$|−−⟩$ מתבטלים, ונשארים רק הצירופים המעורבים:</p>
+<div class="formula">|Φ<sup>−</sup>⟩ = <span class="fr"><span>|00⟩ − |11⟩</span><span>√2</span></span> = <span class="fr"><span>|+−⟩ + |−+⟩</span><span>√2</span></span></div>
+<p>במדידה לאורך x אצל אחד יוצא פלוס ואצל השני מינוס: x שונים. ב-$|Φ<sup>+</sup>⟩$ קורה ההפך. בסכום מתבטלים דווקא הצירופים המעורבים, ונשאר $|++⟩ + |−−⟩$: x שווים.</p>
+<p><b>שתי שאלות של כן או לא הן שני ביטים.</b> ואליס יכולה להפוך כל תשובה בנפרד, בפעולה על הקיוביט שלה בלבד:</p>
+<ul>
+<li><b>X על הקיוביט שלה</b> הופך את הביט שלה לאורך z. לכן "z שווים" הופך ל"z שונים". הקשר לאורך x לא משתנה.</li>
+<li><b>Z על הקיוביט שלה</b> הופך אותה לאורך x. לכן "x שווים" הופך ל"x שונים". הקשר לאורך z לא משתנה.</li>
+</ul>
+<p>כך היא כותבת את שני הביטים לתוך <b>הקשר</b> בין הקיוביטים, אף שנגעה רק באחד מהם. בוב, שמחזיק בסוף את שניהם, שואל את שתי השאלות ומקבל את שתי התשובות.</p>
+
+<h2>הפרוטוקול, צעד אחר צעד</h2>
+<section class="stage" aria-label="קידוד צפוף צעד אחר צעד">
+  <div class="grp" id="dm"><span>ההודעה של אליס:</span>
+    <button type="button" data-m="00" aria-pressed="false"><bdi dir="ltr">00</bdi></button>
+    <button type="button" data-m="01" aria-pressed="false"><bdi dir="ltr">01</bdi></button>
+    <button type="button" data-m="10" aria-pressed="false"><bdi dir="ltr">10</bdi></button>
+    <button type="button" data-m="11" aria-pressed="true"><bdi dir="ltr">11</bdi></button>
+  </div>
+  <div class="circ"><svg id="dc" viewBox="0 0 620 175" role="img" aria-label="המעגל של הפרוטוקול"></svg></div>
+  <div class="steps"><button type="button" id="dprev">הקודם</button><button type="button" id="dnext">הבא</button></div>
+  <p class="bdesc" id="dstep" style="min-height:3.2rem"></p>
+  <div class="stbig" id="dstate"></div>
+  <div class="amp"><svg id="da" viewBox="0 0 400 150" role="img" aria-label="האמפליטודות של ארבעת מצבי הבסיס"></svg></div>
+  <p class="cap">כל עמודה היא האמפליטודה של אחד מארבעת מצבי הבסיס. הספרה הראשונה היא הקיוביט של אליס, והשנייה של בוב. אמפליטודה שלילית מצוירת כלפי מטה.</p>
+</section>
+
+<h2>הקידוד והפענוח</h2>
+<div class="wrap"><table class="ct">
+<tr><th>ההודעה</th><th>אליס מפעילה</th><th>המצב שנשלח לבוב</th><th>בוב מודד</th></tr>
+<tr><td><bdi dir="ltr">00</bdi></td><td>כלום</td><td><bdi dir="ltr">|Φ<sup>+</sup>⟩</bdi></td><td><bdi dir="ltr">00</bdi></td></tr>
+<tr><td><bdi dir="ltr">01</bdi></td><td>X</td><td><bdi dir="ltr">|Ψ<sup>+</sup>⟩</bdi></td><td><bdi dir="ltr">01</bdi></td></tr>
+<tr><td><bdi dir="ltr">10</bdi></td><td>Z</td><td><bdi dir="ltr">|Φ<sup>−</sup>⟩</bdi></td><td><bdi dir="ltr">10</bdi></td></tr>
+<tr><td><bdi dir="ltr">11</bdi></td><td>X ואחריו Z</td><td><bdi dir="ltr">|Ψ<sup>−</sup>⟩</bdi></td><td><bdi dir="ltr">11</bdi></td></tr>
+</table></div>
+<p>הביט הראשון קובע אם אליס מפעילה Z, והשני אם היא מפעילה X. הפענוח של בוב, CNOT ואחריו H, הוא בדיוק ההפך של יצירת הזוג השזור. הוא מחזיר כל מצב בל לאחד מארבעת מצבי הבסיס, ולכן מדידה רגילה של שני הקיוביטים נותנת את ההודעה בוודאות.</p>
+
+<h2>למה זה לא סותר שום דבר</h2>
+<ul>
+<li><b>בסך הכול עברו שני קיוביטים.</b> אחד נשלח לבוב מראש, כחלק מהזוג השזור, עוד לפני שההודעה הייתה ידועה. ברגע השליחה עובר רק קיוביט אחד. קיוביט בודד, לבד, לא יכול לשאת יותר מביט קלאסי אחד.</li>
+<li><b>השזירה היא המשאב.</b> זוג שזור שחולקים מראש הוא כמו "חצי ערוץ" ששמור במחסן. כל זוג כזה מאפשר לשלוח אחר כך שני ביטים בשליחה של קיוביט אחד.</li>
+<li><b>מי שיירט את הקיוביט של אליס לא ילמד כלום.</b> לבד, הקיוביט שלה נמצא תמיד <a class="x" href="density.html">במרכז כדור בלוך</a>, מצב מעורב לגמרי, בכל ארבע ההודעות. ההודעה כתובה רק בקשר בין שני הקיוביטים.</li>
+<li><b>הכיוון ההפוך הוא טלפורטציה:</b> שם משתמשים בזוג שזור ובשני ביטים קלאסיים כדי להעביר קיוביט אחד.</li>
+</ul>
+
+<footer><a href="index.html">← חזרה לכל העמודים</a></footer>
+</main>
+<script>
+(function(){
+  var doc=document.getElementById('doc');
+  doc.innerHTML=doc.innerHTML.replace(/\$([^$]+)\$/g,'<bdi dir="ltr" class="m">$1</bdi>');
+})();
+
+(function(){
+  var NS='http://www.w3.org/2000/svg',F='"STIX Two Text",Georgia,serif',r2=Math.SQRT1_2;
+  function mk(id){var sv=document.getElementById(id);return {sv:sv,el:function(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);sv.appendChild(e);return e;},
+    tx:function(x,y,s,col,size){var e=document.createElementNS(NS,'text');var a={x:x,y:y,fill:col,'font-family':F,'font-size':size||14,'text-anchor':'middle','dominant-baseline':'central'};for(var k in a)e.setAttribute(k,a[k]);e.textContent=s;sv.appendChild(e);return e;},
+    clear:function(){while(sv.firstChild)sv.removeChild(sv.firstChild);}};}
+  var C=mk('dc'),A=mk('da');
+  // amplitudes v[0..3] index = 2*alice + bob
+  function H0(v){return [r2*(v[0]+v[2]),r2*(v[1]+v[3]),r2*(v[0]-v[2]),r2*(v[1]-v[3])];}
+  function CN(v){return [v[0],v[1],v[3],v[2]];}
+  function X0(v){return [v[2],v[3],v[0],v[1]];}
+  function Z0(v){return [v[0],v[1],-v[2],-v[3]];}
+  var msg='11',step=0;
+  var STEPS=[
+    {x:40,t:'מתחילים עם שני קיוביטים ב-|0⟩. הקיוביט העליון יהיה של אליס, והתחתון של בוב.',f:null},
+    {x:100,t:'H על הקיוביט העליון: סופרפוזיציה.',f:H0},
+    {x:165,t:'CNOT: נוצר זוג שזור. כאן מחלקים: הקיוביט העליון אצל אליס, והתחתון נשלח לבוב. כל זה קורה מראש, עוד לפני שיש הודעה.',f:CN},
+    {x:240,t:'',f:'X',lab:'X'},
+    {x:300,t:'',f:'Z',lab:'Z'},
+    {x:365,t:'אליס שולחת את הקיוביט שלה לבוב. המצב לא משתנה, אבל עכשיו שני הקיוביטים אצל בוב.',f:null},
+    {x:430,t:'בוב מפעיל CNOT.',f:CN},
+    {x:495,t:'בוב מפעיל H על הקיוביט שהגיע מאליס. עכשיו המצב הוא אחד מארבעת מצבי הבסיס.',f:H0},
+    {x:565,t:'בוב מודד את שני הקיוביטים, ומקבל את ההודעה בוודאות.',f:null}];
+  function stepText(i){var b1=msg[0]==='1',b2=msg[1]==='1';
+    if(i===3)return b2?'הביט השני של ההודעה הוא 1, ולכן אליס מפעילה X על הקיוביט שלה. התשובה לשאלה "z שווים?" מתהפכת.':'הביט השני של ההודעה הוא 0, ולכן אליס לא מפעילה X.';
+    if(i===4)return b1?'הביט הראשון של ההודעה הוא 1, ולכן אליס מפעילה Z על הקיוביט שלה. התשובה לשאלה "x שווים?" מתהפכת.':'הביט הראשון של ההודעה הוא 0, ולכן אליס לא מפעילה Z.';
+    return STEPS[i].t;}
+  function stateAt(i){var v=[1,0,0,0];for(var k=1;k<=i;k++){var f=STEPS[k].f;
+    if(f==='X'){if(msg[1]==='1')v=X0(v);}else if(f==='Z'){if(msg[0]==='1')v=Z0(v);}else if(f)v=f(v);}return v;}
+  function fmt(v){var labs=['|00⟩','|01⟩','|10⟩','|11⟩'],nz=[],m=0;v.forEach(function(c,i){if(Math.abs(c)>1e-9){nz.push(i);m=Math.abs(c);}});
+    var s='';nz.forEach(function(i,k){var neg=v[i]<0;s+=(k?(neg?' − ':' + '):(neg?'−':''))+labs[i];});
+    if(Math.abs(m-1)<1e-9)return s;var den=Math.abs(m-r2)<1e-9?'√2':'2';
+    return '<span class="fr"><span>'+s+'</span><span>'+den+'</span></span>';}
+  var BELL={'0,1,0,0':0};
+  function bellName(v){var a=v.map(function(c){return Math.round(c/r2);}).join(',');
+    return {'1,0,0,1':'|Φ⁺⟩','0,1,1,0':'|Ψ⁺⟩','1,0,0,-1':'|Φ⁻⟩','0,1,-1,0':'|Ψ⁻⟩','-1,0,0,1':'−|Φ⁻⟩','0,-1,1,0':'−|Ψ⁻⟩'}[a]||'';}
+  function drawCirc(){C.clear();var y1=50,y2=120;
+    C.tx(12,y1,'A','var(--c0)',19);C.tx(12,y2,'B','var(--c1)',19);
+    C.el('line',{x1:24,y1:y1,x2:600,y2:y1,stroke:'var(--ink)','stroke-width':1.4});C.el('line',{x1:24,y1:y2,x2:600,y2:y2,stroke:'var(--ink)','stroke-width':1.4});
+    C.el('rect',{x:STEPS[step].x-28,y:14,width:56,height:142,rx:8,fill:'var(--al)',opacity:.14});
+    function box(x,y,l,on){C.el('rect',{x:x-20,y:y-20,width:40,height:40,rx:4,fill:'var(--paper)',stroke:on?'var(--ink)':'var(--rule)','stroke-width':1.6,'stroke-dasharray':on?'':'4 3'});C.tx(x,y,l,on?'var(--ink)':'var(--muted)',21);}
+    function cnot(x){C.el('line',{x1:x,y1:y1,x2:x,y2:y2+12,stroke:'var(--ink)','stroke-width':1.4});C.el('circle',{cx:x,cy:y1,r:5,fill:'var(--ink)'});C.el('circle',{cx:x,cy:y2,r:12,fill:'var(--paper)',stroke:'var(--ink)','stroke-width':1.4});
+      C.el('line',{x1:x-12,y1:y2,x2:x+12,y2:y2,stroke:'var(--ink)','stroke-width':1.4});C.el('line',{x1:x,y1:y2-12,x2:x,y2:y2+12,stroke:'var(--ink)','stroke-width':1.4});}
+    C.tx(42,y1-26,'|0⟩','var(--muted)',16);C.tx(42,y2+26,'|0⟩','var(--muted)',16);
+    box(100,y1,'H',true);cnot(165);box(240,y1,'X',msg[1]==='1');box(300,y1,'Z',msg[0]==='1');
+    C.el('line',{x1:203,y1:8,x2:203,y2:162,stroke:'var(--muted)','stroke-dasharray':'2 4'});C.el('line',{x1:335,y1:8,x2:335,y2:162,stroke:'var(--muted)','stroke-dasharray':'2 4'});C.el('line',{x1:395,y1:8,x2:395,y2:162,stroke:'var(--muted)','stroke-dasharray':'2 4'});
+    C.tx(135,163,'הכנה מראש','var(--muted)',15);C.tx(270,163,'אליס','var(--muted)',15);C.tx(365,163,'שליחה','var(--muted)',15);C.tx(495,163,'בוב','var(--muted)',15);
+    C.tx(365,y1,'→','var(--muted)',20);
+    cnot(430);box(495,y1,'H',true);
+    [y1,y2].forEach(function(y){C.el('rect',{x:550,y:y-15,width:30,height:30,rx:4,fill:'var(--paper)',stroke:'var(--ink)','stroke-width':1.4});C.el('path',{d:'M555 '+(y+7)+'Q565 '+(y-10)+' 575 '+(y+7),fill:'none',stroke:'var(--ink)'});C.el('line',{x1:565,y1:y+7,x2:573,y2:y-9,stroke:'var(--ink)'});});
+    if(step===8){C.tx(600,y1-22,msg[0],'var(--c0)',18);C.tx(600,y2+22,msg[1],'var(--c1)',18);}
+  }
+  function drawAmp(v){A.clear();var base=75,labs=['|00⟩','|01⟩','|10⟩','|11⟩'];
+    A.el('line',{x1:20,y1:base,x2:380,y2:base,stroke:'var(--rule)','stroke-width':1.5});
+    v.forEach(function(c,i){var x=65+i*90,h=60*c;A.el('rect',{x:x-20,y:h>=0?base-h:base,width:40,height:Math.max(1,Math.abs(h)),rx:3,fill:h>=0?'var(--accent)':'var(--al)'});
+      A.tx(x,140,labs[i],'var(--muted)',14);if(Math.abs(c)>1e-9)A.tx(x,h>=0?base-h-12:base-h+12,(c<0?'−':'')+(Math.abs(Math.abs(c)-r2)<1e-9?'0.71':Math.abs(c).toFixed(2)),'var(--muted)',11);});}
+  function render(){var v=stateAt(step);drawCirc();drawAmp(v);
+    var bn=bellName(v);document.getElementById('dstate').innerHTML='<bdi dir="ltr">'+fmt(v)+(bn?' = '+bn:'')+'</bdi>';
+    document.getElementById('dstep').innerHTML=stepText(step).replace(/\|[^|⟩\s]*⟩/g,function(m){return '<bdi dir=\"ltr\">'+m+'</bdi>';});
+    document.getElementById('dprev').disabled=step===0;document.getElementById('dnext').disabled=step===STEPS.length-1;}
+  document.getElementById('dprev').addEventListener('click',function(){if(step>0){step--;render();}});
+  document.getElementById('dnext').addEventListener('click',function(){if(step<STEPS.length-1){step++;render();}});
+  document.querySelectorAll('#dm button').forEach(function(b){b.addEventListener('click',function(){msg=b.dataset.m;
+    document.querySelectorAll('#dm button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});render();});});
+  render();
+})();
+
+</script>
+</body>
+</html>

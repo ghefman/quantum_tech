@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>אלגוריתם דויטש-ג'וזה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Secular+One&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFBFE; --ink:#1B1E4B; --muted:#5A5F86; --accent:#4F5BD5; --accent-soft:#ECEEFE;
+  --rule:#DADDF0; --card:#FFFFFF;
+  --c0:#C2543A; --c1:#0E7C6E; --th:#4F5BD5; --ph:#8A3FB8; --al:#A0620C; --pt:#3A3F8F;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#12142E; --ink:#E8E9F7; --muted:#A3A7CF; --accent:#8E97FF; --accent-soft:#1E2250;
+    --rule:#2A2E5A; --card:#181B3C;
+    --c0:#F08E74; --c1:#5FD0BE; --th:#8E97FF; --ph:#D19BF2; --al:#F2B05A; --pt:#C9CCFF; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#12142E; --ink:#E8E9F7; --muted:#A3A7CF; --accent:#8E97FF; --accent-soft:#1E2250;
+  --rule:#2A2E5A; --card:#181B3C;
+  --c0:#F08E74; --c1:#5FD0BE; --th:#8E97FF; --ph:#D19BF2; --al:#F2B05A; --pt:#C9CCFF; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Frank Ruhl Libre","David Libre",Georgia,serif;font-size:1.08rem;line-height:1.75}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.15rem 4rem}
+h3{font-family:"Secular One",sans-serif;font-weight:400;font-size:1.2rem;color:var(--accent);margin:1.8rem 0 .3rem}
+h1,h2{font-family:"Secular One","Frank Ruhl Libre",sans-serif;font-weight:400;line-height:1.25}
+h1{font-size:2rem;margin:.4rem 0 .3rem}
+h2{font-size:1.5rem;margin:2.6rem 0 .6rem;padding-bottom:.35rem;border-bottom:2px solid var(--accent)}
+p{margin:.55rem 0}
+.sub{color:var(--muted);margin:0 0 1.2rem}
+.m{font-family:"STIX Two Text","Cambria Math",serif;white-space:nowrap;unicode-bidi:isolate}
+.en{font-family:"STIX Two Text",Georgia,serif;font-size:.88em;color:var(--muted);unicode-bidi:isolate}
+.formula{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:clamp(1.15rem,4.6vw,1.6rem);
+  margin:1rem 0 .4rem;padding:.8rem .4rem;background:var(--card);border:1px solid var(--rule);border-radius:12px;overflow-x:auto;white-space:nowrap}
+.formula .a{color:var(--al)} .formula .p{color:var(--ph)} .formula .t{color:var(--th)}
+.formula sup{font-size:.62em}
+.key{display:grid;grid-template-columns:auto 1fr;gap:.25rem .8rem;margin:.6rem 0 1rem;font-size:1rem}
+.key .sym{direction:ltr;font-family:"STIX Two Text",serif;font-size:1.1rem;text-align:center}
+.stage{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:1rem .9rem 1.1rem;margin:1.2rem 0}
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;align-items:center;direction:ltr}
+.views svg{width:100%;height:auto;display:block}
+.cap{direction:rtl;text-align:center;color:var(--muted);font-size:.95rem;margin-top:-.2rem}
+.ctrl{display:grid;grid-template-columns:auto 1fr 3.4rem;gap:.55rem .8rem;align-items:center;margin:1rem 0 .4rem;font-size:1rem}
+.ctrl label{white-space:nowrap}
+.ctrl output{direction:ltr;font-family:"STIX Two Text",serif;text-align:left}
+.ctrl input[type=range]{width:100%}
+#lt{color:var(--th)} #lp{color:var(--ph)} #la{color:var(--al)}
+.live{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:clamp(1rem,4vw,1.25rem);margin:.6rem 0;overflow-x:auto;white-space:nowrap}
+.live .a{color:var(--al)} .live .p{color:var(--ph)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.6rem 0}
+.cards div{background:var(--accent-soft);border-radius:8px;padding:.4rem .8rem}
+.cards small{display:block;color:var(--muted);font-size:.9rem}
+.cards b{font-family:"STIX Two Text",serif;font-size:1.4rem;font-weight:500}
+.presets{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem;align-items:center}
+.presets span{color:var(--muted);font-size:.95rem}
+.presets button{font-family:"STIX Two Text",serif;font-size:1rem;padding:.25rem .7rem;border-radius:8px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;direction:ltr}
+.presets button[dir="rtl"]{direction:rtl;font-family:"Frank Ruhl Libre",serif}
+.presets button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bdesc{text-align:center;min-height:1.9em;margin:.5rem 0 .2rem;font-size:1.05rem}
+.note{background:var(--accent-soft);border-radius:8px;padding:.75rem .95rem;margin:1rem 0}
+.wrap{overflow-x:auto;margin:.8rem 0}
+table{border-collapse:collapse;width:100%;font-size:1rem}
+th{font-family:"Secular One",sans-serif;font-weight:400;color:var(--muted);text-align:right;padding:.45rem;border-bottom:2px solid var(--accent)}
+td{padding:.45rem;border-bottom:1px solid var(--rule)}
+ol{padding-inline-start:1.4rem} li{margin:.35rem 0}
+footer{margin-top:3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--rule);padding-top:1rem}
+a.x{color:var(--accent);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+a.x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mat{display:inline-flex;align-items:stretch;vertical-align:middle;direction:ltr}
+.mat::before,.mat::after{content:"";width:.32em;border:1.6px solid currentColor}
+.mat::before{border-right:0;border-radius:.7em 0 0 .7em}
+.mat::after{border-left:0;border-radius:0 .7em .7em 0}
+.g2{display:grid;grid-template-columns:repeat(2,auto);gap:.15em .9em;padding:.2em .45em;text-align:center;font-size:.85em}
+.cases{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:1rem}
+.cases td,.cases th{padding:.45rem;border-bottom:1px solid var(--rule);text-align:right;vertical-align:top}
+.cases th{font-family:"Secular One",sans-serif;font-weight:400;color:var(--muted);border-bottom:2px solid var(--accent)}
+.nread{display:grid;grid-template-columns:1fr;gap:.5rem;margin:.7rem 0}
+.nread>div{background:var(--accent-soft);border-radius:8px;padding:.45rem .7rem}
+.nread small{display:block;color:var(--muted);font-size:.9rem}
+.nv{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:1.05rem;margin-top:.2rem;white-space:nowrap;overflow-x:auto}
+.nv .mat .g2{font-size:.95em}
+.btns{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin:.8rem 0 .2rem}
+.btns button{font-family:"Frank Ruhl Libre",serif;font-size:1.02rem;padding:.3rem .85rem;border-radius:8px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.btns button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+.btns button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.7rem 0}
+.cards3 div{background:var(--accent-soft);border-radius:8px;padding:.4rem .6rem;text-align:center}
+.cards3 small{display:block;color:var(--muted);font-size:.85rem;line-height:1.3}
+.cards3 b{font-family:"STIX Two Text",serif;font-size:1.3rem;font-weight:500;direction:ltr;display:block}
+@media (max-width:420px){.cards3{grid-template-columns:1fr}}
+
+.cmp td:first-child{color:var(--muted);white-space:nowrap}
+.grp{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;justify-content:center;margin:.55rem 0}
+.grp>span{color:var(--muted);font-size:.95rem;margin-inline-end:.2rem}
+.grp button{font-family:"Frank Ruhl Libre",serif;font-size:1rem;padding:.25rem .75rem;border-radius:8px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.grp button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+.grp button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#plot{width:100%;height:auto;display:block;max-width:30rem;margin:.3rem auto 0}
+
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 .1em}
+.fr>span{font-size:.88em;padding:0 .12em}
+.fr>span:first-child{border-bottom:1px solid currentColor}
+sup .fr{font-size:.9em;vertical-align:.15em}
+.hbox{background:var(--accent-soft);border-radius:10px;padding:.5rem .8rem;margin:.4rem 0 .6rem;font-size:.98rem}
+.hbox .hl{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:1.15rem;margin:.2rem 0;white-space:nowrap;overflow-x:auto}
+.psil{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:clamp(.95rem,3.6vw,1.2rem);margin:.6rem 0;white-space:nowrap;overflow-x:auto}
+.circ svg{width:100%;max-width:560px;display:block;margin:0 auto;direction:ltr}
+.ftab{display:grid;grid-template-columns:repeat(8,1fr);gap:.3rem;direction:ltr;max-width:30rem;margin:.5rem auto}
+.ftab button{font-family:"STIX Two Text",serif;font-size:1rem;padding:.3rem 0;border-radius:8px;border:1.5px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;line-height:1.25}
+.ftab button small{display:block;color:var(--muted);font-size:.78rem}
+.ftab button.one{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+.ftab button.one small{color:var(--paper);opacity:.8}
+.bars svg{width:100%;max-width:480px;display:block;margin:0 auto;direction:ltr}
+.res{text-align:center;font-family:"Secular One",sans-serif;font-size:1.1rem;margin:.5rem 0}
+.kind{text-align:center;color:var(--muted);margin:.2rem 0}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main id="doc">
+<p style="margin:0 0 .4rem;font-size:.95rem"><a href="index.html" style="color:var(--accent)">← כל העמודים</a></p>
+
+<h1>מודל האורקל ואלגוריתם דויטש-ג'וזה</h1>
+<p class="sub">איך מגלים בשאילתה אחת אם פונקציה היא קבועה או מאוזנת</p>
+
+<h2>הבעיה</h2>
+<p>יש קופסה שחורה שמחשבת פונקציה $f$: היא מקבלת $n$ ביטים ומחזירה ביט אחד, 0 או 1. אי אפשר לפתוח את הקופסה. אפשר רק לשאול אותה: להכניס קלט ולקבל פלט. מבטיחים לנו שהפונקציה היא אחד משני סוגים:</p>
+<ul>
+<li><b>קבועה:</b> מחזירה אותו פלט לכל הקלטים, כולם 0 או כולם 1.</li>
+<li><b>מאוזנת (balanced):</b> מחזירה 0 על חצי מהקלטים, ו-1 על החצי השני.</li>
+</ul>
+<p>השאלה: איזה סוג היא? המחיר נמדד <b>במספר השאילתות</b> לקופסה.</p>
+<p><b>במחשב רגיל:</b> יש $2<sup>n</sup>$ קלטים. אם בודקים חצי מהם ותמיד יוצא אותו פלט, עדיין ייתכן שהפונקציה מאוזנת והחצי השני שונה. כדי להיות בטוחים צריך במקרה הגרוע $2<sup>n−1</sup> + 1$ שאילתות: יותר מחצי מכל הקלטים. ל-$n = 50$ זה יותר מחצי מיליון מיליארד.</p>
+<p><b>במחשב קוונטי:</b> שאילתה אחת ומדידה אחת. התשובה בוודאות.</p>
+
+<h2>מודל האורקל</h2>
+<p>כדי לשאול את הקופסה בקוונטים, היא צריכה להיות שער הפיך. לכן בונים אותה כך שהיא לא מחליפה את הקלט בפלט, אלא <b>מוסיפה</b> את הפלט לקיוביט נוסף:</p>
+<div class="formula"><span>U<sub>f</sub> |x⟩|y⟩ = |x⟩|y ⊕ f(x)⟩</span></div>
+<ul>
+<li><b>$x$</b> הוא הקלט של $f$: מחרוזת של $n$ ביטים, למשל $x = 101$ כש-$n = 3$. במחשב הקוונטי כל ביט של המחרוזת נשמר בקיוביט משלו, ולכן $|x⟩$ הוא בעצם $n$ קיוביטים, והם יוצאים בלי שינוי.</li>
+<li><b>$y$</b> הוא קיוביט עזר אחד (ancilla), נוסף על $n$ קיוביטי הקלט. אם $f(x) = 1$, הוא מתהפך ($⊕$ הוא חיבור מודולו 2, XOR). אם $f(x) = 0$, לא קורה לו כלום.</li>
+</ul>
+<p>זה מסביר את $n + 1$ הקיוביטים: $n$ לקלט ואחד לפלט. וזה עדיין "שאילתה אחת", גם אם הקלט הוא סופרפוזיציה של כל הקלטים יחד.</p>
+
+<h3>מ-f ל-$U<sub>f</sub>$</h3>
+<ul>
+<li><b>מגדירים לפי מצבי הבסיס.</b> הנוסחה למעלה אומרת מה $U<sub>f</sub>$ עושה לכל מצב בסיס $|x⟩|y⟩$. אופרטור ליניארי נקבע לגמרי לפי זה, ועל סופרפוזיציה הוא פועל על כל רכיב בנפרד.</li>
+<li><b>למה צריך את הקיוביט הנוסף.</b> $f$ עצמה לא הפיכה: קלטים רבים נותנים אותו פלט, ומהפלט אי אפשר לשחזר את הקלט. אופרטור קוונטי חייב להיות הפיך. הטריק הוא לא לזרוק את $x$, ולהוסיף את הפלט ב-XOR במקום לכתוב אותו. ככה התהליך הפיך לכל $f$: הפעלה שנייה מחזירה $y ⊕ f(x) ⊕ f(x) = y$.</li>
+<li><b>למה הוא אוניטרי.</b> $U<sub>f</sub>$ שולח כל מצב בסיס למצב בסיס אחר, ושום שניים לא מגיעים לאותו מקום. לכן המטריצה שלו היא <b>מטריצת תמורה</b>: 1 אחד בכל שורה ובכל עמודה, וכל השאר אפסים. מטריצת תמורה תמיד אוניטרית.</li>
+<li><b>איך בונים אותו בפועל.</b> כל מעגל לוגי רגיל שמחשב את $f$ אפשר להפוך למעגל הפיך, בנוי משערים כמו X, ‏CNOT וטופולי. לכן אם $f$ קלה לחישוב במחשב רגיל, גם $U<sub>f</sub>$ קל לבנייה.</li>
+</ul>
+<p><b>דוגמה, $n = 1$:</b> ארבע הפונקציות האפשריות נותנות ארבעה שערים מוכרים על שני קיוביטים.</p>
+<div class="wrap"><table>
+<tr><th><bdi dir="ltr">f(0), f(1)</bdi></th><th>הפונקציה</th><th><bdi dir="ltr">U<sub>f</sub></bdi></th></tr>
+<tr><td><bdi dir="ltr">0, 0</bdi></td><td>קבועה 0</td><td>לא עושה כלום</td></tr>
+<tr><td><bdi dir="ltr">1, 1</bdi></td><td>קבועה 1</td><td>X על קיוביט העזר, תמיד</td></tr>
+<tr><td><bdi dir="ltr">0, 1</bdi></td><td><bdi dir="ltr">f(x) = x</bdi></td><td>CNOT</td></tr>
+<tr><td><bdi dir="ltr">1, 0</bdi></td><td><bdi dir="ltr">f(x) = NOT x</bdi></td><td>CNOT שפועל כשהקלט 0</td></tr>
+</table></div>
+
+<h3>האם כל אופרטור אוניטרי הוא אורקל של פונקציה?</h3>
+<p>לא. אופרטורים מהצורה $U<sub>f</sub>$ הם משפחה קטנה ומיוחדת מאוד:</p>
+<ul>
+<li><b>כל האיברים שלהם הם 0 או 1.</b> הם לא יוצרים סופרפוזיציה ולא מוסיפים פאזה. לכן H, ‏S, ‏T או סיבוב $R(θ)$ לא יכולים להיות $U<sub>f</sub>$.</li>
+<li><b>הם תמיד מבטלים את עצמם:</b> פעמיים $U<sub>f</sub>$ שווה לזהות.</li>
+<li><b>הם לא משנים את הקלט.</b> גם תמורה של מצבי בסיס שמשנה את $x$, כמו החלפה (SWAP) בין שני קיוביטים, היא אוניטרית, אבל היא לא מהצורה $U<sub>f</sub>$.</li>
+<li><b>ספירה:</b> על $n + 1$ קיוביטים יש בדיוק $2<sup>(2<sup>n</sup>)</sup>$ אופרטורים כאלה, אחד לכל פונקציה. אופרטורים אוניטריים יש אינסוף, ברצף.</li>
+</ul>
+<p>כמה שערים מוכרים הם בכל זאת מהצורה הזו: CNOT הוא $U<sub>f</sub>$ של $f(x) = x$, ושער טופולי הוא $U<sub>f</sub>$ של $f(x<sub>1</sub>, x<sub>2</sub>) = x<sub>1</sub> AND x<sub>2</sub>$.</p>
+
+<h2>הטריק: הפלט הופך לסימן</h2>
+<p>במקום להתחיל את קיוביט העזר ב-$|0⟩$, מכינים אותו במצב $|−⟩ = <span class="fr"><span>|0⟩ − |1⟩</span><span>√2</span></span>$. מה קורה לו?</p>
+<ul>
+<li>אם $f(x) = 0$, לא קורה לו כלום.</li>
+<li>אם $f(x) = 1$, האורקל מפעיל עליו X: מחליף בין $|0⟩$ ל-$|1⟩$. אבל $|−⟩$ אחרי ההחלפה הוא $−|−⟩$. הוא נשאר אותו מצב, רק עם סימן מינוס.</li>
+</ul>
+<p>בחישוב: האורקל מוסיף את $f(x)$ לכל אחד משני הרכיבים של $|−⟩$:</p>
+<div class="formula"><span>U<sub>f</sub> |x⟩|−⟩ = |x⟩ <span class="fr"><span>|0 ⊕ f(x)⟩ − |1 ⊕ f(x)⟩</span><span>√2</span></span></span></div>
+<p>ועכשיו שני המקרים:</p>
+<div class="formula"><span>f(x) = 0: &nbsp; <span class="fr"><span>|0⟩ − |1⟩</span><span>√2</span></span> = +|−⟩</span></div>
+<div class="formula"><span>f(x) = 1: &nbsp; <span class="fr"><span>|1⟩ − |0⟩</span><span>√2</span></span> = −|−⟩</span></div>
+<p>בשני המקרים קיוביט העזר נשאר $|−⟩$. ההבדל הוא רק הסימן שלפניו: פלוס כש-$f(x) = 0$, ומינוס כש-$f(x) = 1$. זה בדיוק $(−1)<sup>f(x)</sup>$. סימן הוא מספר שכופל את כל המצב, אז אפשר להעביר אותו מקיוביט העזר אל הקלט. כך המינוס "קופץ" אל הקלט:</p>
+<div class="formula"><span>U<sub>f</sub> |x⟩|−⟩ = (−1)<sup>f(x)</sup> |x⟩|−⟩</span></div>
+<p>לזה קוראים <b>phase kickback</b>. האופרטור $|x⟩ → (−1)<sup>f(x)</sup>|x⟩$ נקרא גם <b>אורקל פאזה</b>: הוא לא צריך קיוביט עזר, והמטריצה שלו אלכסונית עם $±1$. אם הקלט הוא סופרפוזיציה של כל ה-$x$, כל רכיב מקבל את הסימן שלו: <b>הפונקציה כולה נכתבת לתוך הסימנים</b>, בשאילתה אחת.</p>
+
+<h2>האלגוריתם</h2>
+<ol>
+<li><b>הכנה:</b> $n$ קיוביטים ב-$|0⟩$ וקיוביט עזר ב-$|1⟩$.</li>
+<li><b>H על כולם:</b> הקלט הופך לסופרפוזיציה שווה של כל $2<sup>n</sup>$ הקלטים, וקיוביט העזר הופך ל-$|−⟩$.</li>
+<li><b>שאילתה אחת לאורקל:</b> כל קלט $x$ מקבל סימן $(−1)<sup>f(x)</sup>$.</li>
+<li><b>H על קיוביטי הקלט.</b></li>
+<li><b>מדידה של קיוביטי הקלט:</b> אם יצא $00…0$, הפונקציה קבועה. אחרת, היא מאוזנת.</li>
+</ol>
+
+<h2>למה זה עובד: התאבכות</h2>
+<p>שערי H על כל הקיוביטים לוקחים את $|00…0⟩$ לסופרפוזיציה שווה, ובחזרה. לכן אחרי ה-H האחרון, האמפליטודה של $|00…0⟩$, שנסמן $a<sub>00…0</sub>$, היא פשוט <b>הממוצע של כל הסימנים</b>:</p>
+<div class="formula"><span>a<sub>00…0</sub> = <span class="fr"><span>1</span><span>2<sup>n</sup></span></span> Σ<sub>x</sub> (−1)<sup>f(x)</sup></span></div>
+<ul>
+<li><b>פונקציה קבועה:</b> כל הסימנים זהים. הממוצע הוא $+1$ או $−1$, והמדידה נותנת $00…0$ בוודאות. זו התאבכות בונה מלאה.</li>
+<li><b>פונקציה מאוזנת:</b> חצי פלוס וחצי מינוס. הממוצע הוא בדיוק 0, ואין שום סיכוי לקבל $00…0$. זו התאבכות הורסת מלאה.</li>
+</ul>
+<p>זה כמו <b>אינטרפרומטר</b> עם $2<sup>n</sup>$ מסלולים: כל קלט הוא מסלול, והפונקציה קובעת לכל מסלול אם הוא מגיע עם פלוס או עם מינוס. ביציאה $00…0$ כל המסלולים נפגשים: אם כולם באותו סימן הם מתחזקים, ואם חצי-חצי הם מבטלים זה את זה לגמרי.</p>
+
+<h2>לנסות: שלושה קיוביטי קלט</h2>
+<p>בחר פונקציה, או לחץ על הפלטים בטבלה כדי לשנות אותם, ועבור בין שלבי האלגוריתם.</p>
+<section class="stage" aria-label="הדמיה של אלגוריתם דויטש-ג'וזה">
+  <div class="circ"><svg id="jc" viewBox="0 0 560 200" role="img" aria-label="המעגל"></svg></div>
+  <div class="grp" id="jf"><span>פונקציה:</span>
+    <button type="button" data-f="c0">קבועה 0</button>
+    <button type="button" data-f="c1">קבועה 1</button>
+    <button type="button" data-f="b1">מאוזנת: הביט הראשון</button>
+    <button type="button" data-f="bp">מאוזנת: זוגיות</button>
+    <button type="button" data-f="br">מאוזנת אקראית</button>
+  </div>
+  <p class="cap" style="margin:.4rem 0 0">הפלט של <bdi dir="ltr" class="m">f</bdi> לכל קלט. לחיצה הופכת את הפלט.</p>
+  <div class="ftab" id="jt"></div>
+  <div class="kind" id="jk"></div>
+  <div class="grp" id="js"><span>שלב:</span>
+    <button type="button" data-s="1">אחרי H</button>
+    <button type="button" data-s="2">אחרי האורקל</button>
+    <button type="button" data-s="3" aria-pressed="true">אחרי H השני</button>
+  </div>
+  <div class="bars"><svg id="jb" viewBox="0 0 480 170" role="img" aria-label="האמפליטודות של שמונת הקלטים"></svg></div>
+  <p class="bdesc" id="jd"></p>
+  <div class="res" id="jr"></div>
+</section>
+<p>נסה לבנות פונקציה שאינה קבועה ואינה מאוזנת, למשל עם שלושה אחדים. ההבטחה מופרת, והתוצאה כבר לא ודאית: האמפליטודה של $000$ היא ממוצע שאינו $±1$ ואינו 0.</p>
+
+<h2>כמה הערות</h2>
+<ul>
+<li><b>ההבטחה חשובה.</b> האלגוריתם עובד רק כשמובטח שהפונקציה קבועה או מאוזנת. הוא לא אומר איזו פונקציה מאוזנת זו, רק את הסוג.</li>
+<li><b>היתרון הוא בוודאות.</b> מחשב רגיל שבודק כמה קלטים אקראיים יכול לנחש נכון בהסתברות גבוהה מאוד אחרי מעט שאילתות. היתרון המעריכי של האלגוריתם הקוונטי הוא כשרוצים תשובה בטוחה ב-100%.</li>
+<li><b>למה הוא חשוב בכל זאת.</b> זו אחת הדוגמאות הראשונות שבהן מחשב קוונטי עדיף על מחשב רגיל. והרעיונות שלו, phase kickback ושער H לפני ואחרי האורקל כדי ליצור התאבכות, הם הבסיס לאלגוריתמים חזקים יותר, כמו אלגוריתם שור.</li>
+</ul>
+
+<footer><a href="index.html">← חזרה לכל העמודים</a></footer>
+</main>
+<script>
+(function(){
+  var doc=document.getElementById('doc');
+  doc.innerHTML=doc.innerHTML.replace(/\$([^$]+)\$/g,'<bdi dir="ltr" class="m">$1</bdi>');
+})();
+
+(function(){
+  var NS='http://www.w3.org/2000/svg',F='"STIX Two Text",Georgia,serif',N=8;
+  function mk(id){var sv=document.getElementById(id);return {el:function(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);sv.appendChild(e);return e;},
+    tx:function(x,y,s,col,size){var e=document.createElementNS(NS,'text');var a={x:x,y:y,fill:col,'font-family':F,'font-size':size||14,'text-anchor':'middle','dominant-baseline':'central'};for(var k in a)e.setAttribute(k,a[k]);e.textContent=s;sv.appendChild(e);return e;},
+    clear:function(){while(sv.firstChild)sv.removeChild(sv.firstChild);}};}
+  var C=mk('jc'),B=mk('jb');
+  var f=[0,0,0,0,1,1,1,1],stage=3;
+  function bits(x){return [(x>>2)&1,(x>>1)&1,x&1].join('');}
+  function pc(x){var c=0;while(x){c+=x&1;x>>=1;}return c;}
+  var PRE={c0:function(){return [0,0,0,0,0,0,0,0];},c1:function(){return [1,1,1,1,1,1,1,1];},b1:function(){return [0,0,0,0,1,1,1,1];},
+    bp:function(){var a=[];for(var x=0;x<N;x++)a.push(pc(x)%2);return a;},
+    br:function(){var idx=[0,1,2,3,4,5,6,7];for(var i=7;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=idx[i];idx[i]=idx[j];idx[j]=t;}var a=[0,0,0,0,0,0,0,0];idx.slice(0,4).forEach(function(i){a[i]=1;});return a;}};
+  function drawCirc(){C.clear();var ys=[30,70,110,160],xs={h1:110,o:250,h2:390,m:470};
+    ['|0⟩','|0⟩','|0⟩','|1⟩'].forEach(function(l,i){C.tx(28,ys[i],l,'var(--muted)',16);C.el('line',{x1:48,y1:ys[i],x2:i<3?500:530,y2:ys[i],stroke:'var(--ink)','stroke-width':1.3});});
+    function box(x,y,l,hl){C.el('rect',{x:x-17,y:y-15,width:34,height:30,rx:4,fill:hl?'var(--accent-soft)':'var(--paper)',stroke:'var(--ink)','stroke-width':1.4});C.tx(x,y,l,'var(--ink)',17);}
+    ys.forEach(function(y){box(xs.h1,y,'H',stage===1);});
+    C.el('rect',{x:xs.o-40,y:12,width:80,height:166,rx:6,fill:stage===2?'var(--accent-soft)':'var(--paper)',stroke:'var(--ink)','stroke-width':1.6});var ut=C.tx(xs.o,95,'U','var(--ink)',22);var ts=document.createElementNS(NS,'tspan');ts.setAttribute('font-size','14');ts.setAttribute('dy','6');ts.textContent='f';ut.appendChild(ts);
+    [0,1,2].forEach(function(i){box(xs.h2,ys[i],'H',stage===3);});
+    [0,1,2].forEach(function(i){var y=ys[i];C.el('rect',{x:xs.m-15,y:y-15,width:30,height:30,rx:4,fill:'var(--paper)',stroke:'var(--ink)','stroke-width':1.3});C.el('path',{d:'M'+(xs.m-10)+' '+(y+7)+'Q'+xs.m+' '+(y-10)+' '+(xs.m+10)+' '+(y+7),fill:'none',stroke:'var(--ink)'});C.el('line',{x1:xs.m,y1:y+7,x2:xs.m+8,y2:y-9,stroke:'var(--ink)'});});
+    C.tx(xs.h1+28,190,'','var(--muted)',12);
+    var sx={1:(xs.h1+xs.o)/2+5,2:(xs.o+xs.h2)/2+5,3:(xs.h2+xs.m)/2};C.el('line',{x1:sx[stage],y1:4,x2:sx[stage],y2:196,stroke:'var(--al)','stroke-width':2,'stroke-dasharray':'5 4'});
+  }
+  function amps(){var a=[];for(var x=0;x<N;x++)a.push(stage===1?1/Math.sqrt(8):(f[x]?-1:1)/Math.sqrt(8));
+    if(stage<3)return a;var b=[];for(var y=0;y<N;y++){var s=0;for(x=0;x<N;x++)s+=(f[x]?-1:1)*((pc(x&y)%2)?-1:1);b.push(s/8);}return b;}
+  function drawBars(){B.clear();var a=amps(),base=80,sc=stage===3?62:62*Math.sqrt(8)*0.5;
+    B.el('line',{x1:10,y1:base,x2:470,y2:base,stroke:'var(--rule)','stroke-width':1.5});
+    a.forEach(function(c,i){var x=40+i*57,h=c*(stage===3?62:110);var col=stage===3&&i===0?'var(--c1)':(c>=0?'var(--accent)':'var(--al)');
+      if(Math.abs(c)>1e-9)B.el('rect',{x:x-17,y:h>=0?base-h:base,width:34,height:Math.abs(h),rx:3,fill:col});
+      B.tx(x,158,'|'+bits(i)+'⟩','var(--muted)',14);
+      var v=Math.abs(c)<1e-9?'0':(c<0?'−':'+')+(stage<3?'':'')+(Math.abs(c)===1?'1':(Math.abs(Math.abs(c)-1/Math.sqrt(8))<1e-9?'1/√8':Math.abs(c).toFixed(2)));
+      B.tx(x,h>=0?base-h-11:base-h+11,v,'var(--muted)',11);});
+  }
+  function kind(){var s=f.reduce(function(p,c){return p+c;},0);return s===0||s===8?'const':s===4?'bal':'none';}
+  function render(){var t=document.getElementById('jt');t.innerHTML='';
+    f.forEach(function(v,i){var b=document.createElement('button');b.type='button';b.className=v?'one':'';b.innerHTML='<small>'+bits(i)+'</small>'+v;
+      b.setAttribute('aria-label','f('+bits(i)+') = '+v);b.addEventListener('click',function(){f[i]=1-f[i];render();});t.appendChild(b);});
+    var k=kind(),ones=f.reduce(function(p,c){return p+c;},0);
+    document.getElementById('jk').textContent=k==='const'?'הפונקציה קבועה':k==='bal'?'הפונקציה מאוזנת: ארבעה אפסים וארבעה אחדים':'הפונקציה לא קבועה ולא מאוזנת ('+ones+' אחדים): ההבטחה מופרת';
+    drawCirc();drawBars();
+    var d={1:'אחרי H: סופרפוזיציה שווה של כל שמונת הקלטים, כולם עם אותו סימן.',2:'אחרי שאילתה אחת: כל קלט שבו f שווה 1 קיבל סימן מינוס (בכתום). כל הפונקציה כתובה עכשיו בסימנים.',3:'אחרי H השני: האמפליטודה של 000 (בירוק) היא הממוצע של כל הסימנים מהשלב הקודם.'}[stage];
+    document.getElementById('jd').textContent=d;
+    var a=amps(),p0=stage===3?a[0]*a[0]:null;
+    document.getElementById('jr').innerHTML=stage===3?('ההסתברות למדוד <bdi dir="ltr">000</bdi>: '+Math.round(p0*100)+'%'+(k==='const'?' → קבועה':k==='bal'?' → מאוזנת':'')):'';
+    document.querySelectorAll('#js button').forEach(function(x){x.setAttribute('aria-pressed',+x.dataset.s===stage?'true':'false');});
+  }
+  document.querySelectorAll('#jf button').forEach(function(b){b.addEventListener('click',function(){f=PRE[b.dataset.f]();render();});});
+  document.querySelectorAll('#js button').forEach(function(b){b.addEventListener('click',function(){stage=+b.dataset.s;render();});});
+  render();
+})();
+
+</script>
+</body>
+</html>

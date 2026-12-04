@@ -19,6 +19,8 @@ h1{font-family:"Secular One",sans-serif;font-weight:400;font-size:2rem;margin:0 
 .hero{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-style:italic;font-size:clamp(1.8rem,8vw,2.6rem);color:var(--accent);margin:1.4rem 0}
 .sub{color:var(--muted);margin:0}
 a.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--rule);border-inline-start:5px solid var(--accent);border-radius:0 12px 12px 0;padding:.9rem 1.1rem;margin:1rem 0}
+h2.grp{font-family:"Secular One",sans-serif;font-weight:400;font-size:1.35rem;margin:2.2rem 0 .2rem;padding-bottom:.25rem;border-bottom:2px solid var(--rule)}
+h2.grp+.sub{margin-bottom:.2rem}
 a.card:hover{border-color:var(--accent)}
 a.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 a.card b{font-family:"Secular One",sans-serif;font-weight:400;font-size:1.25rem;display:block;color:var(--accent)}
@@ -30,12 +32,27 @@ a.card span{color:var(--muted)}
 <h1>חומרי עזר בקוונטים</h1>
 <p class="sub">עמודים עם הסברים והדגמות אינטראקטיביות</p>
 <div class="hero">|ψ⟩ = α|0⟩ + β|1⟩</div>
+<h2 class="grp">1. היסודות</h2>
+<p class="sub">מה זה מצב קוונטי, איך מתארים אותו ואיך מודדים אותו</p>
 <a class="card" href="postulates.html"><b>הפוסטולטים של מכניקת הקוונטים</b><span>ארבע השאלות הבסיסיות, הנוסחאות, והניסויים שמאחוריהן</span></a>
 <a class="card" href="hilbert.html"><b>מרחב הילברט וספירת בלוך</b><span>שני שעונים, פאזה יחסית וגלובלית, הזווית הכפולה, וספין לאורך כל כיוון</span></a>
-<a class="card" href="pauli-bloch.html"><b>מטריצות פאולי ואופרטורים</b><span>X, Y, Z, הדמרד, S ו-R(θ) כסיבובים על הכדור, אופרטורים הרמיטיים ואוניטריים, לכסון וערך תצפית</span></a>
-<a class="card" href="schrodinger.html"><b>משוואת שרדינגר</b><span>מה המשוואה מחשבת, למה ה-i הופך שינוי לסיבוב, ומצבי אנרגיה כשעון שמתקתק</span></a>
-<a class="card" href="rotating.html"><b>המערכת המסתובבת</b><span>ספין בשדה מגנטי, פולסי RF, תהודה ותנודות רבי</span></a>
+<a class="card" href="pauli-bloch.html"><b>מטריצות פאולי ושערים</b><span>X, Y, Z, הדמרד, S, T ו-R(θ) כסיבובים על ספירת בלוך</span></a>
+<a class="card" href="operators.html"><b>אופרטורים, ממוצע ואי-ודאות</b><span>אופרטורים הרמיטיים ואוניטריים, לכסון, ערך תצפית, סטיית תקן ועקרון אי-הוודאות</span></a>
 <a class="card" href="density.html"><b>מטריצת הצפיפות</b><span>מצב טהור מול מצב מעורב, וכדור בלוך מבפנים</span></a>
+<h2 class="grp">2. התפתחות בזמן</h2>
+<p class="sub">איך מצב משתנה, ואיך שולטים בו</p>
+<a class="card" href="schrodinger.html"><b>משוואת שרדינגר</b><span>מה המשוואה מחשבת, מצבי אנרגיה כשעון שמתקתק, וקיוביט בשדה מגנטי</span></a>
+<a class="card" href="well.html"><b>חלקיק במרחב: בור פוטנציאל ומנהור</b><span>פונקציית גל, רמות אנרגיה בבור, מעבר מעל הבור ומנהור</span></a>
+<a class="card" href="rotating.html"><b>המערכת המסתובבת</b><span>ספין בשדה מגנטי, פולסי RF, תהודה ותנודות רבי</span></a>
+<h2 class="grp">3. קיוביטים פיזיקליים</h2>
+<p class="sub">ממה בונים קיוביט בפועל</p>
+<a class="card" href="polarization.html"><b>קיטוב ופוטונים שזורים</b><span>קיטוב קווי ומעגלי, ספירת פואנקרה, וזוג פוטונים שזורים ממפל אטומי</span></a>
+<a class="card" href="nmr.html"><b>מחשב קוונטי ב-NMR</b><span>ספינים של גרעינים כקיוביטים: שערים, CNOT בעזרת צימוד J, וקריאה מהספקטרום</span></a>
+<h2 class="grp">4. חישוב ותקשורת</h2>
+<p class="sub">מה עושים עם קיוביטים</p>
+<a class="card" href="clifford.html"><b>פאולי וקליפורד</b><span>חבורת פאולי, שערי קליפורד, שערים שאינם קליפורד, ולמה שער T יקר</span></a>
+<a class="card" href="superdense.html"><b>קידוד צפוף</b><span>שני ביטים בקיוביט אחד בעזרת זוג שזור, צעד אחר צעד</span></a>
+<a class="card" href="deutsch-jozsa.html"><b>אלגוריתם דויטש-ג'וזה</b><span>מודל האורקל, phase kickback, ושאילתה אחת שמבדילה בין קבועה למאוזנת</span></a>
 </main>
 </body>
 </html>

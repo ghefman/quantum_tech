@@ -121,6 +121,11 @@ sup .fr{font-size:.9em;vertical-align:.15em}
 .toc a{color:var(--accent);text-decoration:none}
 .toc a:hover{text-decoration:underline}
 @media (max-width:420px){.toc ol{columns:1}}
+.pw{display:inline-flex;align-items:center;gap:.25em}
+.pw .br{font-size:3.4em;line-height:1;font-weight:300;transform:scaleX(.6);margin:0 -.1em}
+.pw .cases{display:grid;grid-template-columns:auto auto;column-gap:.5em;row-gap:.3em;text-align:left;font-size:clamp(.6em,2.6vw,.72em)}
+.pw .cases>span:nth-child(even){color:var(--muted);font-size:.9em;align-self:center;white-space:nowrap}
+.formula:has(.pw){padding-left:2.2rem;padding-right:.6rem}
 details.more{border:1px solid var(--rule);border-radius:12px;background:var(--card);margin:1rem 0;padding:0 1rem}
 details.more>summary{cursor:pointer;font-weight:700;color:var(--accent);padding:.75rem 0;min-height:44px;list-style-position:inside}
 details.more[open]>summary{border-bottom:1px solid var(--rule);margin-bottom:.6rem}
@@ -145,8 +150,10 @@ footer a{color:var(--accent)}
 <h2 id="wf">פונקציית גל ומשוואת שרדינגר</h2>
 <p>לחלקיק שזז על קו, המצב הוא כבר לא שתי אמפליטודות, אלא אמפליטודה לכל נקודה: <b>פונקציית הגל</b> $ψ(x, t)$. ריבוע הגודל שלה, $|ψ|²$, אומר כמה סביר למצוא את החלקיק ליד $x$, במדידה בזמן $t$. זו צפיפות הסתברות: ההסתברות למצוא את החלקיק בקטע קטן ברוחב $dx$ סביב $x$ היא:</p>
 <div class="formula"><span>P = |ψ(x, t)|² · dx</span></div>
-<p> סך כל ההסתברות על כל הקו חייב להיות 1, וזה <b>תנאי הנרמול</b>.</p>
-<p>ההמילטוניאן כולל שני חלקים:</p>
+<p><b>תנאי הנרמול:</b> החלקיק נמצא בוודאות איפשהו, ולכן סך כל ההסתברות, על כל הקו, חייב להיות 1:</p>
+<div class="formula"><span>∫<sub style="font-size:.6em">−∞</sub><sup style="font-size:.6em">∞</sup> |ψ(x, t)|² dx = 1</span></div>
+<p>בפועל, אחרי שמוצאים את הצורה של פונקציית הגל, מכפילים אותה במספר שנבחר כך שהאינטגרל ייצא 1. כשהפוטנציאל בנוי מכמה אזורים, האינטגרל מתפרק לסכום של אינטגרל על כל אזור. הנרמול אפשרי רק אם האינטגרל סופי, ולכן פונקציית הגל חייבת לדעוך רחוק.</p>
+<p>את פונקציית הגל מוצאים ממשוואת שרדינגר. ההמילטוניאן בה כולל שני חלקים, אנרגיה קינטית ואנרגיה פוטנציאלית:</p>
 <div class="formula" data-n="1"><span>iħ <span class="fr"><span>∂ψ</span><span>∂t</span></span> = −<span class="fr"><span>ħ²</span><span>2m</span></span> <span class="fr"><span>∂²ψ</span><span>∂x²</span></span> + V(x)ψ</span></div>
 <div class="key">
   <span class="sym"><span class="fr"><span>∂²ψ</span><span>∂x²</span></span></span><span><b>אנרגיה קינטית:</b> העקמומיות של פונקציית הגל. ככל שהיא "מתפתלת" יותר, כלומר אורך הגל קצר יותר, האנרגיה הקינטית גבוהה יותר.</span>
@@ -165,7 +172,7 @@ footer a{color:var(--accent)}
 <div class="formula"><span>iħ <span class="fr"><span>∂</span><span>∂t</span></span>(e<sup style="font-size:.95em;vertical-align:.7em"><span class="fr"><span>−iEt</span><span>ħ</span></span></sup> φ) = iħ · <span class="fr"><span>−iE</span><span>ħ</span></span> · e<sup style="font-size:.95em;vertical-align:.7em"><span class="fr"><span>−iEt</span><span>ħ</span></span></sup> φ</span></div>
 <div class="formula"><span>= E · e<sup style="font-size:.95em;vertical-align:.7em"><span class="fr"><span>−iEt</span><span>ħ</span></span></sup> φ</span></div>
 <p>באגף הימני של (1) הנגזרת לפי המקום פוגעת רק ב-$φ$, והפאזה נשארת בחוץ. אז משוואה (1) הופכת ל-(4), ששני האגפים שלה מוכפלים באותה פאזה:</p>
-<div class="formula" data-n="4"><span>E · e<sup style="font-size:.95em;vertical-align:.7em"><span class="fr"><span>−iEt</span><span>ħ</span></span></sup> φ = e<sup style="font-size:.95em;vertical-align:.7em"><span class="fr"><span>−iEt</span><span>ħ</span></span></sup> · (−<span class="fr"><span>ħ²</span><span>2m</span></span> φ″ + V φ)</span></div>
+<div class="formula" data-n="4"><span>E · e<sup style="font-size:.95em;vertical-align:.7em"><span class="fr"><span>−iEt</span><span>ħ</span></span></sup> φ<br>= e<sup style="font-size:.95em;vertical-align:.7em"><span class="fr"><span>−iEt</span><span>ħ</span></span></sup> · (−<span class="fr"><span>ħ²</span><span>2m</span></span> φ″ + V φ)</span></div>
 <p>מחלקים את שני האגפים של (4) בפאזה, שלעולם לא מתאפסת, ומקבלים את משוואה (3).</p>
 </details>
 
@@ -178,7 +185,7 @@ footer a{color:var(--accent)}
 <ul>
 <li><b>איפה ש-E גדולה מ-V</b> (אזור שהחלקיק "מותר" להיות בו גם קלאסית): העקמומיות הפוכה לסימן של $φ$. כשהגרף מעל הציר הוא מתעקם כלפי מטה, וכשהוא מתחת לציר הוא מתעקם כלפי מעלה, כלומר תמיד בחזרה אל הציר. לכן הוא חוצה את הציר, ממשיך מעבר לו, ונמשך חזרה שוב, כמו קפיץ. התוצאה: <b>תנודה</b>, גל. ככל ש-$E$ גבוהה יותר מ-$V$, הוא מתכופף חזק יותר, ואורך הגל קצר יותר.</li>
 <li><b>איפה ש-E קטנה מ-V</b> (אזור "אסור" קלאסית): העקמומיות באותו סימן כמו $φ$: מעל הציר הגרף מתעקם כלפי מעלה, ומתחתיו כלפי מטה, כלומר <b>הלאה</b> מהציר. התוצאה: גדילה או <b>דעיכה מעריכית</b>. פיזיקלית מותרת רק הדעיכה: $|ψ|²$ היא צפיפות הסתברות, וסך ההסתברות על כל הקו חייב להיות 1. פונקציה שגדלה בלי גבול נותנת סכום אינסופי, ולכן פונקציית הגל חייבת לדעוך רחוק. ככל ש-$V$ גבוה יותר מ-$E$, הדעיכה מהירה יותר.</li>
-<li><b>בגבול בין אזורים</b> פונקציית הגל והשיפוע שלה רציפים: אין קפיצות ואין "שבירות". התנאי הזה הוא שקובע איך האזורים מתחברים.</li>
+<li><b>תנאי הרציפות:</b> בגבול בין אזורים, פונקציית הגל והשיפוע שלה רציפים: אין קפיצות ואין "שבירות". קפיצה ב-$φ$ הייתה נותנת שיפוע אינסופי, ושבירה בשיפוע הייתה נותנת עקמומיות אינסופית, ומשוואה (5) לא מאפשרת אף אחת מהן כשהפוטנציאל סופי. התנאים האלה הם שקובעים איך האזורים מתחברים.</li>
 </ul>
 <details class="more"><summary>הפיתוח: הפתרון הכללי בכל אזור</summary>
 <p>בבור יש שלושה אזורים, ובכל אחד מהם $V$ קבוע: $V<sub>0</sub>$ משמאל, 0 בפנים, $V<sub>0</sub>$ מימין. לכן בכל אזור המקדם של $φ$ במשוואה (5) הוא מספר קבוע, והמשוואה שואלת שאלה פשוטה: <b>איזו פונקציה, כשגוזרים אותה פעמיים, חוזרת לעצמה כפול מספר קבוע?</b> יש שתי תשובות, לפי השאלה אם $E$ גדולה מ-$V$ או קטנה ממנו:</p>
@@ -205,9 +212,9 @@ footer a{color:var(--accent)}
 </figure>
 <ul>
 <li><b>אזור "מותר", $E$ גדולה מ-$V$</b> (בבור: בתוך הבור, או בכל מקום כשהאנרגיה מעל הבור): המספר שלילי, ומסמנים אותו $−k²$. הפתרונות הם $cos(kx)$ ו-$sin(kx)$, כי גזירה פעמיים מחזירה כל אחד מהם כפול $−k²$. אפשר לכתוב אותם גם כ-$e<sup>ikx</sup>$ ו-$e<sup>−ikx</sup>$, גל שנע ימינה וגל שנע שמאלה. זה אותו פתרון, רק בבסיס אחר. המספר $k$ הוא התנע של החלקיק חלקי $ħ$.
-<div class="formula" data-n="6"><span>φ″ = −k² φ &nbsp;&nbsp;&nbsp; k = <span class="fr"><span>√<span style="text-decoration:overline">2m(E − V)</span></span><span>ħ</span></span></span></div></li>
+<div class="formula" data-n="6"><span>φ″ = −k² φ<br>k = <span class="fr"><span>√<span style="text-decoration:overline">2m(E − V)</span></span><span>ħ</span></span></span></div></li>
 <li><b>אזור "אסור", $E$ קטנה מ-$V$</b> (בבור: מחוץ לבור, כשהאנרגיה נמוכה מ-$V<sub>0</sub>$): המספר חיובי, ומסמנים אותו $κ²$. הפתרונות הם $e<sup>κx</sup>$, שגדל ימינה, ו-$e<sup>−κx</sup>$, שדועך ימינה. גזירה פעמיים מחזירה כל אחד מהם כפול $κ²$.
-<div class="formula" data-n="7"><span>φ″ = κ² φ &nbsp;&nbsp;&nbsp; κ = <span class="fr"><span>√<span style="text-decoration:overline">2m(V − E)</span></span><span>ħ</span></span></span></div></li>
+<div class="formula" data-n="7"><span>φ″ = κ² φ<br>κ = <span class="fr"><span>√<span style="text-decoration:overline">2m(V − E)</span></span><span>ħ</span></span></span></div></li>
 </ul>
 <p>זו משוואה מסדר שני, ולכן בכל אזור יש בדיוק שני פתרונות בסיסיים. הפתרון הכללי הוא צירוף שלהם, עם שני מקדמים קבועים. את המקדמים קובעים תנאי החיבור בין האזורים: <b>$φ$ והשיפוע שלה $φ′$ רציפים</b> בכל דופן של הבור.</p>
 </details>
@@ -218,49 +225,59 @@ footer a{color:var(--accent)}
 <ul>
 <li><b>בתוך הבור</b> פונקציית הגל מתנודדת. <b>בקירות</b> היא דועכת, אבל לא מתאפסת מיד: יש הסתברות למצוא את החלקיק בתוך הקיר, אף שקלאסית אין לו מספיק אנרגיה להיות שם.</li>
 <li><b>גל עומד:</b> קלאסית זה כדור שקופץ בין שני קירות, ימינה ושמאלה. בקוונטים זה גל שנע ימינה ועוד גל שנע שמאלה, בגודל שווה בדיוק. הסכום שלהם הוא גל עומד, ולכן כשהזמן רץ הוא נושם במקום. שום דבר לא מגיע מבחוץ.</li>
-<li><b>רק אנרגיות מסוימות מותרות.</b> הגל שבפנים צריך להתחבר בצורה חלקה לזנב דועך בשני הצדדים, וזה מצליח רק לאורכי גל מסוימים, כמו במיתר של גיטרה. לכן יש מספר סופי של רמות, ותמיד לפחות אחת.</li>
+<li><b>רק אנרגיות מסוימות מותרות.</b> הגל שבפנים צריך להתחבר בצורה חלקה לזנב דועך בשני הצדדים, וזה מצליח רק לאורכי גל מסוימים, כמו במיתר של גיטרה. לכן יש מספר סופי של רמות, ותמיד לפחות אחת. אנרגיה שלא מתאימה לרוחב ולעומק של הבור היא לא רמה: באנרגיה כזו אין מצב כלוא.</li>
 <li><b>לעומת בור עם קירות אינסופיים,</b> הזנבות נותנים לגל קצת יותר מקום. אורך הגל ארוך מעט יותר, והאנרגיות נמוכות מעט יותר.</li>
 </ul>
 <details class="more"><summary>הפיתוח: הפתרון בשלושת האזורים והתנאי לרמות</summary>
-<p>נשים את מרכז הבור בנקודה 0, כך שהוא סימטרי, והדפנות שלו במרחק $<span class="fr"><span>a</span><span>2</span></span>$ משני הצדדים. מחוץ לבור האזור "אסור", ובתוכו "מותר", ולכן לפי (6) ו-(7):</p>
-<p>משמאל לבור:</p>
-<div class="formula"><span>φ<sub>L</sub> = A e<sup>κx</sup></span></div>
-<p>בתוך הבור:</p>
-<div class="formula" data-n="8"><span>φ<sub>C</sub> = B cos(kx) + B′ sin(kx)</span></div>
-<p>מימין לבור:</p>
-<div class="formula" data-n="9"><span>φ<sub>R</sub> = D e<sup>−κx</sup></span></div>
+<p>נשים את מרכז הבור בנקודה 0, כך שהוא סימטרי, והדפנות שלו ב-$x = ±<span class="fr"><span>a</span><span>2</span></span>$. מחוץ לבור האזור "אסור", ובתוכו "מותר". לכן לפי (6) ו-(7), בתוך הבור הפתרון מתנודד, ומחוצה לו הוא מעריכי.</p>
+<p><b>מה מחפשים.</b> נסמן את החלק של פונקציית הגל בכל אזור בשם משלו: $φ<sub>L</sub>$ משמאל לבור, $φ<sub>C</sub>$ בתוכו ו-$φ<sub>R</sub>$ מימין לו.</p>
+<div class="formula"><span class="pw">φ(x) = <span class="br">{</span><span class="cases" style="font-size:.85em;column-gap:1em">
+<span>φ<sub>L</sub>(x)</span><span>x &lt; −<span class="fr"><span>a</span><span>2</span></span></span>
+<span>φ<sub>C</sub>(x)</span><span>−<span class="fr"><span>a</span><span>2</span></span> &lt; x &lt; <span class="fr"><span>a</span><span>2</span></span></span>
+<span>φ<sub>R</sub>(x)</span><span>x &gt; <span class="fr"><span>a</span><span>2</span></span></span>
+</span></span></div>
+<p>צריך להדביק את שלושת החלקים לפונקציה אחת. לפי תנאי הרציפות, בכל דופן הערך של $φ$ והשיפוע שלה $φ′$ חייבים להיות שווים משני הצדדים. בדופן השמאלית:</p>
+<div class="formula"><span>φ<sub>L</sub>(−<span class="fr"><span>a</span><span>2</span></span>) = φ<sub>C</sub>(−<span class="fr"><span>a</span><span>2</span></span>)<br>φ′<sub>L</sub>(−<span class="fr"><span>a</span><span>2</span></span>) = φ′<sub>C</sub>(−<span class="fr"><span>a</span><span>2</span></span>)</span></div>
+<p>ובדופן הימנית:</p>
+<div class="formula"><span>φ<sub>C</sub>(<span class="fr"><span>a</span><span>2</span></span>) = φ<sub>R</sub>(<span class="fr"><span>a</span><span>2</span></span>)<br>φ′<sub>C</sub>(<span class="fr"><span>a</span><span>2</span></span>) = φ′<sub>R</sub>(<span class="fr"><span>a</span><span>2</span></span>)</span></div>
+<p>בנוסף, הזנבות חייבים לדעוך, כדי שאפשר יהיה לנרמל. נראה בהמשך שכל התנאים האלה יחד מתקיימים רק כשהאנרגיה מתאימה לעומק ולרוחב של הבור. מכאן באות הרמות.</p>
+<p><b>למה בכל צד נשאר רק מעריכי אחד:</b> לפי (7) יש בכל אזור "אסור" שני מעריכים. משמאל, $e<sup>−κx</sup>$ גדל בלי גבול כשהולכים שמאלה, ומימין $e<sup>κx</sup>$ גדל בלי גבול כשהולכים ימינה. פונקציית גל כזו לא ניתנת לנרמול, ולכן המקדמים של שניהם הם אפס. באזור "אסור" שהוא קטע סופי, כמו בתוך מחסום, שני המעריכים נשארים, כי אף אחד מהם לא מגיע לאינסוף.</p>
+<p><b>הפונקציה בשלושת האזורים,</b> אחרי שמשאירים בכל צד רק את המעריכי הדועך:</p>
+<div class="formula" data-n="8"><span class="pw">φ(x) = <span class="br">{</span><span class="cases">
+<span>A e<sup>κx</sup></span><span>x &lt; −<span class="fr"><span>a</span><span>2</span></span></span>
+<span>B cos(kx) + B′ sin(kx)</span><span>−<span class="fr"><span>a</span><span>2</span></span> &lt; x &lt; <span class="fr"><span>a</span><span>2</span></span></span>
+<span>D e<sup>−κx</sup></span><span>x &gt; <span class="fr"><span>a</span><span>2</span></span></span>
+</span></span></div>
 <p>כאשר:</p>
-<div class="formula" data-n="10"><span>k = <span class="fr"><span>√<span style="text-decoration:overline">2mE</span></span><span>ħ</span></span> &nbsp;&nbsp;&nbsp; κ = <span class="fr"><span>√<span style="text-decoration:overline">2m(V₀ − E)</span></span><span>ħ</span></span></span></div>
-<ul>
-<li><b>למה בכל צד נשאר רק מעריכי אחד:</b> משמאל, $e<sup>−κx</sup>$ גדל בלי גבול כשהולכים שמאלה. מימין, $e<sup>κx</sup>$ גדל בלי גבול כשהולכים ימינה. פונקציית גל כזו לא ניתנת לנרמול, ולכן המקדמים של שניהם חייבים להיות אפס.</li>
-</ul>
+<div class="formula" data-n="9"><span>k = <span class="fr"><span>√<span style="text-decoration:overline">2mE</span></span><span>ħ</span></span><br>κ = <span class="fr"><span>√<span style="text-decoration:overline">2m(V₀ − E)</span></span><span>ħ</span></span></span></div>
 <p><b>זוגי ואי-זוגי.</b> מצב <b>זוגי</b> הוא סימטרי סביב מרכז הבור: תמונת המראה שלו זהה לו. מצב <b>אי-זוגי</b> הוא אנטי-סימטרי: תמונת המראה שלו היא אותו גרף, הפוך בסימן. במצב זוגי:</p>
 <div class="formula"><span>φ(−x) = φ(x)</span></div>
 <p>ובמצב אי-זוגי:</p>
 <div class="formula"><span>φ(−x) = −φ(x)</span></div>
-<p><b>למה כל רמה היא אחד מהשניים:</b> הבור זהה משני הצדדים, ולכן אם $φ$ פתרון, גם תמונת המראה שלו היא פתרון באותה אנרגיה. אבל לכל רמה יש רק פתרון אחד, עד כדי הכפלה בקבוע. לכן תמונת המראה היא אותו פתרון כפול קבוע. שיקוף פעמיים מחזיר את הגרף למקומו, ולכן הקבוע הוא 1, זוגי, או מינוס 1, אי-זוגי.</p>
-<p><b>איך יודעים איזה:</b> הרמות מתחלפות. הרמה הראשונה זוגית, עם גבעה אחת באמצע. השנייה אי-זוגית, עם אפס במרכז הבור. השלישית שוב זוגית, וכן הלאה. רואים את זה בהדמיה. מצב שהוא צירוף של כמה רמות לא חייב להיות זוגי או אי-זוגי. הטענה היא על כל רמה לחוד.</p>
+<p>הבור זהה משני הצדדים, ולכן אם $φ$ פתרון, גם תמונת המראה שלו היא פתרון באותה אנרגיה. אבל לכל רמה יש רק פתרון אחד, עד כדי הכפלה בקבוע. לכן תמונת המראה היא אותו פתרון כפול קבוע, ושיקוף פעמיים מחזיר את הגרף למקומו. מכאן שהקבוע הוא 1 או מינוס 1, כלומר כל רמה היא זוגית או אי-זוגית. הרמות מתחלפות: הראשונה זוגית, עם גבעה אחת באמצע; השנייה אי-זוגית, עם אפס במרכז; השלישית שוב זוגית, וכן הלאה. רואים את זה בהדמיה. צירוף של כמה רמות כבר לא חייב להיות זוגי או אי-זוגי.</p>
 <p>קוסינוס הוא זוגי וסינוס אי-זוגי. לכן במצב זוגי אין רכיב סינוס, ושני הזנבות שווים:</p>
 <div class="formula"><span>B′ = 0 &nbsp;&nbsp;&nbsp; A = D</span></div>
-<p>במצב אי-זוגי אין רכיב קוסינוס, והזנבות הפוכים בסימן:</p>
+<p>ובמצב אי-זוגי אין רכיב קוסינוס, והזנבות הפוכים בסימן:</p>
 <div class="formula"><span>B = 0 &nbsp;&nbsp;&nbsp; A = −D</span></div>
-<p><b>החיבור בדופן הימנית, למצב זוגי.</b> בגלל הסימטריה, מה שמתקיים בדופן הימנית מתקיים גם בשמאלית, ולכן מספיק לבדוק אותה. הדרישה ש-$φ$ רציפה בדופן, כלומר ש-(8) ו-(9) נותנות שם אותו ערך:</p>
-<div class="formula" data-n="11"><span>B cos(<span class="fr"><span>ka</span><span>2</span></span>) = D e<sup>−κa/2</sup></span></div>
-<p>והדרישה שהשיפוע $φ′$ רציף באותה נקודה, כלומר שהנגזרות של (8) ו-(9) שוות שם:</p>
-<div class="formula" data-n="12"><span>−kB sin(<span class="fr"><span>ka</span><span>2</span></span>) = −κD e<sup>−κa/2</sup></span></div>
-<p>מחלקים את (12) ב-(11). $B$ ו-$D$ מתבטלים, ונשאר:</p>
-<div class="formula" data-n="13"><span>k · tan(<span class="fr"><span>ka</span><span>2</span></span>) = κ</span></div>
-<p>באותה דרך, עם סינוס במקום קוסינוס ב-(8), למצב אי-זוגי:</p>
-<div class="formula" data-n="14"><span>−k · cot(<span class="fr"><span>ka</span><span>2</span></span>) = κ</span></div>
-<p><b>חישוב האנרגיה:</b> במקרה של חלקיק כלוא, האנרגיה $E$ לא נתונה מראש. נתונים רק הבור, כלומר העומק $V<sub>0</sub>$ והרוחב $a$, והמסה $m$, והשאלה היא אילו אנרגיות אפשריות בכלל. עד עכשיו כתבנו רק את הצורה של הפתרון: לפי (10), גם $k$ וגם $κ$ תלויים ב-$E$, ולכן כל עוד $E$ לא ידועה, גם הם לא ידועים.</p>
-<p>משוואות (13) ו-(14) הן המשוואות שמהן מוצאים את $E$. כל אחת מהן היא משוואה עם נעלם אחד, $E$, ורק ערכים מסוימים מקיימים אותה: אלה הרמות.</p>
-<p>הפתרון:</p>
+<p>בזכות הסימטריה, מה שמתקיים בדופן הימנית מתקיים גם בשמאלית, ומספיק לבדוק אותה.</p>
+<p><b>החיבור בדופן הימנית, למצב זוגי.</b> $φ$ רציפה, כלומר השורה האמצעית והשורה התחתונה של (8) נותנות ב-$x = <span class="fr"><span>a</span><span>2</span></span>$ אותו ערך:</p>
+<div class="formula" data-n="10"><span>B cos(<span class="fr"><span>ka</span><span>2</span></span>) = D e<sup>−κa/2</sup></span></div>
+<p>והשיפוע $φ′$ רציף, כלומר גם הנגזרות שלהן שוות שם:</p>
+<div class="formula" data-n="11"><span>−kB sin(<span class="fr"><span>ka</span><span>2</span></span>) = −κD e<sup>−κa/2</sup></span></div>
+<p>מחלקים את (11) ב-(10). $B$ ו-$D$ מתבטלים, ונשאר:</p>
+<div class="formula" data-n="12"><span>k · tan(<span class="fr"><span>ka</span><span>2</span></span>) = κ</span></div>
+<p>באותה דרך, עם סינוס במקום קוסינוס, למצב אי-זוגי:</p>
+<div class="formula" data-n="13"><span>−k · cot(<span class="fr"><span>ka</span><span>2</span></span>) = κ</span></div>
+<p><b>חישוב האנרגיה:</b> במקרה של חלקיק כלוא, האנרגיה $E$ לא נתונה מראש. נתונים רק הבור, כלומר העומק $V<sub>0</sub>$ והרוחב $a$, והמסה $m$. לפי (9), גם $k$ וגם $κ$ תלויים ב-$E$, ולכן (12) ו-(13) הן משוואות עם נעלם אחד, $E$. רק ערכים מסוימים מקיימים אותן: אלה הרמות. כלומר האנרגיה ומידות הבור חייבות להתאים זו לזו. כשהבור נתון, התנאים קובעים את $E$. כש-$E$ נתונה, הם קובעים לאילו בורות יש מצב כלוא באנרגיה הזו.</p>
+<p><b>ומה אם הן לא מתאימות?</b> אז באנרגיה הזו אין מצב כלוא. תנאי הרציפות הם ארבע משוואות על ארבעה מקדמים, $A$, $B$, $B′$ ו-$D$, ואין בהן אף איבר שאינו מוכפל במקדם. לכן תמיד יש להן הפתרון "כולם אפס", כלומר $φ$ שווה 0 בכל מקום, וזה לא חלקיק בכלל. פתרון אחר קיים רק כשהמשוואות "מתיישרות" זו עם זו, וזה בדיוק מה ש-(12) ו-(13) בודקות. אינטואיטיבית: את הגל שבפנים כמעט תמיד אפשר לחבר בצורה חלקה לגל שבחוץ, אם מרשים לזנב לגדול לפחות בצד אחד, אבל פונקציה כזו לא ניתנת לנרמול.</p>
+<p>פיזיקלית, חלקיק בבור יכול להיות בצירוף של כמה רמות מותרות, ואז הממוצע של האנרגיה שלו יכול לצאת כל ערך שבין הרמות. אבל מדידה של האנרגיה תיתן תמיד אחת הרמות, ואף פעם לא ערך שביניהן.</p>
+<p><b>הפתרון, שלב אחר שלב:</b></p>
 <ol>
 <li>נתונים: $V<sub>0</sub>$, $a$ ו-$m$.</li>
-<li>פותרים את (13) ו-(14), ומקבלים את רמות האנרגיה.</li>
-<li>לכל רמה, מ-(10), מקבלים את $k$ ואת $κ$ שלה.</li>
-<li>מ-(11) מקבלים את $D$ ביחס ל-$B$.</li>
-<li>הנרמול קובע את הגודל של $B$, כך שההסתברות הכוללת תהיה 1.</li>
+<li>פותרים את (12) ו-(13), ומקבלים את רמות האנרגיה.</li>
+<li>לכל רמה, מ-(9), מקבלים את $k$ ואת $κ$ שלה.</li>
+<li>מ-(10) מקבלים את $D$ ביחס ל-$B$.</li>
+<li>הנרמול קובע את הגודל של $B$: סכום האינטגרלים של $|φ|²$ על שלושת האזורים חייב להיות 1. כל אחד מהם סופי, כי הזנבות דועכים.</li>
 </ol>
 <p><b>מעל הבור זה הפוך:</b> שם $E$ נתונה מבחוץ, לפי האנרגיה שבה יורים את החלקיק, ואין משוואה שבוררת אותה. לכן מעל הבור כל אנרגיה מותרת, ובתוך הבור רק רמות מסוימות.</p>
 </details>
@@ -316,19 +333,20 @@ footer a{color:var(--accent)}
 <details class="more"><summary>הפיתוח: מעבר מעל הבור ומקדם המעבר</summary>
 <p>עכשיו כל שלושת האזורים "מותרים", ובכולם הפתרון מתנודד, כמו ב-(6). נוח לכתוב אותו בגלים נעים. לחלקיק שנורה משמאל:</p>
 <p>משמאל לבור:</p>
-<div class="formula" data-n="15"><span>φ<sub>L</sub> = e<sup>ik<sub>0</sub>x</sup> + r e<sup>−ik<sub>0</sub>x</sup></span></div>
+<div class="formula" data-n="14"><span>φ<sub>L</sub> = e<sup>ik<sub>0</sub>x</sup> + r e<sup>−ik<sub>0</sub>x</sup></span></div>
 <p>בתוך הבור:</p>
-<div class="formula" data-n="16"><span>φ<sub>C</sub> = B<sub>1</sub> e<sup>ik<sub>1</sub>x</sup> + B<sub>2</sub> e<sup>−ik<sub>1</sub>x</sup></span></div>
+<div class="formula" data-n="15"><span>φ<sub>C</sub> = B<sub>1</sub> e<sup>ik<sub>1</sub>x</sup> + B<sub>2</sub> e<sup>−ik<sub>1</sub>x</sup></span></div>
 <p>מימין לבור:</p>
-<div class="formula" data-n="17"><span>φ<sub>R</sub> = t e<sup>ik<sub>0</sub>x</sup></span></div>
+<div class="formula" data-n="16"><span>φ<sub>R</sub> = t e<sup>ik<sub>0</sub>x</sup></span></div>
 <p>כאשר $k<sub>0</sub>$ שייך לחוץ ו-$k<sub>1</sub>$ לפנים. בפנים החלקיק מהיר יותר, ולכן $k<sub>1</sub>$ גדול יותר:</p>
-<div class="formula"><span>k<sub>0</sub> = <span class="fr"><span>√<span style="text-decoration:overline">2m(E − V₀)</span></span><span>ħ</span></span> &nbsp;&nbsp;&nbsp; k<sub>1</sub> = <span class="fr"><span>√<span style="text-decoration:overline">2mE</span></span><span>ħ</span></span></span></div>
+<div class="formula"><span>k<sub>0</sub> = <span class="fr"><span>√<span style="text-decoration:overline">2m(E − V₀)</span></span><span>ħ</span></span><br>k<sub>1</sub> = <span class="fr"><span>√<span style="text-decoration:overline">2mE</span></span><span>ħ</span></span></span></div>
 <ul>
 <li><b>משמאל:</b> הגל שנכנס, עם מקדם 1, והגל המוחזר, עם מקדם $r$.</li>
+<li><b>למה המקדם של הגל הנכנס הוא 1:</b> גל כזה ממשיך עד אינסוף בלי לדעוך, ולכן אי אפשר לקיים את תנאי הנרמול. במקום זה מודדים הכל ביחס לגל הנכנס. אז $|r|²$ ו-$|t|²$ הם החלק שמוחזר והחלק שעובר. חלקיק אמיתי הוא חבילת גלים, צירוף של אנרגיות קרובות, ואותה כן אפשר לנרמל.</li>
 <li><b>מימין:</b> רק הגל שעבר, עם מקדם $t$. אין שם גל שנע שמאלה, כי אין שום דבר שיחזיר אותו.</li>
 <li><b>למה כל אנרגיה מותרת:</b> כאן אין מעריכים גדלים שצריך לאפס. יש ארבעה מקדמים לא ידועים, $r$, $B<sub>1</sub>$, $B<sub>2</sub>$ ו-$t$, וארבעה תנאי רציפות, שניים בכל דופן. לכן לכל $E$ יש פתרון.</li>
 </ul>
-<p>כשפותרים את ארבעת תנאי הרציפות עבור (15), (16) ו-(17), ההסתברות לעבור יוצאת:</p>
+<p>כשפותרים את ארבעת תנאי הרציפות עבור (14), (15) ו-(16), ההסתברות לעבור יוצאת:</p>
 <div class="formula"><span>T = |t|² = <span class="fr"><span>1</span><span>1 + <span class="fr"><span>V<sub>0</sub>² sin²(k<sub>1</sub>a)</span><span>4E(E − V<sub>0</sub>)</span></span></span></span></span></div>
 <p>כשהסינוס במונה מתאפס, המעבר מלא, ו-$T$ שווה 1. זה קורה כשמתקיים:</p>
 <div class="formula"><span>k<sub>1</sub>a = nπ</span></div>

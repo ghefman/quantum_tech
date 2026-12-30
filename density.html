@@ -121,6 +121,19 @@ a.x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .mt td:first-child{font-family:"STIX Two Text",serif;font-weight:500}
 .tag2{display:inline-block;font-size:.85rem;border-radius:999px;padding:.05rem .6rem;background:var(--accent-soft);color:var(--accent);margin-inline-start:.4rem}
 
+
+details.more{border:1px solid var(--rule);border-radius:12px;background:var(--card);margin:1rem 0;padding:0 1rem}
+details.more>summary{cursor:pointer;font-weight:700;color:var(--accent);padding:.75rem 0;min-height:44px}
+details.more[open]>summary{border-bottom:1px solid var(--rule);margin-bottom:.6rem}
+.ptw{display:grid;grid-template-columns:150px 1fr;gap:1rem;align-items:center}
+@media(max-width:420px){.ptw{grid-template-columns:1fr}.ptw svg{max-width:170px;margin:0 auto}}
+.g4{display:grid;grid-template-columns:repeat(4,auto);gap:.1em .7em;padding:.2em .45em;text-align:center;font-size:.85em}
+.g4 .hl{color:var(--accent);font-weight:700}
+.toc{background:var(--card);border-radius:12px;padding:.7rem 1rem;margin:0 0 1.2rem}
+.toc ol{margin:.3rem 0 0;padding-inline-start:1.4rem;columns:2;column-gap:1.5rem}
+.toc a{color:var(--accent);text-decoration:none}
+.toc a:hover{text-decoration:underline}
+@media (max-width:420px){.toc ol{columns:1}}
 footer a{color:var(--accent)}
 </style>
 </head>
@@ -130,8 +143,20 @@ footer a{color:var(--accent)}
 
 <h1>מטריצת הצפיפות</h1>
 <p class="sub">איך מתארים מצב שאנחנו מכירים רק סטטיסטית, ולמה סופרפוזיציה היא לא "חצי-חצי"</p>
+<nav class="toc" aria-label="תוכן העמוד"><b>בעמוד הזה</b>
+<ol>
+<li><a href="#boxes">שתי קופסאות שנראות אותו דבר</a></li>
+<li><a href="#def">ההגדרה</a></li>
+<li><a href="#examples">דוגמאות</a></li>
+<li><a href="#measure">איך מחשבים מדידה מ-ρ</a></li>
+<li><a href="#bloch">כדור בלוך</a></li>
+<li><a href="#recipes">אותה מטריצה, מתכונים שונים</a></li>
+<li><a href="#origins">מאיפה מגיעים מצבים מעורבים</a></li>
+<li><a href="#gate">שער על מצב מעורב</a></li>
+</ol></nav>
 
-<h2>שתי קופסאות שנראות אותו דבר</h2>
+
+<h2 id="boxes">שתי קופסאות שנראות אותו דבר</h2>
 <p>נניח שיש שתי קופסאות מלאות ספינים:</p>
 <ul>
 <li><b>קופסה א':</b> כל הספינים במצב $|+⟩$, סופרפוזיציה שווה של $|0⟩$ ו-$|1⟩$.</li>
@@ -140,7 +165,7 @@ footer a{color:var(--accent)}
 <p>מודדים לאורך z: בשתי הקופסאות יוצא חצי $+1$ וחצי $−1$. האם הן אותו דבר? <b>לא.</b> מודדים לאורך x: קופסה א' נותנת תמיד $+1$, וקופסה ב' עדיין חצי-חצי. סופרפוזיציה היא לא "חוסר ידיעה". יש בה משהו נוסף: הפאזה בין הרכיבים.</p>
 <p>למצב כמו בקופסה א' קוראים <b>מצב טהור</b>: אפשר לתאר אותו בווקטור אחד. למצב כמו בקופסה ב' קוראים <b>מצב מעורב</b>: תערובת סטטיסטית של כמה מצבים. וקטור אחד כבר לא מספיק כדי לתאר אותו. צריך אובייקט חדש.</p>
 
-<h2>ההגדרה</h2>
+<h2 id="def">ההגדרה</h2>
 <p><b>מטריצת הצפיפות</b> היא ממוצע משוקלל של המצבים שבתערובת:</p>
 <div class="formula">ρ = Σ p<sub>i</sub> |ψ<sub>i</sub>⟩⟨ψ<sub>i</sub>|</div>
 <div class="key">
@@ -154,7 +179,7 @@ footer a{color:var(--accent)}
 <li><b>מחוץ לאלכסון</b> (<b>coherences</b>): הקשר בין הרכיבים, כולל הפאזה היחסית. הם אלה שמבדילים סופרפוזיציה מתערובת.</li>
 </ul>
 
-<h2>דוגמאות</h2>
+<h2 id="examples">דוגמאות</h2>
 <div class="ex2">
 <div>
 <h3>קופסה א': $|+⟩$ <span class="tag2">טהור</span></h3>
@@ -170,7 +195,7 @@ footer a{color:var(--accent)}
 </div>
 </div>
 
-<h2>איך מחשבים מדידה מ-ρ</h2>
+<h2 id="measure">איך מחשבים מדידה מ-ρ</h2>
 <ul>
 <li><b>לאורך z:</b> קוראים ישר מהאלכסון. האיבר העליון הוא ההסתברות ל-$+1$, והתחתון ל-$−1$.</li>
 <li><b>לאורך x ו-y:</b> קוראים מהאיבר שמחוץ לאלכסון. החלק הממשי שלו, כפול 2, הוא ממוצע המדידה לאורך x. החלק המדומה שלו, כפול $−2$, הוא ממוצע המדידה לאורך y.</li>
@@ -179,7 +204,7 @@ footer a{color:var(--accent)}
 <p>מהממוצע עוברים להסתברות. אם $⟨A⟩$ הוא ממוצע המדידה לאורך ציר מסוים, ההסתברות לקבל $+1$ לאורך אותו ציר היא:</p>
 <div class="formula">P(+1) = <span class="fr"><span>1 + ⟨A⟩</span><span>2</span></span></div>
 
-<h2>כדור בלוך: טהור על הקליפה, מעורב בפנים</h2>
+<h2 id="bloch">כדור בלוך: טהור על הקליפה, מעורב בפנים</h2>
 <p>כל מטריצת צפיפות של קיוביט אפשר לכתוב בעזרת וקטור בלוך $n$:</p>
 <div class="rho">ρ = ½ <span class="mat"><span class="g2"><span>1 + n<sub>z</sub></span><span>n<sub>x</sub> − i n<sub>y</sub></span><span>n<sub>x</sub> + i n<sub>y</sub></span><span>1 − n<sub>z</sub></span></span></span></div>
 <p>שלושת הרכיבים של $n$ הם שוב <a class="x" href="operators.html#expect">ממוצעי המדידה</a> לאורך x, y, z. ההבדל: עכשיו $n$ יכול להיות <b>קצר מ-1</b>.</p>
@@ -217,19 +242,22 @@ footer a{color:var(--accent)}
 </section>
 <p>נסה להתחיל ב-$|+⟩$ ולקצר את החץ: הקוהרנטיות מחוץ לאלכסון קטנות, והמדידה לאורך x הופכת אקראית יותר ויותר. האלכסון, כלומר המדידה לאורך z, לא משתנה בכלל.</p>
 
-<h2>אותה מטריצה, מתכונים שונים</h2>
+<h2 id="recipes">אותה מטריצה, מתכונים שונים</h2>
 <p>תערובת של חצי $|0⟩$ וחצי $|1⟩$ נותנת $ρ = I/2$. גם תערובת של חצי $|+⟩$ וחצי $|−⟩$ נותנת בדיוק $I/2$. שני מתכונים שונים לגמרי, אותה מטריצה.</p>
 <p>והמסקנה החשובה: <b>אין שום מדידה שמבדילה ביניהם.</b> כל ההסתברויות מחושבות מ-ρ בלבד. לכן ρ היא כל מה שאפשר לדעת על המצב, והדרך שבה הוא הוכן לא משנה.</p>
 
-<h2>מאיפה מגיעים מצבים מעורבים</h2>
+<h2 id="origins">מאיפה מגיעים מצבים מעורבים</h2>
 <ul>
 <li><b>מקור לא מושלם:</b> מכשיר שמכין לפעמים $|0⟩$ ולפעמים $|1⟩$, באקראי.</li>
 <li><b>מידע "באיזה מסלול" שאף אחד לא קרא:</b> בניסוי שני החרכים, אם משהו בסביבה "רשם" באיזה חרך הפוטון עבר, הפוטון כבר לא בסופרפוזיציה של שני המסלולים אלא בתערובת שלהם. הקוהרנטיות נעלמת, ואיתה הפסים.</li>
 <li><b>רעש מהסביבה (דקוהרנטיות):</b> כך קיוביט אמיתי מאבד את הקוונטיות שלו עם הזמן. החץ מתקצר לכיוון המרכז, וזו אחת הבעיות המרכזיות בבניית מחשב קוונטי.</li>
 </ul>
 
-<h2>שער על מצב מעורב</h2>
+<h2 id="gate">שער על מצב מעורב</h2>
 <p>שער $U$ פועל על כל אחד מהמצבים שבתערובת, ולכן $ρ → UρU<sup>†</sup>$. על הכדור זה אותו סיבוב כמו תמיד, רק שהחץ קצר: הוא מסתובב, אבל האורך שלו לא משתנה. שערים לא הופכים מצב מעורב לטהור, ולא להפך.</p>
+
+
+<p class="next" style="margin-top:2rem;font-size:1.05rem"><b>המשך:</b> <a class="x" href="entanglement.html">שזירה: זוג קיוביטים</a></p>
 
 <footer><a href="index.html">← חזרה לכל העמודים</a></footer>
 </main>

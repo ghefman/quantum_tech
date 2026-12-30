@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>תיקון שגיאות: קוד שלושת הקיוביטים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Secular+One&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFBFE; --ink:#1B1E4B; --muted:#5A5F86; --accent:#4F5BD5; --accent-soft:#ECEEFE;
+  --rule:#DADDF0; --card:#FFFFFF;
+  --c0:#C2543A; --c1:#0E7C6E; --th:#4F5BD5; --ph:#8A3FB8; --al:#A0620C; --pt:#3A3F8F;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#12142E; --ink:#E8E9F7; --muted:#A3A7CF; --accent:#8E97FF; --accent-soft:#1E2250;
+    --rule:#2A2E5A; --card:#181B3C;
+    --c0:#F08E74; --c1:#5FD0BE; --th:#8E97FF; --ph:#D19BF2; --al:#F2B05A; --pt:#C9CCFF; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#12142E; --ink:#E8E9F7; --muted:#A3A7CF; --accent:#8E97FF; --accent-soft:#1E2250;
+  --rule:#2A2E5A; --card:#181B3C;
+  --c0:#F08E74; --c1:#5FD0BE; --th:#8E97FF; --ph:#D19BF2; --al:#F2B05A; --pt:#C9CCFF; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Frank Ruhl Libre","David Libre",Georgia,serif;font-size:1.08rem;line-height:1.75}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.15rem 4rem}
+h3{font-family:"Secular One",sans-serif;font-weight:400;font-size:1.2rem;color:var(--accent);margin:1.8rem 0 .3rem}
+h1,h2{font-family:"Secular One","Frank Ruhl Libre",sans-serif;font-weight:400;line-height:1.25}
+h1{font-size:2rem;margin:.4rem 0 .3rem}
+h2{font-size:1.5rem;margin:2.6rem 0 .6rem;padding-bottom:.35rem;border-bottom:2px solid var(--accent)}
+p{margin:.55rem 0}
+.sub{color:var(--muted);margin:0 0 1.2rem}
+.m{font-family:"STIX Two Text","Cambria Math",serif;white-space:nowrap;unicode-bidi:isolate}
+.en{font-family:"STIX Two Text",Georgia,serif;font-size:.88em;color:var(--muted);unicode-bidi:isolate}
+.formula{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:clamp(1.15rem,4.6vw,1.6rem);
+  margin:1rem 0 .4rem;padding:.8rem .4rem;background:var(--card);border:1px solid var(--rule);border-radius:12px;overflow-x:auto;white-space:nowrap}
+.formula .a{color:var(--al)} .formula .p{color:var(--ph)} .formula .t{color:var(--th)}
+.formula sup{font-size:.62em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 .1em}
+.fr>span{font-size:.88em;padding:0 .12em}
+.fr>span:first-child{border-bottom:1px solid currentColor}
+.key{display:grid;grid-template-columns:auto 1fr;gap:.25rem .8rem;margin:.6rem 0 1rem;font-size:1rem}
+.key .sym{direction:ltr;font-family:"STIX Two Text",serif;font-size:1.1rem;text-align:center}
+.stage{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:1rem .9rem 1.1rem;margin:1.2rem 0}
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;align-items:center;direction:ltr}
+.views svg{width:100%;height:auto;display:block}
+.cap{direction:rtl;text-align:center;color:var(--muted);font-size:.95rem;margin-top:-.2rem}
+.ctrl{display:grid;grid-template-columns:auto 1fr 3.4rem;gap:.55rem .8rem;align-items:center;margin:1rem 0 .4rem;font-size:1rem}
+.ctrl label{white-space:nowrap}
+.ctrl output{direction:ltr;font-family:"STIX Two Text",serif;text-align:left}
+.ctrl input[type=range]{width:100%}
+#lt{color:var(--th)} #lp{color:var(--ph)} #la{color:var(--al)}
+.live{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:clamp(1rem,4vw,1.25rem);margin:.6rem 0;overflow-x:auto;white-space:nowrap}
+.live .a{color:var(--al)} .live .p{color:var(--ph)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.6rem 0}
+.cards div{background:var(--accent-soft);border-radius:8px;padding:.4rem .8rem}
+.cards small{display:block;color:var(--muted);font-size:.9rem}
+.cards b{font-family:"STIX Two Text",serif;font-size:1.4rem;font-weight:500}
+.presets{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem;align-items:center}
+.presets span{color:var(--muted);font-size:.95rem}
+.presets button{font-family:"STIX Two Text",serif;font-size:1rem;padding:.25rem .7rem;border-radius:8px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;direction:ltr}
+.presets button[dir="rtl"]{direction:rtl;font-family:"Frank Ruhl Libre",serif}
+.presets button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bdesc{text-align:center;min-height:1.9em;margin:.5rem 0 .2rem;font-size:1.05rem}
+.note{background:var(--accent-soft);border-radius:8px;padding:.75rem .95rem;margin:1rem 0}
+.wrap{overflow-x:auto;margin:.8rem 0}
+table{border-collapse:collapse;width:100%;font-size:1rem}
+th{font-family:"Secular One",sans-serif;font-weight:400;color:var(--muted);text-align:right;padding:.45rem;border-bottom:2px solid var(--accent)}
+td{padding:.45rem;border-bottom:1px solid var(--rule)}
+ol{padding-inline-start:1.4rem} li{margin:.35rem 0}
+footer{margin-top:3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--rule);padding-top:1rem}
+a.x{color:var(--accent);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+a.x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mat{display:inline-flex;align-items:stretch;vertical-align:middle;direction:ltr}
+.mat::before,.mat::after{content:"";width:.32em;border:1.6px solid currentColor}
+.mat::before{border-right:0;border-radius:.7em 0 0 .7em}
+.mat::after{border-left:0;border-radius:0 .7em .7em 0}
+.g2{display:grid;grid-template-columns:repeat(2,auto);gap:.15em .9em;padding:.2em .45em;text-align:center;font-size:.85em}
+.cases{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:1rem}
+.cases td,.cases th{padding:.45rem;border-bottom:1px solid var(--rule);text-align:right;vertical-align:top}
+.cases th{font-family:"Secular One",sans-serif;font-weight:400;color:var(--muted);border-bottom:2px solid var(--accent)}
+.nread{display:grid;grid-template-columns:1fr;gap:.5rem;margin:.7rem 0}
+.nread>div{background:var(--accent-soft);border-radius:8px;padding:.45rem .7rem}
+.nread small{display:block;color:var(--muted);font-size:.9rem}
+.nv{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:1.05rem;margin-top:.2rem;white-space:nowrap;overflow-x:auto}
+.nv .mat .g2{font-size:.95em}
+.btns{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin:.8rem 0 .2rem}
+.btns button{font-family:"Frank Ruhl Libre",serif;font-size:1.02rem;padding:.3rem .85rem;border-radius:8px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.btns button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+.btns button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.7rem 0}
+.cards3 div{background:var(--accent-soft);border-radius:8px;padding:.4rem .6rem;text-align:center}
+.cards3 small{display:block;color:var(--muted);font-size:.85rem;line-height:1.3}
+.cards3 b{font-family:"STIX Two Text",serif;font-size:1.3rem;font-weight:500;direction:ltr;display:block}
+@media (max-width:420px){.cards3{grid-template-columns:1fr}}
+
+.cmp td:first-child{color:var(--muted);white-space:nowrap}
+.grp{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;justify-content:center;margin:.55rem 0}
+.grp>span{color:var(--muted);font-size:.95rem;margin-inline-end:.2rem}
+.grp button{font-family:"Frank Ruhl Libre",serif;font-size:1rem;padding:.25rem .75rem;border-radius:8px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.grp button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+.grp button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#plot{width:100%;height:auto;display:block;max-width:30rem;margin:.3rem auto 0}
+
+.ex2{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.8rem;margin:1rem 0}
+.ex2>div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:.8rem .9rem}
+.ex2 h3{margin:.1rem 0 .4rem}
+.rho{direction:ltr;text-align:center;font-family:"STIX Two Text",serif;font-size:1.15rem;margin:.5rem 0;white-space:nowrap}
+.rho .g2{font-size:.95em}
+.mt{width:100%;border-collapse:collapse;font-size:.98rem;margin:.4rem 0}
+.mt th,.mt td{padding:.3rem .35rem;border-bottom:1px solid var(--rule);text-align:center}
+.mt th{font-family:"Secular One",sans-serif;font-weight:400;color:var(--muted);border-bottom:2px solid var(--accent)}
+.mt td:first-child{font-family:"STIX Two Text",serif;font-weight:500}
+.tag2{display:inline-block;font-size:.85rem;border-radius:999px;padding:.05rem .6rem;background:var(--accent-soft);color:var(--accent);margin-inline-start:.4rem}
+
+
+details.more{border:1px solid var(--rule);border-radius:12px;background:var(--card);margin:1rem 0;padding:0 1rem}
+details.more>summary{cursor:pointer;font-weight:700;color:var(--accent);padding:.75rem 0;min-height:44px}
+details.more[open]>summary{border-bottom:1px solid var(--rule);margin-bottom:.6rem}
+.ptw{display:grid;grid-template-columns:150px 1fr;gap:1rem;align-items:center}
+@media(max-width:420px){.ptw{grid-template-columns:1fr}.ptw svg{max-width:170px;margin:0 auto}}
+.g4{display:grid;grid-template-columns:repeat(4,auto);gap:.1em .7em;padding:.2em .45em;text-align:center;font-size:.85em}
+.g4 .hl{color:var(--accent);font-weight:700}
+.toc{background:var(--card);border-radius:12px;padding:.7rem 1rem;margin:0 0 1.2rem}
+.toc ol{margin:.3rem 0 0;padding-inline-start:1.4rem;columns:2;column-gap:1.5rem}
+.toc a{color:var(--accent);text-decoration:none}
+.toc a:hover{text-decoration:underline}
+@media (max-width:420px){.toc ol{columns:1}}
+.formula[data-n]{position:relative;padding-left:2.8rem;padding-right:2.8rem}
+.formula[data-n]::before{content:"(" attr(data-n) ")";position:absolute;left:.6rem;top:50%;transform:translateY(-50%);font-family:"Frank Ruhl Libre",serif;font-size:.85rem;color:var(--muted)}
+.ctrl output .fr{font-size:.85em}
+.tt{direction:ltr;margin:.6rem 0;font-family:"STIX Two Text",serif;font-size:.95rem}
+.ttr{display:grid;grid-template-columns:2.6rem repeat(8,1fr);text-align:center;border-bottom:1px solid var(--rule)}
+.ttr span{padding:.2rem 0}
+.tth{color:var(--muted)}
+.tt .v1{color:var(--ph);font-weight:700}
+.tt .v0{color:var(--muted)}
+#pst,#psg{white-space:normal;line-height:2}
+@media (max-width:420px){.tt{font-size:.8rem}.ttr{grid-template-columns:2.2rem repeat(8,1fr)}}
+#steps button:disabled{opacity:.4;cursor:default}
+#qs .cards3{grid-template-columns:repeat(3,1fr)}
+#qs .cards3 div{padding:.35rem .3rem}
+#qs .cards3 small{font-size:.78rem}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main id="doc">
+<p style="margin:0 0 .4rem;font-size:.95rem"><a href="index.html" style="color:var(--accent)">← כל העמודים</a></p>
+
+<h1>תיקון שגיאות: קוד שלושת הקיוביטים</h1>
+<p class="sub">איך מגינים על קיוביט מרעש בעזרת קיוביטים נוספים, ואיך מגלים איפה הייתה השגיאה בלי למדוד את המידע עצמו</p>
+<nav class="toc" aria-label="תוכן העמוד"><b>בעמוד הזה</b>
+<ol>
+<li><a href="#problem">הבעיה: אי אפשר פשוט להעתיק</a></li>
+<li><a href="#encode">הקידוד: שלושה קיוביטים, קיוביט לוגי אחד</a></li>
+<li><a href="#error">שגיאה, והתסמונת שהיא משאירה</a></li>
+<li><a href="#ancilla">איך מודדים זוגיות בלי להקריס</a></li>
+<li><a href="#sim">הדמיה</a></li>
+<li><a href="#continuous">שגיאה חלקית הופכת לשגיאה שלמה</a></li>
+<li><a href="#limits">מה הקוד הזה לא מתקן</a></li>
+</ol></nav>
+
+<h2 id="problem">הבעיה: אי אפשר פשוט להעתיק</h2>
+<p>בתקשורת קלאסית, הדרך הפשוטה ביותר להגן על ביט היא לשלוח אותו שלוש פעמים: 0 הופך ל-000 ו-1 ל-111. אם ביט אחד התהפך בדרך, למשל התקבל 010, הרוב מנצח, ומבינים שנשלח 0.</p>
+<p>בקיוביט זה לא עובד ישירות, משתי סיבות:</p>
+<ul>
+<li>אי אפשר להעתיק מצב קוונטי לא ידוע (משפט אי-השכפול). אין שער שהופך $α|0⟩ + β|1⟩$ לשלושה עותקים שלו.</li>
+<li>כדי להפעיל "הרוב מנצח" צריך לקרוא את הביטים. מדידה של הקיוביטים מקריסה את הסופרפוזיציה, ואת α ו-β אי אפשר לשחזר.</li>
+</ul>
+<p>הפתרון עוקף את שתי הבעיות: לא מעתיקים את המצב אלא שוזרים אותו, ולא מודדים את הקיוביטים אלא רק שאלות של "האם שניים מהם שווים".</p>
+
+<h2 id="encode">הקידוד: שלושה קיוביטים, קיוביט לוגי אחד</h2>
+<p>מתחילים מקיוביט במצב כלשהו, עם מקדמים α ו-β. <b>זה המצב שאנחנו רוצים לשמור ולהעביר בלי שגיאות.</b> לא צריך לדעת מה α ו-β, והקוד עובד לכל מצב. מוסיפים שני קיוביטים ב-$|0⟩$, ושני שערי CNOT מהקיוביט הראשון לכל אחד מהם נותנים:</p>
+<div class="formula" data-n="1" id="eq1">α|0⟩ + β|1⟩<br>⟶&nbsp; α|000⟩ + β|111⟩</div>
+<p>זה לא שלושה עותקים: שלושה עותקים היו מכפלה של שלושה מצבים זהים, עם שמונה איברים. כאן יש רק שני איברים, והקיוביטים שזורים. המידע, α ו-β, לא יושב באף קיוביט לבדו אלא במצב המשותף. קוראים לזה <b>קיוביט לוגי</b>: $|000⟩$ משחק את התפקיד של 0 לוגי, ו-$|111⟩$ של 1 לוגי.</p>
+
+<h2 id="error">שגיאה, והתסמונת שהיא משאירה</h2>
+<p>נניח שרעש הפך את הקיוביט הראשון (שגיאת היפוך ביט, שער X). כל איבר במצב <a class="x" href="#eq1">(1)</a> מתהפך בספרה הראשונה:</p>
+<div class="formula">α|100⟩ + β|011⟩</div>
+<p>עכשיו שואלים שתי שאלות: האם הקיוביטים 1 ו-2 שווים, והאם הקיוביטים 2 ו-3 שווים. כל שאלה כזו היא מדידה של מכפלת שני אופרטורי Z, $Z<sub>1</sub>Z<sub>2</sub>$ או $Z<sub>2</sub>Z<sub>3</sub>$. התשובה +1 פירושה "שווים", ו-<bdi dir="ltr">−1</bdi> פירושה "שונים".</p>
+<p>הנקודה החשובה: בשני האיברים, $|100⟩$ וגם $|011⟩$, התשובות זהות. קיוביטים 1 ו-2 שונים בשניהם, וקיוביטים 2 ו-3 שווים בשניהם. לכן המדידה עונה על השאלה בוודאות ולא צריכה "לבחור" בין α ל-β. הסופרפוזיציה נשארת שלמה.</p>
+<p>זוג התשובות נקרא <b>תסמונת</b> (syndrome), והוא מצביע על הקיוביט שהשתבש:</p>
+<div class="wrap"><table class="mt">
+<thead><tr><th>Z<sub>1</sub>Z<sub>2</sub></th><th>Z<sub>2</sub>Z<sub>3</sub></th><th>האבחנה</th><th>התיקון</th></tr></thead>
+<tbody>
+<tr><td><bdi dir="ltr">+1</bdi></td><td><bdi dir="ltr">+1</bdi></td><td>אין שגיאה</td><td>כלום</td></tr>
+<tr><td><bdi dir="ltr">−1</bdi></td><td><bdi dir="ltr">+1</bdi></td><td>קיוביט 1 שונה משכניו</td><td>X על קיוביט 1</td></tr>
+<tr><td><bdi dir="ltr">−1</bdi></td><td><bdi dir="ltr">−1</bdi></td><td>קיוביט 2 שונה משני השכנים</td><td>X על קיוביט 2</td></tr>
+<tr><td><bdi dir="ltr">+1</bdi></td><td><bdi dir="ltr">−1</bdi></td><td>קיוביט 3 שונה משכניו</td><td>X על קיוביט 3</td></tr>
+</tbody></table></div>
+<p>זה בדיוק "הרוב מנצח", אבל בלי לדעת מה הרוב. התסמונת אומרת רק <i>איזה</i> קיוביט יוצא דופן, ולא מה הערך שלו. היפוך נוסף של אותו קיוביט מחזיר את המצב <a class="x" href="#eq1">(1)</a>.</p>
+
+<h2 id="ancilla">איך מודדים זוגיות בלי להקריס</h2>
+<p>אין מכשיר שמודד ישירות "האם שני קיוביטים שווים". לכן מוסיפים קיוביט עזר (ancilla) במצב $|0⟩$, ומפעילים עליו שני שערי CNOT: אחד שנשלט על ידי קיוביט 1, ואחד שנשלט על ידי קיוביט 2.</p>
+
+<svg id="circ1" viewBox="0 0 320 150" aria-label="מדידת Z1Z2 עם קיוביט עזר" style="width:100%;max-width:24rem;display:block;margin:.6rem auto;direction:ltr"></svg>
+
+<p>כל CNOT מוסיף לקיוביט העזר את הערך של הקיוביט השולט, בחיבור מודולו 2 (XOR). אחרי שני השערים, קיוביט העזר מחזיק 0 אם קיוביטים 1 ו-2 שווים, ו-1 אם הם שונים. זו בדיוק התשובה לשאלה $Z<sub>1</sub>Z<sub>2</sub>$.</p>
+<p>למה זה לא מקריס את המידע? כי כל עוד הייתה לכל היותר שגיאה אחת, בכל האיברים של המצב התשובה זהה. אחרי היפוך של קיוביט 1, למשל, קיוביטים 1 ו-2 שונים גם ב-$|100⟩$ וגם ב-$|011⟩$. לכן קיוביט העזר מקבל ערך אחד מוגדר, לא נשזר עם קיוביטי המידע, ומדידה שלו נותנת את התשובה בלי לגעת ב-α וב-β.</p>
+
+<details class="more"><summary>החישוב המלא</summary>
+<p>על כל מצב בסיס, שני ה-CNOT כותבים בקיוביט העזר את ה-XOR של שני הקיוביטים השולטים:</p>
+<div class="formula" data-n="2" id="eq2">|q<sub>1</sub>q<sub>2</sub>q<sub>3</sub>⟩|0⟩<br>⟶&nbsp; |q<sub>1</sub>q<sub>2</sub>q<sub>3</sub>⟩|q<sub>1</sub> ⊕ q<sub>2</sub>⟩</div>
+<p>מפעילים את <a class="x" href="#eq2">(2)</a> על המצב שאחרי השגיאה, כלומר <bdi dir="ltr">α|100⟩ + β|011⟩</bdi>. בשני האיברים $q<sub>1</sub> ⊕ q<sub>2</sub>$ שווה 1, ולכן קיוביט העזר יוצא כגורם משותף:</p>
+<div class="formula">(α|100⟩ + β|011⟩)|1⟩</div>
+<p>זה מצב מכפלה: קיוביט העזר במצב מוגדר, 1, וקיוביטי המידע לא השתנו. אילו בשני האיברים היו ערכי זוגיות שונים, קיוביט העזר היה מקבל ערך אחר בכל איבר ונשזר, והמדידה שלו הייתה בוחרת איבר אחד ומקריסה את הסופרפוזיציה.</p>
+</details>
+
+<p>לשאלה השנייה, $Z<sub>2</sub>Z<sub>3</sub>$, לוקחים קיוביט עזר שני ומפעילים עליו CNOT מקיוביט 2 ומקיוביט 3. בסך הכול:</p>
+
+<svg id="circ" viewBox="0 0 340 200" aria-label="מעגל מדידת התסמונת" style="width:100%;max-width:28rem;display:block;margin:.6rem auto;direction:ltr"></svg>
+
+<p>בסוף מודדים את שני קיוביטי העזר בלבד, ואת קיוביטי המידע לא מודדים אף פעם. לפי התוצאה מפעילים X על הקיוביט המתאים, ומחזירים את קיוביטי העזר ל-$|0⟩$ לסבב הבא.</p>
+
+<h2 id="sim">הדמיה</h2>
+<div class="stage" id="qs">
+  <div class="ctrl"><label for="th">המצב לקידוד</label><input type="range" id="th" min="0" max="90" step="5" value="35"></div>
+  <div class="live" id="lq"></div>
+  <div class="grp" id="eb"><span>הרעש:</span>
+    <button data-e="none" aria-pressed="false">בלי</button><button data-e="x1" aria-pressed="true">היפוך ב-1</button><button data-e="x2" aria-pressed="false">היפוך ב-2</button><button data-e="x3" aria-pressed="false">היפוך ב-3</button><button data-e="rot" aria-pressed="false">סיבוב קטן ב-1</button><button data-e="x12" aria-pressed="false">היפוך ב-1 וב-2</button></div>
+  <svg id="tl" viewBox="0 0 360 190" aria-label="המעגל, עם המיקום הנוכחי בזמן" style="width:100%;max-width:30rem;display:block;margin:.6rem auto 0;direction:ltr"></svg>
+  <div class="ctrl"><label for="ts">ציר הזמן</label><input type="range" id="ts" min="0" max="4" step="1" value="0"></div>
+  <p class="bdesc" id="stg"></p>
+  <div class="live" id="st"></div>
+  <svg id="bars" viewBox="0 0 340 170" aria-hidden="true" style="width:100%;max-width:30rem;display:block;margin:.3rem auto 0;direction:ltr"></svg>
+  <div class="cards3">
+    <div><small>Z<sub>1</sub>Z<sub>2</sub></small><b id="s1">—</b></div>
+    <div><small>Z<sub>2</sub>Z<sub>3</sub></small><b id="s2">—</b></div>
+    <div><small>האם המצב שוחזר?</small><b id="ok">—</b></div>
+  </div>
+  <p class="bdesc" id="msg"></p>
+  <div class="btns"><button id="reroll" style="display:none">מדידה חוזרת</button></div>
+  <p class="cap">מה בהדמיה: הסליידר העליון קובע את α ו-β של הקיוביט שמקודדים. "ציר הזמן" מזיז את הרגע במעגל: המקום הנוכחי מודגש בציור, והעמודות מראות את ההסתברויות של שמונת מצבי הבסיס של קיוביטי המידע באותו רגע. הכרטיסים מתמלאים אחרי מדידת התסמונת. ב"סיבוב קטן ב-1" תוצאת המדידה אקראית, ו"מדידה חוזרת" מגרילה אותה מחדש.</p>
+</div>
+<p>נסו את "היפוך ב-1 וב-2": התסמונת מצביעה על קיוביט 3, כי הוא עכשיו המיעוט. התיקון הופך אותו, ומתקבל $β|000⟩ + α|111⟩$. הקוד לא קרס, אבל הוא "תיקן" לכיוון הלא נכון, והקיוביט הלוגי התהפך. כמו בגרסה הקלאסית, הקוד מניח שגיאה אחת לכל היותר.</p>
+
+<h2 id="continuous">שגיאה חלקית הופכת לשגיאה שלמה</h2>
+<p>רעש אמיתי לא תמיד הופך קיוביט לגמרי. לפעמים הוא רק מסובב אותו מעט. אחרי סיבוב קטן בזווית ε של קיוביט 1, המצב הוא סופרפוזיציה של "לא קרה כלום" ו"קרה היפוך":</p>
+<div class="formula">cos ε (α|000⟩ + β|111⟩)<br>− i sin ε (α|100⟩ + β|011⟩)</div>
+<p>מדידת התסמונת מכריחה את הטבע לבחור. בהסתברות $cos<sup>2</sup> ε$, קרובה ל-1, יוצא "אין שגיאה" והמצב קורס לחלק הראשון, שהוא בדיוק המצב המקורי. בהסתברות $sin<sup>2</sup> ε$ יוצא "קיוביט 1", המצב קורס לחלק השני, וה-X מתקן אותו. בשני המקרים המצב חוזר בשלמותו.</p>
+<p>זה אחד הרעיונות העמוקים בתיקון שגיאות קוונטי: רצף אינסופי של שגיאות אפשריות הופך, על ידי המדידה, לבחירה בין מספר סופי של שגיאות בדידות, ואותן יודעים לתקן. בהדמיה אפשר לראות את זה עם "סיבוב קטן ב-1".</p>
+
+<h2 id="limits">מה הקוד הזה לא מתקן</h2>
+<h3>שתי שגיאות</h3>
+<p>נניח שכל קיוביט מתהפך בהסתברות p, בלי קשר לשני האחרים. הקוד מתקן היפוך של קיוביט אחד, ולכן הוא נכשל רק כששניים או שלושה קיוביטים מתהפכים באותו סבב. יש שלושה זוגות של קיוביטים, ולכל זוג הסתברות של בערך $p<sup>2</sup>$ ששניהם יתהפכו, ולכן הקוד נכשל בהסתברות של בערך $3p<sup>2</sup>$. כש-p קטן, זה הרבה פחות מ-p: עבור p של 1%, הקיוביט הלוגי נכשל בערך ב-0.03% מהפעמים. הקוד משתלם כל עוד p קטן מחצי.</p>
+<h3>שגיאת פאזה</h3>
+<p>שגיאה מסוג אחר, Z, לא הופכת ביטים אלא את הסימן בין האיברים: $α|000⟩ + β|111⟩$ הופך ל-$α|000⟩ − β|111⟩$. בדיקות הזוגיות ב-Z לא רואות את זה בכלל, כי הסימן לא משנה אף ערך של ביט. כאן נכנס הרעיון שהסימן נראה רק בבסיס אחר (ראו <a class="x" href="basis-parallel.html">העמוד על שזירה בבסיס אחר</a>). אם מקודדים ב-$|+++⟩$ ו-$|−−−⟩$ במקום $|000⟩$ ו-$|111⟩$, שגיאת פאזה הופכת $|+⟩$ ל-$|−⟩$, ובדיקות זוגיות בבסיס X, כמו $X<sub>1</sub>X<sub>2</sub>$, תופסות אותה באותה שיטה.</p>
+<h3>שני הסוגים יחד</h3>
+<p>קוד שור משלב את שני הרעיונות: כל אחד משלושת הקיוביטים של קוד הפאזה מקודד בעצמו בשלושה קיוביטים נגד היפוכי ביט. בסך הכול תשעה קיוביטים פיזיים לקיוביט לוגי אחד, והקוד מתקן כל שגיאה בקיוביט בודד, X, Z או שילוב שלהן. קודים מודרניים, כמו קוד המשטח (surface code), בנויים על אותו עיקרון של בדיקות זוגיות, על רשת דו-ממדית של קיוביטים.</p>
+
+<footer><a href="index.html">← חזרה לכל העמודים</a></footer>
+</main>
+
+<script>
+(function(){
+  var doc=document.getElementById('doc');
+  doc.innerHTML=doc.innerHTML.replace(/\$([^$]+)\$/g,'<bdi dir="ltr" class="m">$1</bdi>');
+})();
+</script>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg',F='"STIX Two Text",Georgia,serif';
+  function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+  function tx(p,x,y,s,col,size,anc){var t=el('text',{x:x,y:y,fill:col,'font-family':F,'font-size':size||14,'text-anchor':anc||'middle','dominant-baseline':'central'},p);t.textContent=s;return t;}
+  function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+  // ---------- circuit
+  (function(){
+    var sv=document.getElementById('circ'),ink=css('--ink'),mut=css('--muted'),A=css('--th'),B=css('--al');
+    var ys=[25,60,95,140,175],labs=['q₁','q₂','q₃','a₁ |0⟩','a₂ |0⟩'],x0=62,x1=300;
+    ys.forEach(function(y,i){el('line',{x1:x0,y1:y,x2:i>2?268:x1,y2:y,stroke:i>2?B:ink,'stroke-width':1.5},sv);tx(sv,x0-6,y,labs[i],i>2?B:ink,13,'end');});
+    function cnot(x,c,t){el('line',{x1:x,y1:ys[c],x2:x,y2:ys[t]+9,stroke:ink,'stroke-width':1.5},sv);el('circle',{cx:x,cy:ys[c],r:4.5,fill:ink},sv);
+      el('circle',{cx:x,cy:ys[t],r:9,fill:'none',stroke:ink,'stroke-width':1.5},sv);el('line',{x1:x-9,y1:ys[t],x2:x+9,y2:ys[t],stroke:ink,'stroke-width':1.5},sv);}
+    cnot(105,0,3);cnot(145,1,3);cnot(195,1,4);cnot(235,2,4);
+    [3,4].forEach(function(i){var y=ys[i];el('rect',{x:268,y:y-13,width:30,height:26,rx:3,fill:'none',stroke:B,'stroke-width':1.5},sv);
+      el('path',{d:'M273 '+(y+6)+' A10 10 0 0 1 293 '+(y+6),fill:'none',stroke:B,'stroke-width':1.3},sv);
+      el('line',{x1:283,y1:y+6,x2:291,y2:y-7,stroke:B,'stroke-width':1.3},sv);
+      tx(sv,322,y,i===3?'Z₁Z₂':'Z₂Z₃',B,12);});
+  })();
+  // ---------- single parity check circuit
+  (function(){
+    var sv=document.getElementById('circ1'),ink=css('--ink'),mut=css('--muted'),B=css('--al'),P=css('--ph');
+    var ys=[38,68,98,132],labs=['q₁','q₂','q₃','a |0⟩'];
+    el('rect',{x:62,y:24,width:212,height:88,rx:8,fill:'none',stroke:P,'stroke-width':1.2,'stroke-dasharray':'4 3'},sv);
+    tx(sv,168,12,'α|100⟩ + β|011⟩',P,13);
+    ys.forEach(function(y,i){el('line',{x1:56,y1:y,x2:i===3?240:300,y2:y,stroke:i===3?B:ink,'stroke-width':1.5},sv);tx(sv,50,y,labs[i],i===3?B:ink,13,'end');});
+    function cnot(x,c){var y=ys[c],t=ys[3];el('line',{x1:x,y1:y,x2:x,y2:t+9,stroke:ink,'stroke-width':1.5},sv);el('circle',{cx:x,cy:y,r:4.5,fill:ink},sv);
+      el('circle',{cx:x,cy:t,r:9,fill:'none',stroke:ink,'stroke-width':1.5},sv);el('line',{x1:x-9,y1:t,x2:x+9,y2:t,stroke:ink,'stroke-width':1.5},sv);}
+    cnot(130,0);cnot(185,1);
+    var y=ys[3];el('rect',{x:240,y:y-13,width:30,height:26,rx:3,fill:'none',stroke:B,'stroke-width':1.5},sv);
+    el('path',{d:'M245 '+(y+6)+' A10 10 0 0 1 265 '+(y+6),fill:'none',stroke:B,'stroke-width':1.3},sv);
+    el('line',{x1:255,y1:y+6,x2:263,y2:y-7,stroke:B,'stroke-width':1.3},sv);
+    tx(sv,296,y,'Z₁Z₂',B,12);
+  })();
+  // ---------- simulation (complex amplitudes over |q1q2q3>, index = 4q1+2q2+q3)
+  var th=document.getElementById('th'),ts=document.getElementById('ts'),err='x1',EPS=0.35,rnd=Math.random();
+  function bit(i,q){return (i>>(2-q))&1;}
+  function zero(){var v=[];for(var i=0;i<8;i++)v.push([0,0]);return v;}
+  function applyX(v,q){var o=zero();for(var i=0;i<8;i++)o[i^(1<<(2-q))]=v[i].slice();return o;}
+  function ab(){return [Math.cos(th.value*Math.PI/180),Math.sin(th.value*Math.PI/180)];}
+  function fmt(c){var re=Math.abs(c[0])<5e-4?0:c[0],im=Math.abs(c[1])<5e-4?0:c[1];
+    function n(x){return Math.abs(x).toFixed(2);}
+    if(im===0)return {s:re<0?'−':'+',m:n(re)};if(re===0)return {s:im<0?'−':'+',m:n(im)+'i'};
+    return {s:'+',m:'('+re.toFixed(2).replace('-','−')+(im<0?' − ':' + ')+n(im)+'i)'};}
+  function ketStr(v){var t='',first=true;for(var i=0;i<8;i++){var c=v[i];if(c[0]*c[0]+c[1]*c[1]<1e-7)continue;var f=fmt(c);
+      t+=(first?(f.s==='−'?'−':''):' '+f.s+' ')+f.m+'|'+bit(i,0)+bit(i,1)+bit(i,2)+'⟩';first=false;}return t;}
+  function fid(a,b){var re=0,im=0;for(var i=0;i<8;i++){re+=a[i][0]*b[i][0]+a[i][1]*b[i][1];im+=a[i][0]*b[i][1]-a[i][1]*b[i][0];}return re*re+im*im;}
+  // compute all five snapshots from scratch (deterministic given rnd)
+  function run(){
+    var a=ab(),S=[],v=zero();v[0]=[a[0],0];v[4]=[a[1],0];S.push(v);           // before encoding: (a|0>+b|1>)|00>
+    var e=zero();e[0]=[a[0],0];e[7]=[a[1],0];S.push(e);                       // encoded
+    var n;
+    if(err==='none')n=e;else if(err==='x1')n=applyX(e,0);else if(err==='x2')n=applyX(e,1);else if(err==='x3')n=applyX(e,2);
+    else if(err==='x12')n=applyX(applyX(e,0),1);
+    else{var f=applyX(e,0),c=Math.cos(EPS),sn=Math.sin(EPS);n=e.map(function(z,i){return [c*z[0]+sn*f[i][1],c*z[1]-sn*f[i][0]];});}
+    S.push(n);
+    var P={},keys=[];
+    for(var i=0;i<8;i++){var p=n[i][0]*n[i][0]+n[i][1]*n[i][1];if(p<1e-9)continue;var k=(bit(i,0)^bit(i,1))+','+(bit(i,1)^bit(i,2));if(!(k in P)){P[k]=0;keys.push(k);}P[k]+=p;}
+    var acc=0,ch=keys[keys.length-1];for(var j=0;j<keys.length;j++){acc+=P[keys[j]];if(rnd<acc){ch=keys[j];break;}}
+    var nrm=Math.sqrt(P[ch]),m=zero();
+    for(i=0;i<8;i++){var k2=(bit(i,0)^bit(i,1))+','+(bit(i,1)^bit(i,2));if(k2===ch)m[i]=[n[i][0]/nrm,n[i][1]/nrm];}
+    S.push(m);
+    var pr=ch.split(',').map(Number),syn=[pr[0]?-1:1,pr[1]?-1:1];
+    var q={'1,1':-1,'-1,1':0,'-1,-1':1,'1,-1':2}[syn.join(',')];
+    S.push(q>=0?applyX(m,q):m);
+    return {S:S,syn:syn,q:q,P:P,keys:keys,ch:ch,ok:fid(S[4],e)>0.999};
+  }
+  // circuit with highlighted time position
+  var CX=[38,92,150,236,318],CW=[30,62,40,120,46];
+  function circuit(stage){
+    var sv=document.getElementById('tl');sv.innerHTML='';
+    var ink=css('--ink'),mut=css('--muted'),A=css('--th'),B=css('--al'),P=css('--ph');
+    var ys=[22,52,82,122,152],labs=['q₁','q₂','q₃','a₁','a₂'];
+    el('rect',{x:CX[stage]-CW[stage]/2,y:6,width:CW[stage],height:162,rx:7,fill:B,opacity:.16},sv);
+    ys.forEach(function(y,i){el('line',{x1:28,y1:y,x2:i>2?300:352,y2:y,stroke:i>2?B:ink,'stroke-width':1.4},sv);tx(sv,16,y,labs[i],i>2?B:ink,12);});
+    function dot(x,y){el('circle',{cx:x,cy:y,r:4,fill:ink},sv);}
+    function plus(x,y){el('circle',{cx:x,cy:y,r:8,fill:css('--card'),stroke:ink,'stroke-width':1.4},sv);el('line',{x1:x-8,y1:y,x2:x+8,y2:y,stroke:ink,'stroke-width':1.4},sv);el('line',{x1:x,y1:y-8,x2:x,y2:y+8,stroke:ink,'stroke-width':1.4},sv);}
+    function cnot(x,c,t){el('line',{x1:x,y1:ys[c],x2:x,y2:ys[t],stroke:ink,'stroke-width':1.4},sv);dot(x,ys[c]);plus(x,ys[t]);}
+    cnot(80,0,1);cnot(104,0,2);
+    el('rect',{x:134,y:10,width:32,height:84,rx:5,fill:css('--card'),stroke:P,'stroke-width':1.6},sv);tx(sv,150,52,'רעש',P,12);
+    cnot(186,0,3);cnot(210,1,3);cnot(250,1,4);cnot(274,2,4);
+    [3,4].forEach(function(i){var y=ys[i];el('rect',{x:288,y:y-11,width:24,height:22,rx:3,fill:css('--card'),stroke:B,'stroke-width':1.4},sv);
+      el('path',{d:'M292 '+(y+5)+' A8 8 0 0 1 308 '+(y+5),fill:'none',stroke:B,'stroke-width':1.2},sv);el('line',{x1:300,y1:y+5,x2:306,y2:y-6,stroke:B,'stroke-width':1.2},sv);
+      el('line',{x1:312,y1:y-1.5,x2:318,y2:y-1.5,stroke:B},sv);el('line',{x1:312,y1:y+1.5,x2:318,y2:y+1.5,stroke:B},sv);});
+    el('line',{x1:316.5,y1:94,x2:316.5,y2:152,stroke:B},sv);el('line',{x1:319.5,y1:94,x2:319.5,y2:152,stroke:B},sv);
+    el('rect',{x:300,y:10,width:36,height:84,rx:5,fill:css('--card'),stroke:A,'stroke-width':1.6},sv);tx(sv,318,52,'תיקון',A,11);
+    [['התחלה',38],['קידוד',92],['רעש',150],['תסמונת',236],['תיקון',318]].forEach(function(t,i){tx(sv,t[1],180,t[0],i===stage?ink:mut,12);});
+  }
+  function bars(v){
+    var sv=document.getElementById('bars');sv.innerHTML='';var W=340,H0=140,top=14,bw=(W-30)/8,ink=css('--ink'),mut=css('--muted'),rule=css('--rule');
+    el('line',{x1:15,y1:H0,x2:W-15,y2:H0,stroke:rule,'stroke-width':1.5},sv);
+    for(var i=0;i<8;i++){var p=v[i][0]*v[i][0]+v[i][1]*v[i][1],x=15+i*bw+bw*.15,w=bw*.7,h=(H0-top)*p;
+      el('rect',{x:x,y:H0-h,width:w,height:Math.max(h,.001),rx:3,fill:(i===0||i===7)?css('--th'):css('--al')},sv);
+      tx(sv,x+w/2,H0+14,''+bit(i,0)+bit(i,1)+bit(i,2),ink,12);if(p>5e-4)tx(sv,x+w/2,H0-h-8,p.toFixed(2),mut,11);}
+  }
+  function lbl(v){return v===1?'+1':'−1';}
+  var NAMES=['לפני הקידוד','אחרי הקידוד','אחרי הרעש','אחרי מדידת התסמונת','אחרי התיקון'];
+  var ERRTXT={none:'לא קרה כלום.',x1:'קיוביט 1 התהפך.',x2:'קיוביט 2 התהפך.',x3:'קיוביט 3 התהפך.',x12:'קיוביטים 1 ו-2 התהפכו.',rot:'קיוביט 1 הסתובב מעט: המצב הוא סופרפוזיציה של "בלי שגיאה" ו"היפוך".'};
+  function render(){
+    var a=ab(),R=run(),st=+ts.value;
+    document.getElementById('lq').innerHTML='|ψ⟩ = '+a[0].toFixed(2)+'|0⟩ + '+a[1].toFixed(2)+'|1⟩';
+    document.getElementById('stg').innerHTML='<b>'+NAMES[st]+'</b>';
+    document.getElementById('st').innerHTML=ketStr(R.S[st]);
+    circuit(st);bars(R.S[st]);
+    var sy=st>=3;
+    document.getElementById('s1').textContent=sy?lbl(R.syn[0]):'—';document.getElementById('s2').textContent=sy?lbl(R.syn[1]):'—';
+    document.getElementById('ok').textContent=st===4?(R.ok?'כן':'לא'):'—';
+    var m='';
+    if(st===0)m='הקיוביט הראשון מחזיק את המידע, ושני הקיוביטים הנוספים ב-<bdi dir="ltr">|0⟩</bdi>.';
+    else if(st===1)m='שני שערי CNOT מהקיוביט הראשון: <bdi dir="ltr">α|000⟩ + β|111⟩</bdi>.';
+    else if(st===2)m=ERRTXT[err];
+    else if(st===3){var desc={'1,1':'אין שגיאה','-1,1':'קיוביט 1','-1,-1':'קיוביט 2','1,-1':'קיוביט 3'}[R.syn.join(',')];
+      m='התסמונת מצביעה על: <b>'+desc+'</b>.';
+      m+=R.keys.length>1?' לפני המדידה היו שתי תסמונות אפשריות, ויצאה זו, בהסתברות <bdi dir="ltr">'+R.P[R.ch].toFixed(2)+'</bdi>.':' בשני האיברים התסמונת זהה, ולכן המדידה לא שינתה את המצב.';}
+    else m=(R.q<0?'אין מה לתקן.':'מפעילים X על קיוביט '+(R.q+1)+'.')+(R.ok?' המצב המקודד חזר בדיוק.':' התקבל <bdi dir="ltr">β|000⟩ + α|111⟩</bdi>: הקיוביט הלוגי התהפך.');
+    document.getElementById('msg').innerHTML=m;
+    document.getElementById('reroll').style.display=err==='rot'?'':'none';
+  }
+  document.querySelectorAll('#eb button').forEach(function(bt){bt.addEventListener('click',function(){err=bt.dataset.e;rnd=Math.random();
+    document.querySelectorAll('#eb button').forEach(function(x){x.setAttribute('aria-pressed',x===bt?'true':'false');});render();});});
+  th.addEventListener('input',render);ts.addEventListener('input',render);
+  document.getElementById('reroll').addEventListener('click',function(){rnd=Math.random();render();});
+  render();
+  if(window.matchMedia)window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
+})();
+</script>
+</body>
+</html>

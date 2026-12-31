@@ -144,6 +144,9 @@ details.more[open]>summary{border-bottom:1px solid var(--rule);margin-bottom:.6r
 .tt .v1{color:var(--ph);font-weight:700}
 .tt .v0{color:var(--muted)}
 #pst,#psg{white-space:normal;line-height:2}
+#ph .cards3{grid-template-columns:repeat(3,1fr)}
+#ph .cards3 div{padding:.35rem .3rem}
+#ph .cards3 small{font-size:.78rem}
 @media (max-width:420px){.tt{font-size:.8rem}.ttr{grid-template-columns:2.2rem repeat(8,1fr)}}
 #steps button:disabled{opacity:.4;cursor:default}
 #qs .cards3{grid-template-columns:repeat(3,1fr)}
@@ -342,6 +345,7 @@ footer a{color:var(--accent)}
     var ys=[22,52,82,122,152],labs=['q₁','q₂','q₃','a₁','a₂'];
     el('rect',{x:CX[stage]-CW[stage]/2,y:6,width:CW[stage],height:162,rx:7,fill:B,opacity:.16},sv);
     ys.forEach(function(y,i){el('line',{x1:28,y1:y,x2:i>2?300:352,y2:y,stroke:i>2?B:ink,'stroke-width':1.4},sv);tx(sv,16,y,labs[i],i>2?B:ink,12);});
+    ['|ψ⟩','|0⟩','|0⟩','|0⟩','|0⟩'].forEach(function(k,i){tx(sv,46,ys[i]-9,k,i===0?A:mut,11);});
     function dot(x,y){el('circle',{cx:x,cy:y,r:4,fill:ink},sv);}
     function plus(x,y){el('circle',{cx:x,cy:y,r:8,fill:css('--card'),stroke:ink,'stroke-width':1.4},sv);el('line',{x1:x-8,y1:y,x2:x+8,y2:y,stroke:ink,'stroke-width':1.4},sv);el('line',{x1:x,y1:y-8,x2:x,y2:y+8,stroke:ink,'stroke-width':1.4},sv);}
     function cnot(x,c,t){el('line',{x1:x,y1:ys[c],x2:x,y2:ys[t],stroke:ink,'stroke-width':1.4},sv);dot(x,ys[c]);plus(x,ys[t]);}
@@ -375,7 +379,7 @@ footer a{color:var(--accent)}
     document.getElementById('s1').textContent=sy?lbl(R.syn[0]):'—';document.getElementById('s2').textContent=sy?lbl(R.syn[1]):'—';
     document.getElementById('ok').textContent=st===4?(R.ok?'כן':'לא'):'—';
     var m='';
-    if(st===0)m='הקיוביט הראשון מחזיק את המידע, ושני הקיוביטים הנוספים ב-<bdi dir="ltr">|0⟩</bdi>.';
+    if(st===0)m='הקיוביט הראשון הוא <bdi dir="ltr">|ψ⟩</bdi>, המצב שאנחנו רוצים להגן עליו. הקיוביט השני והשלישי מתחילים ב-<bdi dir="ltr">|0⟩</bdi>.';
     else if(st===1)m='שני שערי CNOT מהקיוביט הראשון: <bdi dir="ltr">α|000⟩ + β|111⟩</bdi>.';
     else if(st===2)m=ERRTXT[err];
     else if(st===3){var desc={'1,1':'אין שגיאה','-1,1':'קיוביט 1','-1,-1':'קיוביט 2','1,-1':'קיוביט 3'}[R.syn.join(',')];
